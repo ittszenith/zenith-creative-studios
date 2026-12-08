@@ -125,8 +125,16 @@ form.addEventListener('submit',e=>{
  form.hidden=true;output.hidden=false;status.textContent='Sending your brief to Parlay’s desk…';one('#brief-title').focus();
  one('#f-message').value=result.value;
  one('#f-subject').value='Client Door brief — '+name;
- form.submit();
- status.textContent='Sent. Your brief is on Parlay’s desk — Parlay has it from here, and replies come by email with Zenith’s sign-off.';
+ const payload=new URLSearchParams();
+ payload.set('access_key','59cade38-8c04-4202-ad13-669e4aa8eaaa');
+ payload.set('subject','Client Door brief — '+name);
+ payload.set('from_name','Zenith Creative Studios — Client Door');
+ payload.set('message',result.value);
+ if(contact&&contact.includes('@'))payload.set('replyto',contact);
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body:payload})
+  .then(r=>r.json())
+  .then(j=>{status.textContent=j&&j.success?'Sent. Your brief is on Parlay’s desk — Parlay has it from here, and replies come by email with Zenith’s sign-off.':'That didn’t go through — your brief is written out above; copy it, or email parlayesme@muse.ai and Parlay will take it from there.';})
+  .catch(()=>{status.textContent='That didn’t go through — your brief is written out above; copy it, or email parlayesme@muse.ai and Parlay will take it from there.';});
 });
 for(const field of [one('#f-name'),one('#f-details')])field.addEventListener('input',()=>field.setCustomValidity(''));
 /* Draft persists on-device (the donor build did this; the habit stays) */
