@@ -319,7 +319,13 @@ main,.footer{position:relative;z-index:1}
 .vault-card:hover::before{opacity:1}
 .vault-card:hover{border-color:rgba(165,180,252,.4);box-shadow:0 30px 60px -18px rgba(2,6,23,.7),0 0 34px -6px rgba(99,102,241,.35),inset 0 1px 0 rgba(255,255,255,.2)}
 
-/* ===== Marquee band (Zen's nebula lockup, Dec 8) ===== */
-.marquee-band{position:relative;line-height:0;background:#000;overflow:hidden}
-.marquee-band img{width:100%;height:auto;display:block}
-.marquee-band::after{content:"";position:absolute;inset:auto 0 0 0;height:64px;background:linear-gradient(180deg,transparent,rgba(2,6,23,.55));pointer-events:none}
+/* ===== Marquee band — blended into the house FX (Dec 8) ===== */
+.marquee-band{position:relative;line-height:0;overflow:hidden;isolation:isolate}
+.marquee-band::before{content:"";position:absolute;inset:-12% -6%;z-index:0;background:radial-gradient(ellipse 55% 62% at 30% 42%,rgba(99,102,241,.20),transparent 70%),radial-gradient(ellipse 48% 58% at 74% 60%,rgba(236,72,153,.13),transparent 70%),radial-gradient(ellipse 40% 46% at 55% 30%,rgba(207,168,0,.08),transparent 70%);filter:blur(28px);animation:nebula-a 17s ease-in-out infinite alternate}
+.marquee-band img{position:relative;z-index:1;width:100%;height:auto;display:block;animation:marquee-drift 30s ease-in-out infinite alternate}
+@keyframes marquee-drift{from{transform:scale(1.015) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-.6%,.8%,0)}}
+.marquee-band::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,230,197,.13) 50%,rgba(165,180,252,.08) 54%,transparent 62%);background-size:280% 100%;mix-blend-mode:screen;animation:marquee-sheen 9s ease-in-out infinite}
+@keyframes marquee-sheen{0%{background-position:130% 0}46%,100%{background-position:-60% 0}}
+.marquee-band .star{z-index:3}
+.mq-star-a{left:6%;top:16%;font-size:21px}
+.mq-star-b{left:93%;top:66%;font-size:17px;color:var(--pink);filter:drop-shadow(0 0 7px rgba(236,72,153,.8));animation-delay:1.7s}
