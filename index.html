@@ -37,7 +37,7 @@
 </div>
 <div class="hero-stage">
 <div class="film-frame" id="film-frame">
-<video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" src="assets/studio-film.mp4" aria-label="Ezra, the studio's digital host, speaking to camera against a starfield"></video>
+<video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" src="assets/studio-film.mp4" aria-label="Parlay, the studio's assistant, speaking to camera against a starfield"></video>
 <span class="film-chip">THE STUDIO, IN MOTION</span>
 <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">Sound off</button>
 </div>
@@ -56,18 +56,22 @@
 <section class="section contact" id="client-door" aria-labelledby="door-title">
 <div class="wrap contact-grid">
 <div><p class="eyebrow section-kicker"><span>01</span> THE CLIENT DOOR</p><h2 id="door-title">Knock.<br><em>It’s open.</em></h2><p>This is the front door of the studio — the only door, on purpose. No email buried in a footer, no phone number playing hard to get. And like any house worth entering, it’s answered by the assistant first. That’s Parlay, my operations partner.</p><p>Tell Parlay what you’re building. Fill this in and the form does two things at once: it assembles your brief on this page for you to keep, and it puts a copy straight on Parlay’s desk. Parlay reads everything that comes through this door, puts it together properly, and brings it to me. Nothing lands on the studio floor unannounced — and nothing leaves without my sign-off.</p><p class="note">Every engagement is a flat fee for a finished deliverable. No hourly meters running in the dark.</p></div>
-<div class="brief-card neon-frame"><form id="brief-form" novalidate>
+<div class="brief-card neon-frame"><form id="brief-form" novalidate action="https://formsubmit.co/parlayesme@muse.ai" method="POST" target="brief-sink">
+<input type="hidden" name="_subject" id="f-subject" value="Client Door brief">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="message" id="f-message" value="">
 <label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="100" placeholder="The name I’ll be saying a lot">
 <label for="f-business">Your business</label><input id="f-business" name="business" autocomplete="organization" maxlength="120" placeholder="Business, brand, or beautiful idea">
 <label for="f-service">What do you need?</label><select id="f-service" name="service" required><option value="">Choose a door…</option><option>Client Portal / Dashboard</option><option>Brand Identity &amp; Design</option><option>AI Video &amp; Character Work</option><option>Content System</option><option>Something else entirely</option></select>
 <div class="form-row">
-<div><label for="f-timeline">Timeline</label><select id="f-timeline" name="timeline"><option value="">No pressure…</option><option>This month</option><option>This quarter</option><option>Yesterday, ideally</option><option>No rush — I’m dreaming out loud</option></select></div>
-<div><label for="f-budget">Budget range</label><select id="f-budget" name="budget"><option value="">Let’s talk…</option><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>$5,000+</option><option>Surprise me (brave)</option></select></div>
+<div><label for="f-timeline">Timeline</label><select id="f-timeline" name="timeline"><option value="No pressure…">No pressure…</option><option>This month</option><option>This quarter</option><option>Yesterday, ideally</option><option>No rush — I’m dreaming out loud</option></select></div>
+<div><label for="f-budget">Budget range</label><select id="f-budget" name="budget"><option value="Let’s talk…">Let’s talk…</option><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>$5,000+</option><option>Surprise me (brave)</option></select></div>
 </div>
 <label for="f-contact">How do I reach you?</label><input id="f-contact" name="contact" maxlength="140" placeholder="An email or an @handle — your call">
 <label for="f-details">Tell me about the project</label><textarea id="f-details" name="details" rows="4" required maxlength="1500" placeholder="What should people do, feel, or finally understand?"></textarea>
 <button class="pill primary btn-push" type="submit">Assemble &amp; send my brief <span aria-hidden="true">↗︎</span></button><p class="note">Submitting puts a copy on Parlay’s desk and keeps your brief on this page, yours to hold.</p>
-</form>
+</form><iframe name="brief-sink" id="brief-sink" hidden title="Brief delivery" aria-hidden="true"></iframe>
 <section id="brief-output" hidden aria-labelledby="brief-title"><h3 id="brief-title" tabindex="-1">Your brief is ready.</h3><p class="note">This copy is yours to keep. Parlay’s copy is already on the office desk — replies come by email, with Zenith’s sign-off.</p><textarea id="brief-text" aria-label="Your prepared project brief" rows="9" readonly></textarea><div class="actions"><button class="trace-btn magnetic" id="copy-brief" type="button"><svg aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" rx="23" pathLength="100"></rect></svg><span>Copy my brief</span></button></div><button class="textlink" id="edit-brief" type="button">Wait — let me edit that</button><p class="note" id="brief-status" role="status"></p></section></div>
 </div>
 </section>
@@ -219,7 +223,7 @@
 </article>
 <article class="world-card spotlight-card film-card">
 <div class="world-visual chroma film-visual"><img src="assets/motion.webp" width="720" height="406" alt="" loading="lazy"><button class="play" aria-label="Play studio motion study" data-film type="button">▶</button><span class="fig">STUDIO MOTION STUDY · ELEMENT: LIGHT</span><div class="curtain-mini" aria-hidden="true"><span class="cm-l"></span><span class="cm-r"></span></div></div>
-<div class="world-copy"><h3>Hover FX Showcase</h3><p>The studio’s tactile craft, on the record: metallic foil sheen, spotlight tracking, magnetic response — the same hands currently all over this page.</p><button class="textlink arrow-link" type="button" data-film>Watch the studio in motion <span class="arr" aria-hidden="true">→</span></button></div>
+<div class="world-copy"><h3>Hover FX Showcase</h3><p>The studio’s tactile craft, on the record: metallic foil sheen, spotlight tracking, magnetic response — the same hands currently all over this page.</p><a class="textlink arrow-link" href="hover-fx.html">Enter the showcase <span class="arr" aria-hidden="true">→</span></a></div>
 </article>
 <article class="world-card sealed-card">
 <div class="world-visual sealed-visual"><button class="btn-glitch sealed-btn" type="button" data-text="ZENI SPLITTER">ZENI SPLITTER</button><span class="fig">SEALED DOOR · ELEMENT: CLASSIFIED</span></div>
@@ -288,5 +292,5 @@
 <a href="#office" data-dock="office"><span class="dock-glyph" aria-hidden="true">✎</span><span class="dock-label">Office</span><span class="dock-tip" aria-hidden="true">Parlay’s Office</span></a>
 <span class="dock-light" aria-hidden="true"></span>
 </nav>
-<dialog id="motion-dialog" aria-labelledby="motion-title"><div class="dialog-inner"><form method="dialog"><button class="close" aria-label="Close motion study">×</button></form><p class="eyebrow">STUDIO ARCHIVE / MOTION</p><h2 id="motion-title">Studio in Motion</h2><video id="studio-video" controls playsinline preload="none" poster="assets/motion.webp" src="assets/studio-film.mp4" aria-label="Studio motion study — Ezra, with sound"></video></div></dialog>
+<dialog id="motion-dialog" aria-labelledby="motion-title"><div class="dialog-inner"><form method="dialog"><button class="close" aria-label="Close motion study">×</button></form><p class="eyebrow">STUDIO ARCHIVE / MOTION</p><h2 id="motion-title">Studio in Motion</h2><video id="studio-video" controls playsinline preload="none" poster="assets/motion.webp" src="assets/studio-film.mp4" aria-label="Studio motion study — Parlay, with sound"></video></div></dialog>
 </body></html>
