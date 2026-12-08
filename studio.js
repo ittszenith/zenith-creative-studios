@@ -122,9 +122,9 @@ form.addEventListener('submit',e=>{
  const contact=String(fd.get('contact')||'').trim(); if(contact)lines.push('Reach me at: '+contact);
  lines.push('','The project: '+details,'','— Sent via the Zenith Creative Studios Client Door');
  result.value=lines.join('\n');
- form.hidden=true;output.hidden=false;status.textContent='Sending your brief to the studio office…';one('#brief-title').focus();
+ form.hidden=true;output.hidden=false;status.textContent='Sending your brief to Parlay’s desk…';one('#brief-title').focus();
  fetch('https://formsubmit.co/ajax/parlayesme@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:name,business:business||'—',service:String(fd.get('service')||''),timeline:timeline||'—',budget:budget||'—',contact:contact||'—',details:details,_subject:'Client Door brief — '+name,message:result.value,_template:'table'})})
- .then(r=>{if(!r.ok)throw 0;status.textContent='Sent. Your brief just landed at the studio office — Parlay has it from here.';})
+ .then(r=>{if(!r.ok)throw 0;status.textContent='Sent. Your brief is on Parlay’s desk — Parlay has it from here, and replies come by email with Zenith’s sign-off.';})
  .catch(()=>{status.textContent='The direct line hiccuped — your brief is safe above. Copy it and bring it to the office: parlayesme@muse.ai';});
 });
 for(const field of [one('#f-name'),one('#f-details')])field.addEventListener('input',()=>field.setCustomValidity(''));
@@ -138,7 +138,7 @@ try{const saved=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');
 }catch{}
 one('#edit-brief').addEventListener('click',()=>{output.hidden=true;form.hidden=false;one('#f-name').focus()});
 one('#copy-brief').addEventListener('click',async()=>{
- try{await navigator.clipboard.writeText(result.value);status.textContent='Copied. It’s yours — go hand it to the studio.';}
+ try{await navigator.clipboard.writeText(result.value);status.textContent='Copied. It’s yours — Parlay already has the desk copy.';}
  catch{result.focus();result.select();status.textContent='Your brief is selected. Use your device’s Copy command.';}
 });
 
@@ -263,3 +263,9 @@ if(gBtn)gBtn.addEventListener('click',()=>{
  window.addEventListener('resize',resize);
  resize();start();
 })();
+
+/* Hero film — 3D tilt + sound toggle */
+(()=>{const frame=document.getElementById('film-frame'),vid=document.getElementById('hero-video'),btn=document.getElementById('sound-toggle');if(!frame||!vid)return;vid.play&&vid.play().catch(()=>{});
+if(btn){btn.addEventListener('click',()=>{vid.muted=!vid.muted;if(!vid.muted){vid.play&&vid.play().catch(()=>{});}btn.textContent=vid.muted?'Sound off':'Sound on';btn.setAttribute('aria-pressed',String(!vid.muted));});}
+const hero=document.querySelector('.hero');const fine=window.matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches;
+if(hero&&fine){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;frame.style.setProperty('--fry',(x*7).toFixed(2)+'deg');frame.style.setProperty('--frx',(-y*6).toFixed(2)+'deg');});hero.addEventListener('pointerleave',()=>{frame.style.setProperty('--fry','0deg');frame.style.setProperty('--frx','0deg');});}})();
