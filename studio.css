@@ -309,7 +309,7 @@ main,.footer{position:relative;z-index:1}
 @media(min-width:621px){.hero-copy{max-width:500px;margin-left:min(28vw,400px);margin-right:auto;justify-self:start}.hero h1{font-size:clamp(46px,4.4vw,74px)}.hero .intro{max-width:460px}}
 @media(max-width:900px){.hero-stage{width:40%}.film-frame{width:min(30vw,300px)}}
 @media(max-width:900px) and (min-width:621px){.hero-copy{margin-left:min(34vw,330px)}}
-@media(max-width:620px){.hero{min-height:max(880px,100svh)}.hero-stage{inset:54px 0 auto 0;height:44%;left:0;width:100%}.film-frame{width:min(84%,480px);aspect-ratio:16/9;left:50%;transform:translate(-50%,-50%) rotateX(var(--frx,0deg)) rotateY(var(--fry,0deg))}.film-chip{display:none}}
+@media(max-width:620px){.hero{min-height:max(940px,100svh)}.hero-stage{inset:54px 0 auto 0;height:38%;left:0;width:100%}.film-frame{width:min(78%,420px);aspect-ratio:16/9;left:50%;transform:translate(-50%,-50%) rotateX(var(--frx,0deg)) rotateY(var(--fry,0deg))}.film-chip{display:none}.sound-toggle{top:10px;bottom:auto}}
 
 /* ============ GLASS MAGNETIC — dock & vault panels (Zen, Dec 8) ============ */
 .dock{background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 55%,rgba(99,102,241,.10));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 22px 55px rgba(2,6,23,.6),0 0 40px rgba(99,102,241,.16),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05)}
