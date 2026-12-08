@@ -123,9 +123,10 @@ form.addEventListener('submit',e=>{
  lines.push('','The project: '+details,'','— Sent via the Zenith Creative Studios Client Door');
  result.value=lines.join('\n');
  form.hidden=true;output.hidden=false;status.textContent='Sending your brief to Parlay’s desk…';one('#brief-title').focus();
- fetch('https://formsubmit.co/ajax/parlayesme@muse.ai',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:name,business:business||'—',service:String(fd.get('service')||''),timeline:timeline||'—',budget:budget||'—',contact:contact||'—',details:details,_subject:'Client Door brief — '+name,message:result.value,_template:'table'})})
- .then(r=>{if(!r.ok)throw 0;status.textContent='Sent. Your brief is on Parlay’s desk — Parlay has it from here, and replies come by email with Zenith’s sign-off.';})
- .catch(()=>{status.textContent='The direct line hiccuped — your brief is safe above. Copy it and bring it to the office: parlayesme@muse.ai';});
+ one('#f-message').value=result.value;
+ one('#f-subject').value='Client Door brief — '+name;
+ form.submit();
+ status.textContent='Sent. Your brief is on Parlay’s desk — Parlay has it from here, and replies come by email with Zenith’s sign-off.';
 });
 for(const field of [one('#f-name'),one('#f-details')])field.addEventListener('input',()=>field.setCustomValidity(''));
 /* Draft persists on-device (the donor build did this; the habit stays) */
@@ -269,3 +270,16 @@ if(gBtn)gBtn.addEventListener('click',()=>{
 if(btn){btn.addEventListener('click',()=>{vid.muted=!vid.muted;if(!vid.muted){vid.play&&vid.play().catch(()=>{});}btn.textContent=vid.muted?'Sound off':'Sound on';btn.setAttribute('aria-pressed',String(!vid.muted));});}
 const hero=document.querySelector('.hero');const fine=window.matchMedia('(hover:hover) and (prefers-reduced-motion: no-preference)').matches;
 if(hero&&fine){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;frame.style.setProperty('--fry',(x*7).toFixed(2)+'deg');frame.style.setProperty('--frx',(-y*6).toFixed(2)+'deg');});hero.addEventListener('pointerleave',()=>{frame.style.setProperty('--fry','0deg');frame.style.setProperty('--frx','0deg');});}})();
+
+/* Glass magnetic — dock links lean toward the cursor; vault panels drift while light follows (Zen, Dec 8) */
+(function(){
+  if(!window.matchMedia||!matchMedia('(pointer:fine)').matches||prefersReduced())return;
+  document.querySelectorAll('.dock a').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;el.style.translate=(x*7).toFixed(1)+'px '+(y*5-2).toFixed(1)+'px';});
+    el.addEventListener('pointerleave',function(){el.style.translate='';});
+  });
+  document.querySelectorAll('.vault-card').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();var px=(e.clientX-r.left)/r.width;var py=(e.clientY-r.top)/r.height;el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');el.style.translate=((px-.5)*6).toFixed(1)+'px '+((py-.5)*6).toFixed(1)+'px';});
+    el.addEventListener('pointerleave',function(){el.style.translate='';});
+  });
+})();

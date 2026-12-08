@@ -310,3 +310,11 @@ main,.footer{position:relative;z-index:1}
 @media(max-width:900px){.hero-stage{width:40%}.film-frame{width:min(30vw,300px)}}
 @media(max-width:900px) and (min-width:621px){.hero-copy{margin-left:min(34vw,330px)}}
 @media(max-width:620px){.hero-stage{inset:54px 0 auto 0;height:61%;left:0;width:100%}.film-frame{width:min(92%,560px);aspect-ratio:16/9;left:50%;transform:translate(-50%,-50%) rotateX(var(--frx,0deg)) rotateY(var(--fry,0deg))}.film-chip{display:none}}
+
+/* ============ GLASS MAGNETIC — dock & vault panels (Zen, Dec 8) ============ */
+.dock{background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 55%,rgba(99,102,241,.10));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 22px 55px rgba(2,6,23,.6),0 0 40px rgba(99,102,241,.16),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05)}
+.dock a{will-change:translate}
+.vault-card{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 55%,rgba(99,102,241,.05));border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 24px 50px -20px rgba(2,6,23,.65),inset 0 1px 0 rgba(255,255,255,.14);transition:translate .5s var(--ease),box-shadow .5s var(--ease),border-color .5s var(--ease)}
+.vault-card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(165,180,252,.16),transparent 65%);opacity:0;transition:opacity .4s var(--ease);pointer-events:none}
+.vault-card:hover::before{opacity:1}
+.vault-card:hover{border-color:rgba(165,180,252,.4);box-shadow:0 30px 60px -18px rgba(2,6,23,.7),0 0 34px -6px rgba(99,102,241,.35),inset 0 1px 0 rgba(255,255,255,.2)}
