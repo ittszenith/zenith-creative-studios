@@ -329,3 +329,6 @@ main,.footer{position:relative;z-index:1}
 .marquee-band .star{z-index:3}
 .mq-star-a{left:6%;top:16%;font-size:21px}
 .mq-star-b{left:93%;top:66%;font-size:17px;color:var(--pink);filter:drop-shadow(0 0 7px rgba(236,72,153,.8));animation-delay:1.7s}
+
+/* — Dec 9: certificate wall — */
+.cert-wall{margin-top:46px}.cert-wall-head{color:var(--muted);max-width:580px;line-height:1.8;margin:0 0 20px}.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}.cert-frame{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);transition:border-color var(--dur-2),translate var(--dur-2) var(--ease-spring-soft),box-shadow var(--dur-2)}.cert-frame:hover{border-color:var(--line-hot);translate:0 -4px;box-shadow:0 14px 34px -14px rgba(99,102,241,.5)}.cert-frame img{width:100%;height:auto}.cert-frame span{display:flex;justify-content:space-between;gap:10px;padding:11px 13px;font:700 12px/1.45 var(--sans);color:var(--ink)}.cert-frame span em{font:400 10px var(--mono);font-style:normal;letter-spacing:.12em;color:var(--cyan);white-space:nowrap;padding-top:2px}
