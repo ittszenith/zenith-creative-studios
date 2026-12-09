@@ -291,3 +291,6 @@ if(hero&&fine){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingC
     el.addEventListener('pointerleave',function(){el.style.translate='';});
   });
 })();
+
+/* Founder lens reveal (Dec 9) */
+(function(){var el=document.getElementById('founderLens');if(!el)return;var tx=.5,ty=.42,cx=tx,cy=ty,inside=false;function pos(e){var r=el.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;}el.addEventListener('pointerenter',function(e){inside=true;el.classList.add('active');pos(e);});el.addEventListener('pointermove',pos);el.addEventListener('pointerdown',pos);el.addEventListener('pointerleave',function(){inside=false;el.classList.remove('active');});(function tick(){cx+=(tx-cx)*.13;cy+=(ty-cy)*.13;var w=el.getBoundingClientRect().width;el.style.setProperty('--x',(cx*100)+'%');el.style.setProperty('--y',(cy*100)+'%');el.style.setProperty('--r',(inside?w*.21:0)+'px');requestAnimationFrame(tick);})();})();
