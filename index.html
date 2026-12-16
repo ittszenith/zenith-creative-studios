@@ -63,6 +63,17 @@
   }
   .hero .poster{z-index:0}
   .hero video{z-index:1}
+  /* Hover reveal (staged Dec 16, Zen's direction): the purple-nebula take
+     sits underneath the dark hero film, frame-synced. Moving the pointer
+     through the space around the model opens a soft window in the top film
+     and the purple shows through; over the model the window closes, so the
+     figure itself is never touched by the effect. */
+  .hero{--mx:50%;--my:42%;--reveal:0px}
+  .hero video.hero-under{z-index:0}
+  .hero video.hero-top{z-index:1;
+    -webkit-mask-image:radial-gradient(circle var(--reveal) at var(--mx) var(--my), transparent 0%, transparent 42%, rgba(0,0,0,.55) 68%, #000 100%);
+            mask-image:radial-gradient(circle var(--reveal) at var(--mx) var(--my), transparent 0%, transparent 42%, rgba(0,0,0,.55) 68%, #000 100%);
+  }
   .hero .shade{position:absolute;inset:0;z-index:2;background:
     linear-gradient(180deg, rgba(2,6,23,.30) 0%, transparent 30%, transparent 46%, rgba(2,6,23,.90) 100%),
     radial-gradient(120% 62% at 50% 112%, rgba(2,6,23,.62), transparent 62%);}
@@ -512,7 +523,10 @@
   <!-- 2 · HERO — STUDIO IN MOTION, FULL SCREEN -->
   <section class="hero" id="film" aria-label="Studio in Motion film">
     <img class="poster" src="assets/hero-poster.webp" alt="" aria-hidden="true" />
-    <video id="heroFilm" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp" aria-label="Studio in Motion — the Zenith Creative Studios film, playing silently as the hero background">
+    <video class="hero-under" id="heroFilmUnder" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+      <source src="assets/studio-film-purple.mp4" type="video/mp4" />
+    </video>
+    <video class="hero-top" id="heroFilm" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp" aria-label="Studio in Motion — the Zenith Creative Studios film, playing silently as the hero background">
       <source src="assets/studio-film.mp4" type="video/mp4" />
     </video>
     <div class="shade" aria-hidden="true"></div>
@@ -1063,13 +1077,53 @@
      as the transcript caption under the title. Reduced-motion visitors
      get the poster still instead of the moving film. */
   var vid = document.getElementById("heroFilm");
+  var under = document.getElementById("heroFilmUnder");
+  var hero = document.querySelector(".hero");
   if (vid){
     vid.muted = true;
+    if (under) under.muted = true;
     if (reduced){
       vid.removeAttribute("autoplay");
+      if (under){ under.removeAttribute("autoplay"); under.pause(); }
     } else {
       var p = vid.play();
       if (p && p.catch) p.catch(function(){ /* autoplay refused — the poster stays as the still hero */ });
+      if (under){
+        var pu = under.play();
+        if (pu && pu.catch) pu.catch(function(){});
+        /* keep the two takes frame-locked so the reveal never ghosts */
+        setInterval(function(){
+          if (!vid.paused && Math.abs(under.currentTime - vid.currentTime) > 0.09){
+            under.currentTime = vid.currentTime;
+          }
+        }, 500);
+      }
+      /* pointer reveal: purple shows through around the model, never on him */
+      if (hero && window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+        var tx = 0.5, ty = 0.42, cx = 0.5, cy = 0.42, target = 0, radius = 0, raf = null;
+        function tick(){
+          cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14;
+          radius += (target - radius) * 0.12;
+          hero.style.setProperty("--mx", (cx * 100) + "%");
+          hero.style.setProperty("--my", (cy * 100) + "%");
+          hero.style.setProperty("--reveal", radius.toFixed(1) + "px");
+          if (Math.abs(target - radius) > 0.5 || Math.abs(tx - cx) > 0.001){
+            raf = requestAnimationFrame(tick);
+          } else { raf = null; }
+        }
+        function kick(){ if (!raf) raf = requestAnimationFrame(tick); }
+        hero.addEventListener("pointermove", function(e){
+          var r = hero.getBoundingClientRect();
+          tx = (e.clientX - r.left) / r.width;
+          ty = (e.clientY - r.top) / r.height;
+          /* model zone: centred figure — the window closes over him */
+          var dx = (tx - 0.5) / 0.17, dy = (ty - 0.42) / 0.46;
+          var overModel = (dx * dx + dy * dy) < 1;
+          target = overModel ? 0 : Math.min(r.width, r.height) * 0.34;
+          kick();
+        });
+        hero.addEventListener("pointerleave", function(){ target = 0; kick(); });
+      }
     }
   }
 
