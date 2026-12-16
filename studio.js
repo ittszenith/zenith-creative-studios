@@ -3,12 +3,12 @@ const one=(s)=>document.querySelector(s), all=(s)=>[...document.querySelectorAll
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 const fine=matchMedia('(hover: hover) and (pointer: fine)');
 const norm=(e,el)=>{const r=el.getBoundingClientRect();return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];};
+const prefersReduced=()=>media.matches;
 
 /* ---------- Motion study dialog ---------- */
 function showDialog(d){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
 const motion=one('#motion-dialog'), video=one('#studio-video');
-all('[data-film]').forEach(btn=>btn.addEventListener('click',()=>{showDialog(motion);video.play().catch(()=>{});}));
-motion.addEventListener('close',()=>video.pause());
+if(motion&&video){all('[data-film]').forEach(btn=>btn.addEventListener('click',()=>{showDialog(motion);video.play().catch(()=>{});}));motion.addEventListener('close',()=>video.pause());}
 all('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 
 /* ---------- Credential flags ---------- */
@@ -19,13 +19,13 @@ const credential={
 };
 for(const flag of all('[data-flag]'))flag.addEventListener('click',()=>{
  all('[data-flag]').forEach(b=>b.setAttribute('aria-pressed',String(b===flag)));
- one('#credential-detail').textContent=credential[flag.dataset.flag];
+ const cd=one('#credential-detail');if(cd)cd.textContent=credential[flag.dataset.flag];
 });
 
 /* ---------- Material Lab ---------- */
 const material=one('[data-material]');
 for(const btn of all('[data-finish]'))btn.addEventListener('click',()=>{
- material.dataset.material=btn.dataset.finish;
+ if(material)material.dataset.material=btn.dataset.finish;
  all('[data-finish]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
 });
 
@@ -49,8 +49,8 @@ for(const btn of all('.magnetic,.magnetic-btn')){
 
 /* ---------- Hero parallax ---------- */
 const hero=one('.hero'), art=one('.hero-art'), artAlt=one('.hero-art-alt');
-hero.addEventListener('pointermove',e=>{if(media.matches||e.pointerType!=='mouse')return;const [x,y]=norm(e,hero);hero.style.setProperty('--hx',(x-.5)*-20+'px');hero.style.setProperty('--hy',(y-.5)*-18+'px');if(artAlt){artAlt.style.setProperty('--mx',(x*100)+'%');artAlt.style.setProperty('--my',(y*100)+'%');}});
-hero.addEventListener('pointerleave',()=>{hero.style.removeProperty('--hx');hero.style.removeProperty('--hy');if(artAlt){artAlt.style.removeProperty('--mx');artAlt.style.removeProperty('--my');}});
+if(hero){hero.addEventListener('pointermove',e=>{if(media.matches||e.pointerType!=='mouse')return;const [x,y]=norm(e,hero);hero.style.setProperty('--hx',(x-.5)*-20+'px');hero.style.setProperty('--hy',(y-.5)*-18+'px');if(artAlt){artAlt.style.setProperty('--mx',(x*100)+'%');artAlt.style.setProperty('--my',(y*100)+'%');}});
+hero.addEventListener('pointerleave',()=>{hero.style.removeProperty('--hx');hero.style.removeProperty('--hy');if(artAlt){artAlt.style.removeProperty('--mx');artAlt.style.removeProperty('--my');}});}
 
 /* ---------- Spotlight cursor glow ---------- */
 for(const card of all('.spotlight-card')){
@@ -101,6 +101,7 @@ for(const card of all('.flip-card')){
 /* ---------- Inquire → Client Door (preselect service) ---------- */
 const serviceSelect=one('#f-service');
 for(const btn of all('[data-inquire]'))btn.addEventListener('click',()=>{
+ if(!serviceSelect){location.href='index.html#client-door';return;}
  const want=btn.dataset.inquire;
  for(const opt of serviceSelect.options)if(opt.text.replace(/\s+/g,' ').trim()===want||opt.value===want)serviceSelect.value=opt.value||opt.text;
  serviceSelect.value=[...serviceSelect.options].find(o=>o.text===want)?.value??serviceSelect.value;
@@ -110,6 +111,7 @@ for(const btn of all('[data-inquire]'))btn.addEventListener('click',()=>{
 
 /* ---------- Client Door: brief assembly + copy ---------- */
 const form=one('#brief-form'), output=one('#brief-output'), result=one('#brief-text'), status=one('#brief-status');
+if(form&&output&&result&&status){
 form.addEventListener('submit',e=>{
  e.preventDefault();const fd=new FormData(form);
  const name=String(fd.get('name')||'').trim(), details=String(fd.get('details')||'').trim();
@@ -150,10 +152,12 @@ one('#copy-brief').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(result.value);status.textContent='Copied. It’s yours — Parlay already has the desk copy.';}
  catch{result.focus();result.select();status.textContent='Your brief is selected. Use your device’s Copy command.';}
 });
+}
 
 /* ---------- The Codex: simulated demo chat ---------- */
 (function(){
  const form=one('#codex-form'), input=one('#codex-input'), log=one('#codex-log');
+ if(!form||!input||!log)return;
  const moodEl=one('#codex-mood'), topicsEl=one('#codex-topics'), factsEl=one('#codex-facts');
  const topics=['the studio'], facts=[]; let mood='Curious & calm';
  const moods=[['ecstatic','Ecstatic'],['great','Doing great'],['good','Good'],['happy','Happy'],['excited','Excited'],['calm','Calm'],['okay','Okay'],['ok','Okay'],['fine','Fine, allegedly'],['tired','Tired'],['stressed','Stressed'],['busy','Busy'],['sad','Low'],['overwhelmed','Overwhelmed'],['focused','Locked in'],['creative','In a creative mood']];
