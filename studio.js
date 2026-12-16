@@ -186,7 +186,7 @@ one('#copy-brief').addEventListener('click',async()=>{
 })();
 
 /* ---------- Gravity: float & fall (the signature) ---------- */
-function GravityBox(container,opts){
+function GravityBox(container,opts){if(!container)return{setGravity(){}}; /* dec16 staging guard: live hero (with #hero-gravity) is not on the merged page; without this the unguarded call killed the Worlds gravity piece + founder lens below it */
  const chips=[...container.querySelectorAll('.g-chip')];
  const reduced=media.matches;
  if(reduced||!chips.length){container.classList.add('still');return null;}

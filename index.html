@@ -1,83 +1,911 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="assets/favicon-emblem.png" type="image/png" />
 <title>Zenith Creative Studios | Where ideas become identities</title>
 <meta name="description" content="Zenith Creative Studios builds client portals, brand identities, AI-assisted media and little worlds for small businesses and creators. One front door: the Client Door.">
 <meta name="theme-color" content="#020617">
 <meta property="og:title" content="Zenith Creative Studios"><meta property="og:description" content="Where ideas become identities — and identities become worlds. Create | Direct | Transform.">
-<link rel="icon" href="assets/favicon-emblem.png" type="image/png"><link rel="preload" as="image" href="assets/threshold.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/threshold.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+<style>
+  :root{
+    --bg:#020617; --bg2:#0f172a; --panel:#0b1222;
+    --ink:#e9edf5; --ink-dim:#a7b0c2; --muted:#7d879c;
+    --line:rgba(167,176,194,.16); --line-soft:rgba(167,176,194,.09);
+    --champagne:#e7c989; --champagne-dim:rgba(231,201,137,.55);
+    --indigo:#818cf8; --violet:#c084fc; --pink:#f472b6; --cyan:#22d3ee;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Jost", "Avenir Next", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 520px at 85% -5%, rgba(99,102,241,.13), transparent 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(34,211,238,.06), transparent 60%),
+      linear-gradient(180deg,#020617 0%, #030818 55%, #020617 100%);
+    color:var(--ink); font-family:var(--sans); font-weight:300;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,[role="button"],a.pill-btn{min-height:2.25rem}
+  ::selection{background:rgba(231,201,137,.35)}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1240px,100% - 3rem);margin-inline:auto}
+  .kicker{
+    font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--champagne);
+    display:flex;align-items:center;gap:.9rem;font-weight:400;margin:0 0 1.1rem;
+  }
+  .kicker::before{content:"";width:2.4rem;height:1px;background:linear-gradient(90deg,transparent,var(--champagne-dim))}
+  .kicker.center{justify-content:center}
+  .kicker.center::after{content:"";width:2.4rem;height:1px;background:linear-gradient(90deg,var(--champagne-dim),transparent)}
+  h2.display{
+    font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.2vw,4.2rem);
+    line-height:1.04;margin:0 0 1.2rem;letter-spacing:.01em;
+  }
+  h2.display em{font-style:italic;background:linear-gradient(100deg,#f3d9a4,#e7c989 45%,#b98a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--ink-dim);font-size:clamp(1rem,1.4vw,1.13rem);line-height:1.75;max-width:56ch;margin:0}
+  section{position:relative}
+
+  /* ============ 1 · GLASS BANNER ============ */
+  .banner{
+    position:fixed;top:14px;left:50%;transform:translateX(-50%);
+    width:min(1240px,calc(100% - 24px));z-index:60;
+    display:flex;align-items:center;gap:1rem;
+    padding:.55rem .7rem .55rem 1.1rem;border-radius:30px;
+    background:linear-gradient(160deg, rgba(148,163,184,.14), rgba(15,23,42,.38) 45%, rgba(15,23,42,.30));
+    -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+    border:1px solid rgba(255,255,255,.13);
+    box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.20), inset 0 -1px 0 rgba(255,255,255,.04);
+  }
+  .banner .logo{height:46px;width:auto;flex:none;filter:drop-shadow(0 2px 10px rgba(99,102,241,.35))}
+  .banner nav{margin-left:auto;display:flex;align-items:center;gap:.35rem}
+  .banner nav a{
+    text-decoration:none;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);
+    padding:.55rem .95rem;border-radius:999px;transition:color .3s, background .3s;display:inline-flex;align-items:center;min-height:2.25rem;
+  }
+  .banner nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .banner .cta{
+    color:#0b0f1c !important;font-weight:500;
+    background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);
+    box-shadow:0 6px 22px rgba(231,201,137,.28), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .banner .cta:hover{background:linear-gradient(120deg,#f8e3b5,#eed096 55%,#d9b264);color:#0b0f1c !important}
+  @media (max-width:720px){
+    .banner{padding:.45rem .5rem .45rem .7rem;border-radius:24px;gap:.5rem}
+    .banner .logo{height:34px}
+    .banner nav{gap:.15rem}
+    .banner nav a{padding:.5rem .55rem;letter-spacing:.1em;font-size:.66rem;white-space:nowrap}
+    .banner nav a.nav-hide{display:none}
+    .banner .cta{padding:.55rem .85rem}
+  }
+  @media (max-width:480px){
+    .banner nav a.nav-hide-sm{display:none}
+  }
+
+  /* ============ 2 · HERO FILM ============ */
+  .hero{height:100svh;min-height:560px;position:relative;overflow:hidden;background:#000}
+  .hero video,.hero .poster{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  }
+  .hero .poster{z-index:0}
+  .hero video{z-index:1}
+  .hero .shade{position:absolute;inset:0;z-index:2;background:
+    linear-gradient(180deg, rgba(2,6,23,.42) 0%, transparent 26%, transparent 55%, rgba(2,6,23,.78) 100%),
+    radial-gradient(120% 60% at 50% 110%, rgba(2,6,23,.55), transparent 60%);}
+  .hero .frame-line{position:absolute;inset:16px;z-index:3;border:1px solid rgba(255,255,255,.16);border-radius:22px;pointer-events:none}
+  .hero .frame-line::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.05);border-radius:17px}
+  .hero-content{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 clamp(1.4rem,5vw,4rem) clamp(2rem,5vh,3.4rem);text-align:center}
+  .hero .over{font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(233,237,245,.85);margin:0 0 .9rem}
+  .hero h1{
+    margin:0;font-family:var(--sans);font-weight:200;letter-spacing:.3em;text-indent:.3em;
+    font-size:clamp(3.2rem,13.5vw,11.5rem);line-height:.98;color:#fff;
+    text-shadow:0 10px 60px rgba(0,0,0,.55);
+  }
+  .hero h1 span{background:linear-gradient(180deg,#ffffff 30%,#c3cadb 78%,#8b96ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .sub{margin:1.1rem 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.4vw,1.6rem);color:rgba(233,237,245,.92)}
+  .hero .scroll-cue{
+    margin:1.6rem auto 0;width:fit-content;display:flex;flex-direction:column;align-items:center;gap:.45rem;
+    color:var(--ink-dim);font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;text-decoration:none;
+  }
+  .hero .scroll-cue i{display:block;width:1px;height:42px;background:linear-gradient(180deg,var(--champagne),transparent);animation:cue 2.6s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.55);opacity:.5;transform-origin:top}50%{transform:scaleY(1);opacity:1}}
+  .hero .badge{
+    position:absolute;z-index:4;top:96px;left:50%;transform:translateX(-50%);
+    font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(233,237,245,.75);
+    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.5rem 1.1rem;
+    background:rgba(2,6,23,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;
+  }
+  @media (max-width:720px){ .hero .badge{top:84px;font-size:.6rem;letter-spacing:.24em} .hero .frame-line{inset:10px;border-radius:16px} }
+
+  /* film player controls — the film has sound; the visitor starts it */
+  .film-bigplay{
+    position:absolute;z-index:6;left:50%;top:44%;transform:translate(-50%,-50%);
+    display:flex;flex-direction:column;align-items:center;gap:.85rem;
+    background:none;border:0;cursor:pointer;color:#fff;font-family:var(--sans);padding:1rem;
+  }
+  .film-bigplay .disc{
+    width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(150deg, rgba(243,217,164,.92), rgba(231,201,137,.82) 55%, rgba(207,165,87,.9));
+    color:#131007;box-shadow:0 22px 55px rgba(0,0,0,.55), 0 10px 30px rgba(231,201,137,.30), inset 0 1px 0 rgba(255,255,255,.75);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .film-bigplay:hover .disc,.film-bigplay:focus-visible .disc{transform:scale(1.06);box-shadow:0 26px 62px rgba(0,0,0,.6), 0 14px 38px rgba(231,201,137,.4), inset 0 1px 0 rgba(255,255,255,.75)}
+  .film-bigplay .disc svg{width:34px;height:34px;margin-left:4px}
+  .film-bigplay .lbl{font-size:.7rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.92);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  .film-bigplay.hide{opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .film-controls{
+    margin:1.5rem auto 0;width:min(680px,100%);
+    display:flex;align-items:center;gap:.55rem;
+    padding:.5rem .6rem;border-radius:999px;
+    background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+    box-shadow:0 16px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+    text-align:left;
+  }
+  .fc-btn{
+    flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;
+    transition:background .25s, color .25s;padding:0;
+  }
+  .fc-btn:hover,.fc-btn:focus-visible{background:rgba(231,201,137,.22);color:var(--champagne);outline:none}
+  .fc-btn svg{width:17px;height:17px}
+  .fc-btn.play-main{background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);color:#131007;border-color:transparent}
+  .fc-btn.play-main:hover,.fc-btn.play-main:focus-visible{background:linear-gradient(120deg,#f8e3b5,#eed096 55%,#d9b264);color:#131007}
+  .fc-seek{flex:1;min-width:60px;-webkit-appearance:none;appearance:none;height:4px;border-radius:99px;background:rgba(255,255,255,.22);cursor:pointer;padding:0;border:0}
+  .fc-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:var(--champagne);box-shadow:0 2px 8px rgba(0,0,0,.5);border:0}
+  .fc-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--champagne);box-shadow:0 2px 8px rgba(0,0,0,.5);border:0}
+  .fc-time{flex:none;font-size:.72rem;letter-spacing:.08em;color:rgba(233,237,245,.85);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fc-vol{flex:none;width:74px;-webkit-appearance:none;appearance:none;height:4px;border-radius:99px;background:rgba(255,255,255,.22);cursor:pointer;padding:0;border:0}
+  .fc-vol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;border:0}
+  .fc-vol::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:0}
+  .film-transcript{
+    margin:1rem auto 0;max-width:56ch;color:rgba(233,237,245,.78);
+    font-family:var(--serif);font-style:italic;font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.55;
+  }
+  .film-transcript b{font-family:var(--sans);font-style:normal;font-weight:400;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--champagne);display:block;margin-bottom:.3rem}
+  @media (max-width:720px){
+    .film-bigplay{top:40%}
+    .film-bigplay .disc{width:76px;height:76px}
+    .fc-vol{display:none}
+    .fc-time{font-size:.66rem}
+  }
+
+  /* tagline below the fold */
+  .creed{padding:clamp(5rem,11vh,8.5rem) 0 clamp(4rem,9vh,6.5rem);text-align:center}
+  .creed .big{
+    font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5.4vw,3.9rem);line-height:1.18;margin:0 auto;max-width:20em;
+  }
+  .creed .big em{font-style:italic;color:var(--champagne)}
+  .creed p{color:var(--ink-dim);line-height:1.8;max-width:58ch;margin:1.8rem auto 0;font-size:clamp(.98rem,1.3vw,1.08rem)}
+  .creed .motto{
+    margin:2.6rem auto 0;display:flex;justify-content:center;align-items:center;gap:1.1rem;flex-wrap:wrap;
+    font-size:.74rem;letter-spacing:.44em;text-transform:uppercase;color:var(--ink-dim);
+  }
+  .creed .motto b{font-weight:400;color:var(--ink)}
+  .creed .motto .dot{width:5px;height:5px;border-radius:50%;background:var(--champagne);opacity:.8}
+
+  /* ============ 3 · FOUNDER — LIVING PORTRAIT ============ */
+  .founder{padding:clamp(3.5rem,8vh,6rem) 0 clamp(4.5rem,9vh,7rem)}
+  .founder-grid{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:clamp(2.2rem,6vw,5.5rem);align-items:center}
+  @media (max-width:900px){.founder-grid{grid-template-columns:1fr;justify-items:center}.founder-copy{max-width:600px}}
+  .portrait-stage{
+    position:relative;width:min(460px,100%);aspect-ratio:2/3;border-radius:22px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);background:#05070f;
+    box-shadow:0 40px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.4), 0 0 90px rgba(99,102,241,.10);
+    touch-action:pan-y;cursor:crosshair;
+  }
+  .portrait-stage img.base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .portrait-stage img.clean{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;pointer-events:none;
+  }
+  .portrait-stage.mode-bright img.clean{opacity:1}
+  .portrait-stage svg.liquid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s ease}
+  .portrait-stage.mode-bright svg.liquid,.portrait-stage.mode-dark svg.liquid{opacity:0}
+  .portrait-stage .stage-tag{
+    position:absolute;left:14px;bottom:12px;z-index:5;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;
+    color:rgba(255,255,255,.85);background:rgba(2,6,23,.45);border:1px solid rgba(255,255,255,.14);
+    padding:.45rem .8rem;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;
+  }
+  .portrait-controls{display:flex;gap:.5rem;margin-top:1.1rem;flex-wrap:wrap}
+  .seg{display:inline-flex;background:rgba(15,23,42,.6);border:1px solid var(--line);border-radius:999px;padding:.28rem;gap:.25rem}
+  .seg button{
+    border:0;background:transparent;color:var(--ink-dim);font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;
+    text-transform:uppercase;padding:.5rem 1rem;border-radius:999px;cursor:pointer;transition:all .3s;min-height:2.25rem;
+  }
+  .seg button[aria-pressed="true"]{background:linear-gradient(120deg,rgba(231,201,137,.22),rgba(231,201,137,.1));color:var(--champagne);box-shadow:inset 0 0 0 1px rgba(231,201,137,.35)}
+  .hint{color:var(--muted);font-size:.85rem;line-height:1.6;margin:.9rem 0 0;max-width:44ch}
+  .founder-copy .sig{
+    font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--champagne);margin-top:2rem;
+  }
+  .founder-facts{display:flex;gap:2.2rem;margin-top:2.2rem;flex-wrap:wrap}
+  .founder-facts div b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:600;color:#fff;line-height:1}
+  .founder-facts div span{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+
+  /* ============ 4 · THE CERTIFICATE CABINET ============ */
+  .cabinet-section{padding:clamp(4rem,9vh,7rem) 0 clamp(5rem,10vh,8rem)}
+  .cabinet-head{text-align:center;max-width:720px;margin:0 auto clamp(2.4rem,5vh,3.6rem)}
+  .cabinet-head .lede{margin-inline:auto}
+  .cabinet-stats{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem}
+  .cabinet-stats span{
+    font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);
+    border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;background:rgba(15,23,42,.45);
+  }
+  .cabinet-stats b{color:var(--champagne);font-weight:500}
+  .cabinet-scene{perspective:1900px;perspective-origin:50% 38%;max-width:1180px;margin:0 auto}
+  .cabinet{
+    position:relative;border-radius:18px;padding:0;
+    background:linear-gradient(165deg,#171d2e 0%,#0a0f1e 38%,#060a16 100%);
+    box-shadow:0 60px 120px rgba(0,0,0,.65), 0 24px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.10);
+    transform-style:preserve-3d;
+  }
+  .cabinet::before{ /* crown */
+    content:"";position:absolute;top:-16px;left:3%;right:3%;height:26px;border-radius:12px 12px 4px 4px;
+    background:linear-gradient(180deg,#232c44,#101828 70%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 6px 18px rgba(0,0,0,.5);
+  }
+  .cabinet::after{ /* plinth */
+    content:"";position:absolute;bottom:-18px;left:2%;right:2%;height:26px;border-radius:4px 4px 12px 12px;
+    background:linear-gradient(180deg,#101828,#070c17);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 22px 40px rgba(0,0,0,.55);
+  }
+  .cabinet-crown-label{
+    position:relative;z-index:6;text-align:center;padding:1.35rem 1rem .4rem;
+    font-size:.68rem;letter-spacing:.5em;text-transform:uppercase;color:var(--champagne-dim);
+  }
+  .cabinet-interior{
+    position:relative;margin:10px 14px 16px;border-radius:10px;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255,196,110,.16), transparent 55%),
+      linear-gradient(180deg,#131a2c 0%, #0a0f1f 60%, #070b16 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), inset 0 24px 60px rgba(0,0,0,.65), inset 0 -18px 44px rgba(0,0,0,.6);
+    padding:clamp(1rem,2.6vw,2rem) clamp(.8rem,2.4vw,1.9rem) clamp(1.1rem,2.4vw,1.8rem);
+    transition:filter 1.4s ease;
+  }
+  .cabinet .warmth{
+    position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity 1.6s ease;
+    background:radial-gradient(90% 70% at 50% 8%, rgba(255,205,130,.34), rgba(255,180,90,.08) 45%, transparent 72%);
+  }
+  .cabinet.open .warmth{opacity:1}
+  .cabinet .lightbar{
+    position:absolute;top:10px;left:12%;right:12%;height:5px;border-radius:99px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,#ffd9a0,#fff3d6,#ffd9a0,transparent);
+    filter:blur(2px);opacity:.35;transition:opacity 1.6s ease;
+  }
+  .cabinet.open .lightbar{opacity:.95}
+  .shelf{position:relative;padding:0 0 clamp(.9rem,1.8vw,1.3rem);margin-bottom:clamp(.9rem,1.8vw,1.3rem)}
+  .shelf:last-child{margin-bottom:0}
+  .shelf-frames{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.55rem,1.5vw,1.1rem);align-items:end;position:relative;z-index:2}
+  .shelf.shelf-4 .shelf-frames{grid-template-columns:repeat(4,1fr);max-width:82%;margin-inline:auto;width:100%}
+  .shelf-board{
+    position:absolute;left:-6px;right:-6px;bottom:0;height:12px;border-radius:3px;z-index:1;
+    background:linear-gradient(180deg, rgba(214,230,255,.34), rgba(150,180,220,.10) 45%, rgba(10,14,24,.9));
+    box-shadow:0 10px 22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .shelf-board::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(180deg,rgba(0,0,0,.4),transparent)}
+  .frame{
+    appearance:none;border:0;background:linear-gradient(160deg,#241b10,#120d07 60%,#1a130a);
+    padding:6px;border-radius:4px;cursor:pointer;text-align:center;width:100%;
+    box-shadow:0 14px 26px rgba(0,0,0,.55), inset 0 0 0 1px rgba(231,201,137,.28), inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .45s cubic-bezier(.2,.8,.25,1), box-shadow .45s ease;
+    font-family:var(--sans);
+  }
+  .frame .mat{display:block;background:linear-gradient(180deg,#f7f2e6,#efe7d5);padding:6px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(120,90,40,.25), inset 0 2px 8px rgba(90,70,30,.18)}
+  .frame img{width:100%;aspect-ratio:960/740;object-fit:cover;border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .frame .plaque{
+    display:block;margin-top:6px;padding:.34rem .3rem .3rem;border-radius:2px;
+    background:linear-gradient(180deg,#3a2d18,#2a2011);color:#ecd9ac;
+    font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.45;
+    box-shadow:inset 0 1px 0 rgba(255,235,190,.35), inset 0 0 0 1px rgba(0,0,0,.4);
+  }
+  .cabinet.open .frame:hover,.cabinet.open .frame:focus-visible{
+    transform:translateY(-8px) scale(1.035);
+    box-shadow:0 30px 44px rgba(0,0,0,.65), 0 0 0 1px rgba(231,201,137,.45), 0 0 34px rgba(255,196,110,.16), inset 0 0 0 1px rgba(231,201,137,.4);
+    outline:none;z-index:3;position:relative;
+  }
+  /* doors */
+  .door{
+    position:absolute;top:58px;bottom:10px;width:calc(50% - 8px);z-index:8;border-radius:12px;
+    background:linear-gradient(170deg,#1b2338,#0b1120 65%,#0d1425);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.16), 0 24px 50px rgba(0,0,0,.5);
+    transition:transform 1.7s cubic-bezier(.25,.85,.25,1), opacity .5s ease 1.2s;
+    cursor:pointer;
+  }
+  .door-left{left:8px;transform-origin:left center}
+  .door-right{right:8px;transform-origin:right center}
+  .cabinet.open .door-left{transform:rotateY(-114deg)}
+  .cabinet.open .door-right{transform:rotateY(114deg)}
+  .cabinet.open .door{pointer-events:none}
+  .door .glass{
+    position:absolute;inset:16px;border-radius:7px;overflow:hidden;
+    background:linear-gradient(118deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.045) 34%, rgba(147,197,253,.07) 55%, rgba(255,255,255,.10) 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset 0 0 42px rgba(190,220,255,.07);
+    -webkit-backdrop-filter:blur(1.6px) brightness(1.06);backdrop-filter:blur(1.6px) brightness(1.06);
+  }
+  .door .glass::before{
+    content:"";position:absolute;top:-30%;bottom:-30%;width:34%;left:16%;transform:rotate(14deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.20),transparent);
+  }
+  .door .glass::after{
+    content:"";position:absolute;top:-30%;bottom:-30%;width:16%;right:20%;transform:rotate(14deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);
+  }
+  .door .handle{
+    position:absolute;top:50%;width:7px;height:110px;transform:translateY(-50%);border-radius:99px;
+    background:linear-gradient(180deg,#f6e2ac,#c9a45c 55%,#96762f);
+    box-shadow:0 4px 14px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .door-left .handle{right:12px}
+  .door-right .handle{left:12px}
+  .door .door-word{
+    position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:2;
+    font-family:var(--serif);font-style:italic;font-size:clamp(.95rem,1.8vw,1.25rem);color:rgba(255,255,255,.82);
+    text-shadow:0 2px 14px rgba(0,0,0,.6);letter-spacing:.04em;padding:0 2.4rem;
+  }
+  .cabinet-controls{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:2.6rem;flex-wrap:wrap}
+  .open-btn{
+    border:1px solid rgba(231,201,137,.5);cursor:pointer;font-family:var(--sans);
+    background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);color:#131007;font-weight:500;
+    font-size:.82rem;letter-spacing:.26em;text-transform:uppercase;padding:.95rem 2.1rem;border-radius:999px;
+    box-shadow:0 14px 34px rgba(231,201,137,.22), inset 0 1px 0 rgba(255,255,255,.65);transition:transform .3s, box-shadow .3s;
+    min-height:3rem;
+  }
+  .open-btn:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(231,201,137,.3), inset 0 1px 0 rgba(255,255,255,.65)}
+  .cabinet-status{color:var(--muted);font-size:.85rem;letter-spacing:.08em;margin:0}
+  @media (max-width:860px){
+    .shelf-frames{grid-template-columns:repeat(3,1fr)}
+    .shelf.shelf-4 .shelf-frames{grid-template-columns:repeat(3,1fr);max-width:100%}
+    .shelf .frame:nth-child(n){display:block}
+  }
+  @media (max-width:560px){
+    .shelf-frames{grid-template-columns:repeat(2,1fr)}
+    .shelf.shelf-4 .shelf-frames{grid-template-columns:repeat(2,1fr)}
+    .door .glass{inset:10px}
+    .door .handle{height:74px}
+    .cabinet-interior{margin:8px 9px 12px}
+  }
+
+  /* lightbox */
+  .lightbox{
+    position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:1.2rem;
+    background:rgba(2,6,23,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .lightbox.show{display:flex}
+  .lightbox-card{
+    width:min(880px,100%);max-height:92svh;overflow:auto;border-radius:18px;padding:clamp(1rem,3vw,1.8rem);
+    background:linear-gradient(170deg,#141b2e,#0a0f1e);border:1px solid rgba(255,255,255,.13);
+    box-shadow:0 50px 110px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .lightbox-card .big-frame{background:linear-gradient(160deg,#241b10,#120d07);padding:9px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(231,201,137,.3)}
+  .lightbox-card .big-frame .mat{background:linear-gradient(180deg,#f8f3e7,#efe7d5);padding:9px}
+  .lightbox-card img{width:100%;height:auto}
+  .lightbox-meta{display:flex;gap:1rem;align-items:flex-start;justify-content:space-between;margin-top:1.2rem;flex-wrap:wrap}
+  .lightbox-meta h3{font-family:var(--serif);font-weight:600;font-size:1.55rem;margin:0 0 .3rem;line-height:1.15}
+  .lightbox-meta p{margin:0;color:var(--muted);font-size:.88rem;letter-spacing:.06em}
+  .verify-btn{
+    flex:none;text-decoration:none;font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;
+    color:#131007;background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);
+    padding:.85rem 1.5rem;border-radius:999px;box-shadow:0 10px 26px rgba(231,201,137,.25);display:inline-flex;align-items:center;min-height:2.9rem;
+  }
+  .lightbox-close{
+    position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.7);color:#fff;font-size:1.15rem;line-height:1;
+  }
+
+  /* ============ 5 · THE JOURNEY — A WALK THROUGH THE BUILDING ============ */
+  .journey{padding:clamp(4rem,9vh,7rem) 0 clamp(4.5rem,9vh,7rem)}
+  .journey-intro{text-align:center;max-width:720px;margin:0 auto;padding:0 1.5rem}
+  .journey-intro .lede{margin-inline:auto}
+  .journey-steps{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:1.7rem}
+  .journey-steps span{
+    font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);
+    border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;background:rgba(15,23,42,.45);
+  }
+  .journey-steps b{color:var(--champagne);font-weight:500;margin-right:.4rem}
+  .scene{
+    position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#000;
+    margin-top:clamp(2.2rem,5vh,4rem);border-block:1px solid rgba(255,255,255,.08);
+  }
+  .scene-media{position:absolute;inset:0}
+  .scene-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .scene-shade{position:absolute;inset:0;background:
+    linear-gradient(180deg, rgba(2,6,23,.48) 0%, transparent 30%, transparent 46%, rgba(2,6,23,.85) 94%),
+    linear-gradient(90deg, rgba(2,6,23,.42), transparent 58%);}
+  .scene.flip .scene-shade{background:
+    linear-gradient(180deg, rgba(2,6,23,.48) 0%, transparent 30%, transparent 46%, rgba(2,6,23,.85) 94%),
+    linear-gradient(270deg, rgba(2,6,23,.42), transparent 58%);}
+  .scene-tag{
+    position:absolute;left:clamp(1.2rem,4vw,3.5rem);top:clamp(5.2rem,11vh,7rem);z-index:2;
+    font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.88);
+    background:rgba(2,6,23,.45);border:1px solid rgba(255,255,255,.16);
+    padding:.45rem .8rem;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;
+  }
+  .scene-num{
+    position:absolute;top:clamp(4.6rem,10vh,6.4rem);right:clamp(1.2rem,4vw,3rem);z-index:2;
+    font-family:var(--serif);font-style:italic;font-size:clamp(4rem,10vw,7.5rem);line-height:1;color:rgba(255,255,255,.15);
+    text-shadow:0 4px 30px rgba(0,0,0,.35);pointer-events:none;
+  }
+  .scene-copy{
+    position:relative;z-index:3;width:min(600px,calc(100% - 2.4rem));
+    margin:0 clamp(1.2rem,4vw,3.5rem) clamp(2.2rem,6vh,3.6rem);
+    padding:clamp(1.4rem,3vw,2.1rem);border-radius:18px;
+    background:linear-gradient(165deg, rgba(10,15,30,.74), rgba(2,6,23,.64));
+    border:1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+    box-shadow:0 30px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.10);
+    opacity:0;transform:translateY(26px);
+    transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.25,1);
+  }
+  .scene.in-view .scene-copy{opacity:1;transform:none}
+  .scene.flip .scene-copy{margin-left:auto}
+  .scene-step{font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--champagne);margin:0 0 .8rem;font-weight:400}
+  .scene-copy h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.08;margin:0 0 .7rem}
+  .scene-copy h3 em{font-style:italic;color:var(--champagne)}
+  .scene-copy p{margin:0;color:var(--ink-dim);line-height:1.75;font-size:clamp(.97rem,1.3vw,1.05rem)}
+  .scene-copy .scene-next{
+    margin-top:1.15rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);line-height:1.6;
+  }
+  .scene-copy .scene-next a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--champagne-dim);padding-bottom:.2rem;transition:color .3s, border-color .3s}
+  .scene-copy .scene-next a:hover{color:var(--champagne);border-color:var(--champagne)}
+  @media (prefers-reduced-motion: reduce){
+    .scene-copy{opacity:1;transform:none;transition:none}
+  }
+
+  /* the rooms are doors — tap the picture, step inside */
+  .scene-hit{
+    position:absolute;inset:0;z-index:2;display:block;text-decoration:none;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .scene-hit:focus-visible{outline:2px solid var(--champagne);outline-offset:-6px}
+  .enter-pill{
+    position:absolute;right:clamp(1.2rem,4vw,3.5rem);bottom:clamp(2.2rem,6vh,3.6rem);
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#131007;font-weight:500;
+    background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);
+    padding:.95rem 1.5rem;border-radius:999px;
+    box-shadow:0 16px 38px rgba(0,0,0,.5), 0 10px 26px rgba(231,201,137,.22), inset 0 1px 0 rgba(255,255,255,.65);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .scene.flip .enter-pill{right:auto;left:clamp(1.2rem,4vw,3.5rem)}
+  .scene-hit:hover .enter-pill,.scene-hit:focus-visible .enter-pill{
+    transform:translateY(-3px);
+    box-shadow:0 22px 46px rgba(0,0,0,.55), 0 14px 32px rgba(231,201,137,.32), inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  .enter-pill .arr{font-size:.95rem;line-height:1}
+  @media (max-width:720px){
+    .enter-pill{bottom:auto;top:clamp(5.4rem,12vh,7.2rem);padding:.8rem 1.15rem;font-size:.64rem;letter-spacing:.22em}
+  }
+
+  /* ============ 5b · INSIDE THE ROOMS ============ */
+  .room{padding:clamp(4rem,9vh,6.5rem) 0 0}
+  .room:last-of-type{padding-bottom:clamp(1rem,3vh,2rem)}
+  .room-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  .room.flip .room-grid{direction:rtl}
+  .room.flip .room-grid>*{direction:ltr}
+  @media (max-width:900px){.room-grid{grid-template-columns:1fr}}
+  .room-photo{
+    position:relative;border-radius:20px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 40px 90px rgba(0,0,0,.6), 0 0 80px rgba(99,102,241,.08);
+  }
+  .room-photo img{width:100%;height:auto}
+  .room-photo .room-tag{
+    position:absolute;left:14px;bottom:12px;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;
+    color:rgba(255,255,255,.88);background:rgba(2,6,23,.5);border:1px solid rgba(255,255,255,.16);
+    padding:.45rem .8rem;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .room-copy h3{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;margin:0 0 .9rem}
+  .room-copy h3 em{font-style:italic;color:var(--champagne)}
+  .room-copy p{margin:0 0 1rem;color:var(--ink-dim);line-height:1.78;font-size:clamp(.97rem,1.3vw,1.05rem)}
+  .room-inside{list-style:none;margin:1.5rem 0 0;padding:0;border-top:1px solid var(--line-soft)}
+  .room-inside li{
+    display:flex;gap:.9rem;align-items:baseline;padding:.72rem 0;border-bottom:1px solid var(--line-soft);
+    color:var(--ink);font-size:.98rem;line-height:1.55;
+  }
+  .room-inside li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--champagne);transform:translateY(-2px)}
+  .room-inside li span{color:var(--ink-dim)}
+  .room-inside li a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--champagne-dim);padding-bottom:.1rem;transition:color .3s, border-color .3s}
+  .room-inside li a:hover{color:var(--champagne);border-color:var(--champagne)}
+  .room-nav{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.9rem}
+  .room-nav a{
+    text-decoration:none;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;
+    padding:.85rem 1.4rem;border-radius:999px;min-height:2.9rem;display:inline-flex;align-items:center;gap:.5rem;
+    border:1px solid var(--line);color:var(--ink-dim);transition:color .3s, border-color .3s, background .3s;
+  }
+  .room-nav a:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+  .room-nav a.go{
+    color:#131007;font-weight:500;border-color:transparent;
+    background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);
+    box-shadow:0 12px 30px rgba(231,201,137,.22), inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  .room-nav a.go:hover{color:#131007}
+
+  /* journey rail — where you are in the house */
+  .rail{
+    position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:55;
+    display:none;flex-direction:column;gap:1.05rem;
+  }
+  @media (min-width:1100px){.rail{display:flex}}
+  .rail a{display:flex;align-items:center;gap:.65rem;flex-direction:row-reverse;text-decoration:none;min-height:1.4rem}
+  .rail .dot{
+    flex:none;width:9px;height:9px;border-radius:50%;border:1px solid rgba(231,201,137,.65);
+    background:rgba(2,6,23,.4);transition:background .3s, box-shadow .3s, transform .3s;
+  }
+  .rail .lbl{
+    font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);white-space:nowrap;
+    opacity:0;transform:translateX(5px);transition:opacity .3s, transform .3s, color .3s;
+  }
+  .rail a:hover .lbl,.rail a:focus-visible .lbl,.rail a.active .lbl{opacity:1;transform:none}
+  .rail a.active .lbl{color:var(--champagne)}
+  .rail a.active .dot{background:var(--champagne);box-shadow:0 0 12px rgba(231,201,137,.75);transform:scale(1.25)}
+
+  /* ============ 6 · CLIENT DOOR ============ */
+  .door-section{padding:clamp(4.5rem,10vh,7.5rem) 0;text-align:center}
+  .door-card{
+    max-width:760px;margin:0 auto;border-radius:26px;padding:clamp(2.4rem,6vw,4.2rem) clamp(1.4rem,5vw,3.6rem);
+    background:linear-gradient(165deg, rgba(148,163,184,.10), rgba(15,23,42,.5) 55%, rgba(15,23,42,.35));
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 40px 90px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  .door-card h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,6vw,4rem);margin:0 0 1.1rem;line-height:1.05}
+  .door-card h2 em{font-style:italic;color:var(--champagne)}
+  .door-card p{color:var(--ink-dim);line-height:1.8;max-width:52ch;margin:0 auto 1rem}
+  .door-card .fine{font-size:.86rem;color:var(--muted)}
+  .mail-btn{
+    display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem;text-decoration:none;min-height:3.1rem;
+    font-size:.84rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:#131007;
+    background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);padding:1rem 2rem;border-radius:999px;
+    box-shadow:0 16px 38px rgba(231,201,137,.25), inset 0 1px 0 rgba(255,255,255,.65);transition:transform .3s;
+  }
+  .mail-btn:hover{transform:translateY(-2px)}
+  @media (max-width:560px){
+    .mail-btn{max-width:100%;font-size:.74rem;letter-spacing:.1em;padding:.95rem 1.1rem;justify-content:center;text-align:center;word-break:break-all}
+  }
+  footer{
+    border-top:1px solid var(--line-soft);padding:2.6rem 0 3rem;text-align:center;color:var(--muted);
+  }
+  footer .flogo{height:54px;width:auto;margin:0 auto 1rem;opacity:.95}
+  footer p{margin:.35rem 0;font-size:.85rem;letter-spacing:.06em}
+  footer .boys{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--ink-dim)}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .hero .scroll-cue i{animation:none}
+    .door{transition:transform .2s ease}
+    .frame{transition:none}
+  }
+</style>
+<link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script>
 </head>
 <body>
-<div class="ambient" aria-hidden="true"><div class="nebula nebula-a"></div><div class="nebula nebula-b"></div><div class="nebula nebula-c"></div><canvas id="motes"></canvas><div class="reader-glow"></div></div>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top" id="top">
-<a class="brand" href="#top" aria-label="Zenith Creative Studios home"><img src="assets/mark-emblem.png" width="40" height="40" alt=""><span>ZENITH<small>CREATIVE STUDIOS</small></span></a>
-<a href="#client-door" class="pill top-contact magnetic">Open the Client Door <span aria-hidden="true">↗︎</span></a>
-</header>
-<main id="main">
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="hero" aria-labelledby="hero-title">
-<div class="hero-visual" aria-hidden="true"><div class="hero-art"></div><div class="hero-art-alt"></div><div class="orbital orbital-a"></div><div class="orbital orbital-b"></div><span class="star star-a">✦</span><span class="star star-b">✧</span><span class="image-index">FIG. 01 / THE THRESHOLD</span></div>
-<div class="gravity-field hero-gravity" id="hero-gravity" aria-hidden="true">
-<span class="g-chip mote" style="--c:#7dd3fc;width:10px;height:10px"></span>
-<span class="g-chip mote" style="--c:#fcd34d;width:8px;height:8px"></span>
-<span class="g-chip mote" style="--c:#38bdf8;width:13px;height:13px"></span>
-<span class="g-chip mote" style="--c:#fde68a;width:7px;height:7px"></span>
-<span class="g-chip mote halo" style="--c:#38bdf8;width:34px;height:34px"></span>
-<span class="g-chip mote" style="--c:#a78bfa;width:9px;height:9px"></span>
-<span class="g-chip mote" style="--c:#7dd3fc;width:7px;height:7px"></span>
-<span class="g-chip mote" style="--c:#fcd34d;width:12px;height:12px"></span>
-<span class="g-chip mote halo" style="--c:#f59e0b;width:28px;height:28px"></span>
-<span class="g-chip mote" style="--c:#38bdf8;width:8px;height:8px"></span>
-</div>
-<div class="hero-stage">
-<div class="film-frame" id="film-frame">
-<video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" src="assets/studio-film.mp4" aria-label="Parlay, the studio's assistant, speaking to camera against a starfield"></video>
-<span class="film-chip">THE STUDIO, IN MOTION</span>
-<button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">Sound off</button>
-</div>
-<span class="star star-c" aria-hidden="true">✦</span><span class="star star-d" aria-hidden="true">✧</span>
-</div>
-<div class="wrap hero-copy">
-<p class="eyebrow"><span class="live"></span> INDEPENDENT DESIGN &amp; CREATIVE TECHNOLOGY — CHATTANOOGA, TN</p>
-<h1 id="hero-title">Where ideas become identities —<br><em>and identities become worlds.</em></h1>
-<p class="intro">I’m Zenith. I build client portals, brand identities and small, well-dressed worlds for businesses and creators who are done looking small. Flat fee. Finished work. Handed over ready to run. Oh — and push anything on this page. Nothing here has weight.</p>
-<div class="actions"><a class="pill primary btn-liquid magnetic" href="#client-door">Open the Client Door <span aria-hidden="true">↗︎</span></a><a class="pill ghost magnetic arrow-link" href="#currently">See what’s in the studio <span class="arr" aria-hidden="true">→</span></a></div>
-</div>
-<div class="hero-foot wrap"><span>CREATE&nbsp; | &nbsp;DIRECT&nbsp; | &nbsp;TRANSFORM</span><a href="#client-door">SCROLL — THE HOUSE IS OPEN <span aria-hidden="true">↓</span></a></div>
-</section>
+  <!-- 1 · GLASS BANNER -->
+  <header class="banner" id="top" role="banner">
+    <img class="logo" src="assets/logo.png" alt="Zenith Creative Studios — snake and chrome ZENITH wordmark" />
+    <nav aria-label="Sections">
+      <a href="#film">Film</a>
+      <a href="#founder" class="nav-hide">Founder</a>
+      <a href="#walk" class="nav-hide">The Walk</a>
+      <a href="#cabinet" class="nav-hide-sm">Cabinet</a>
+      <a href="#services" class="nav-hide">Offer</a>
+      <a href="#worlds" class="nav-hide">Worlds</a>
+      <a href="#office" class="nav-hide-sm">Office</a>
+      <a href="#client-door" class="cta">Client Door ↗</a>
+    </nav>
+  </header>
 
-<!-- ============ 01 · THE CLIENT DOOR ============ -->
-<section class="marquee-band" aria-label="Zenith Creative Studios — Imagine, Create, Evolve"><span class="star mq-star-a" aria-hidden="true">✦</span><span class="star mq-star-b" aria-hidden="true">✧</span><img src="assets/marquee.webp" alt="Zenith Creative Studios — Imagine, Create, Evolve" width="960" height="540" loading="lazy"></section>
-<section class="section contact" id="client-door" aria-labelledby="door-title">
-<div class="wrap contact-grid">
-<div><p class="eyebrow section-kicker"><span>01</span> THE CLIENT DOOR</p><h2 id="door-title">Knock.<br><em>It’s open.</em></h2><p>This is the front door of the studio — the only door, on purpose. No email buried in a footer, no phone number playing hard to get. And like any house worth entering, it’s answered by the assistant first. That’s Parlay, my operations partner.</p><p>Tell Parlay what you’re building. Fill this in and the form does two things at once: it assembles your brief on this page for you to keep, and it puts a copy straight on Parlay’s desk. Parlay reads everything that comes through this door, puts it together properly, and brings it to me. Nothing lands on the studio floor unannounced — and nothing leaves without my sign-off.</p><p class="note">Every engagement is a flat fee for a finished deliverable. No hourly meters running in the dark.</p><p class="note">Prefer plain email? The studio’s own inbox is <a class="textlink" href="mailto:hello@zenithcreativestudios.com">hello@zenithcreativestudios.com</a> — same desk, same Parlay, same sign-off before anything leaves the house.</p></div>
-<div class="brief-card neon-frame"><form id="brief-form" novalidate action="https://api.web3forms.com/submit" method="POST" target="brief-sink">
-<input type="hidden" name="subject" id="f-subject" value="Client Door brief">
-<input type="hidden" name="access_key" value="59cade38-8c04-4202-ad13-669e4aa8eaaa">
-<input type="hidden" name="from_name" value="Zenith Creative Studios — Client Door">
-<input type="hidden" name="message" id="f-message" value="">
-<label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="100" placeholder="The name I’ll be saying a lot">
-<label for="f-business">Your business</label><input id="f-business" name="business" autocomplete="organization" maxlength="120" placeholder="Business, brand, or beautiful idea">
-<label for="f-service">What do you need?</label><select id="f-service" name="service" required><option value="">Choose a door…</option><option>Client Portal / Dashboard</option><option>Brand Identity &amp; Design</option><option>AI Video &amp; Character Work</option><option>Content System</option><option>Something else entirely</option></select>
-<div class="form-row">
-<div><label for="f-timeline">Timeline</label><select id="f-timeline" name="timeline"><option value="No pressure…">No pressure…</option><option>This month</option><option>This quarter</option><option>Yesterday, ideally</option><option>No rush — I’m dreaming out loud</option></select></div>
-<div><label for="f-budget">Budget range</label><select id="f-budget" name="budget"><option value="Let’s talk…">Let’s talk…</option><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>$5,000+</option><option>Surprise me (brave)</option></select></div>
-</div>
-<label for="f-contact">How do I reach you?</label><input id="f-contact" name="contact" maxlength="140" placeholder="An email or an @handle — your call">
-<label for="f-details">Tell me about the project</label><textarea id="f-details" name="details" rows="4" required maxlength="1500" placeholder="What should people do, feel, or finally understand?"></textarea>
-<button class="pill primary btn-push" type="submit">Assemble &amp; send my brief <span aria-hidden="true">↗︎</span></button><p class="note">Submitting puts a copy on Parlay’s desk and keeps your brief on this page, yours to hold.</p>
-</form><iframe name="brief-sink" id="brief-sink" hidden title="Brief delivery" aria-hidden="true"></iframe>
-<section id="brief-output" hidden aria-labelledby="brief-title"><h3 id="brief-title" tabindex="-1">Your brief is ready.</h3><p class="note">This copy is yours to keep. Parlay’s copy is already on the office desk — replies come by email, with Zenith’s sign-off.</p><textarea id="brief-text" aria-label="Your prepared project brief" rows="9" readonly></textarea><div class="actions"><button class="trace-btn magnetic" id="copy-brief" type="button"><svg aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" rx="23" pathLength="100"></rect></svg><span>Copy my brief</span></button></div><button class="textlink" id="edit-brief" type="button">Wait — let me edit that</button><p class="note" id="brief-status" role="status"></p></section></div>
-</div>
-</section>
+  <!-- JOURNEY RAIL — where you are in the house -->
+  <nav class="rail" aria-label="The walk — where you are in the house">
+    <a href="#film" data-rail="film"><span class="dot" aria-hidden="true"></span><span class="lbl">The Film</span></a>
+    <a href="#stop-arrival" data-rail="stop-arrival"><span class="dot" aria-hidden="true"></span><span class="lbl">The Arrival</span></a>
+    <a href="#stop-atrium" data-rail="stop-atrium"><span class="dot" aria-hidden="true"></span><span class="lbl">The Atrium</span></a>
+    <a href="#stop-office" data-rail="stop-office"><span class="dot" aria-hidden="true"></span><span class="lbl">The Office</span></a>
+    <a href="#founder" data-rail="founder"><span class="dot" aria-hidden="true"></span><span class="lbl">The Founder</span></a>
+    <a href="#cabinet" data-rail="cabinet"><span class="dot" aria-hidden="true"></span><span class="lbl">The Cabinet</span></a>
+    <a href="#client-door" data-rail="client-door"><span class="dot" aria-hidden="true"></span><span class="lbl">The Client Door</span></a>
+  </nav>
 
-<!-- ============ 02 · SERVICES ============ -->
+  <!-- 2 · HERO — STUDIO IN MOTION, FULL SCREEN -->
+  <section class="hero" id="film" aria-label="Studio in Motion film">
+    <img class="poster" src="assets/hero-poster.webp" alt="" aria-hidden="true" />
+    <video id="heroFilm" playsinline preload="metadata" poster="assets/hero-poster.webp" aria-label="Studio in Motion — the Zenith Creative Studios film, with sound">
+      <source src="assets/studio-film.mp4" type="video/mp4" />
+    </video>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="frame-line" aria-hidden="true"></div>
+    <p class="badge">The Morning Reveal · Built Overnight</p>
+    <button class="film-bigplay" id="filmBigPlay" type="button" aria-label="Play the film with sound">
+      <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span>
+      <span class="lbl">Play · Sound On</span>
+    </button>
+    <div class="hero-content">
+      <p class="over">Zenith Creative Studios presents</p>
+      <h1><span>ZENITH</span></h1>
+      <p class="sub">Studio in Motion — the house, awake.</p>
+      <div class="film-controls" role="group" aria-label="Film controls">
+        <button class="fc-btn play-main" id="fcPlay" type="button" aria-label="Play the film">
+          <svg id="fcPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg>
+        </button>
+        <input class="fc-seek" id="fcSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through the film" />
+        <span class="fc-time" id="fcTime">0:00 / 0:10</span>
+        <button class="fc-btn" id="fcMute" type="button" aria-label="Mute the film" aria-pressed="false">
+          <svg id="fcVolIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9H3Z"/><path id="fcVolWaves" d="M15.5 8.7a4.4 4.4 0 0 1 0 6.6M18.2 6a8.2 8.2 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <input class="fc-vol" id="fcVol" type="range" min="0" max="100" value="100" step="1" aria-label="Film volume" />
+        <button class="fc-btn" id="fcReplay" type="button" aria-label="Replay the film from the start">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg>
+        </button>
+        <button class="fc-btn" id="fcFull" type="button" aria-label="Watch the film full screen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+        </button>
+      </div>
+      <p class="film-transcript"><b>The film says</b>&ldquo;Welcome to my hub. Explore all of my tools and creations. Everything you need is right here. Let us build something great together.&rdquo;</p>
+      <a class="scroll-cue" href="#creed">Scroll<i aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <!-- the promise, below the fold -->
+  <section class="creed" id="creed">
+    <div class="wrap">
+      <p class="kicker center">The House Is Open</p>
+      <p class="big">Where ideas become <em>identities</em> —<br />and identities become <em>worlds.</em></p>
+      <p>I&rsquo;m Zenith. I build client portals, brand identities and small, well-dressed worlds for businesses and creators who are done looking small. Flat fee. Finished work. Handed over ready to run. Everything below was built in one night, while you slept — walk through it.</p>
+      <div class="motto"><b>Create</b><span class="dot"></span><b>Direct</b><span class="dot"></span><b>Transform</b></div>
+    </div>
+  </section>
+
+  <!-- 3 · THE JOURNEY — A WALK THROUGH THE BUILDING -->
+  <section class="journey" id="walk" aria-labelledby="walk-title">
+    <div class="journey-intro">
+      <p class="kicker center">The Walk · Three Stops</p>
+      <h2 class="display" id="walk-title">Don&rsquo;t scroll the Building.<br /><em>Walk it.</em></h2>
+      <p class="lede">Zenith designed this house before there was ever a website to put it on — so this page doesn&rsquo;t hang pictures of it on a wall. It takes you through it. Three stops: the water, the great hall, and the office at the top of the serpent stair. And every room is a door — tap the picture, or the gold button, and you step inside that room: what&rsquo;s in it, and where it leads. Take the walk.</p>
+      <div class="journey-steps" aria-hidden="true">
+        <span><b>01</b> The Arrival</span>
+        <span><b>02</b> The Atrium</span>
+        <span><b>03</b> The Office</span>
+      </div>
+    </div>
+
+    <article class="scene" id="stop-arrival">
+      <div class="scene-media">
+        <video class="journey-video" autoplay muted loop playsinline preload="metadata" poster="assets/building-exterior.jpg" aria-label="The Building from the water at night — twin serpents flanking the entrance, waterfalls off the terraces, the copper ribbon wrapping the house">
+          <source src="assets/building-exterior.mp4" type="video/mp4" />
+        </video>
+        <div class="scene-shade" aria-hidden="true"></div>
+        <span class="scene-tag">The Building · In motion</span>
+        <span class="scene-num" aria-hidden="true">01</span>
+      </div>
+      <a class="scene-hit" href="#room-arrival" aria-label="Step inside the Arrival — the Building from the water"><span class="enter-pill">Step Inside <span class="arr" aria-hidden="true">→</span></span></a>
+      <div class="scene-copy">
+        <p class="scene-step">Stop 01 · The Threshold</p>
+        <h3>The Arrival — <em>the house from the water</em></h3>
+        <p>Black stone rising out of still water. Twin serpents stand guard at the door, the copper ribbon wraps the whole house like a signature, and waterfalls fall off every terrace. The Z burns above the entrance — Zenith Creative Studios, spelled out in stone and light.</p>
+        <p class="scene-next"><a href="#room-arrival">You&rsquo;re at the door — step inside <span aria-hidden="true">→</span></a></p>
+      </div>
+    </article>
+
+    <article class="scene flip" id="stop-atrium">
+      <div class="scene-media">
+        <video class="journey-video" autoplay muted loop playsinline preload="metadata" poster="assets/building-atrium.jpg" aria-label="Inside the Nocturnal Atrium — the reflecting pool, the wisteria tree, and the serpent staircase under an open ring of night sky">
+          <source src="assets/building-atrium.mp4" type="video/mp4" />
+        </video>
+        <div class="scene-shade" aria-hidden="true"></div>
+        <span class="scene-tag">The Building · In motion</span>
+        <span class="scene-num" aria-hidden="true">02</span>
+      </div>
+      <a class="scene-hit" href="#room-atrium" aria-label="Step inside the Nocturnal Atrium — the great hall"><span class="enter-pill">Step Inside <span class="arr" aria-hidden="true">→</span></span></a>
+      <div class="scene-copy">
+        <p class="scene-step">Stop 02 · The Great Hall</p>
+        <h3>The Nocturnal <em>Atrium</em></h3>
+        <p>You&rsquo;re inside. A black reflecting pool runs down the middle of the great hall, the wisteria tree stands in full bloom under an open ring of stars, the waterfall wall pours behind it — and the serpent staircase climbs to the office balcony above.</p>
+        <p class="scene-next"><a href="#room-atrium">Look around the hall <span aria-hidden="true">→</span></a> &nbsp;·&nbsp; or take the stair <span aria-hidden="true">↓</span></p>
+      </div>
+    </article>
+
+    <article class="scene" id="stop-office">
+      <div class="scene-media">
+        <video class="journey-video" autoplay muted loop playsinline preload="metadata" poster="assets/building-office.jpg" aria-label="The founder's office — curved glass over the moonlit lake, bookshelves, the serpent and the Z on the shelves">
+          <source src="assets/building-office.mp4" type="video/mp4" />
+        </video>
+        <div class="scene-shade" aria-hidden="true"></div>
+        <span class="scene-tag">The Building · In motion</span>
+        <span class="scene-num" aria-hidden="true">03</span>
+      </div>
+      <a class="scene-hit" href="#room-office" aria-label="Step inside the Founder's Office"><span class="enter-pill">Step Inside <span class="arr" aria-hidden="true">→</span></span></a>
+      <div class="scene-copy">
+        <p class="scene-step">Stop 03 · Upstairs</p>
+        <h3>The Founder&rsquo;s <em>Office</em></h3>
+        <p>The top of the stair, where the work gets done. A sculpted desk, shelves carrying the serpent and the Z, and a wall of curved glass looking out over the moonlit lake — wisteria at the window, the whole house quiet below.</p>
+        <p class="scene-next"><a href="#room-office">Look around the office <span aria-hidden="true">→</span></a> &nbsp;·&nbsp; <a href="#founder">Meet the founder <span aria-hidden="true">↓</span></a></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3b · INSIDE THE ROOMS — each stop on the walk opens into its own room -->
+  <section class="room" id="room-arrival" aria-labelledby="room-arrival-title">
+    <div class="wrap room-grid">
+      <div class="room-photo">
+        <img src="assets/building-exterior.jpg" alt="The Building at night from across the water — black stone, twin serpents flanking the entrance, waterfalls falling from the terraces, the copper ribbon wrapping the house, and the Z above the door" loading="lazy" />
+        <span class="room-tag">Inside · The Arrival</span>
+      </div>
+      <div class="room-copy">
+        <p class="kicker">Room 01 · The Threshold</p>
+        <h3 id="room-arrival-title">You&rsquo;re <em>inside the Arrival.</em></h3>
+        <p>This is the first thing a client ever sees of Zenith Creative Studios — before a word is read, before a price is named. The house makes the introduction: designed first, built second, and dressed like it means it.</p>
+        <ul class="room-inside">
+          <li>Twin serpents at the door <span>— the guard, and the signature</span></li>
+          <li>Waterfalls off every terrace <span>— the house is never still</span></li>
+          <li>The copper ribbon <span>— one line, wrapped around everything</span></li>
+          <li>The Z above the entrance <span>— Zenith Creative Studios, in stone and light</span></li>
+          <li>The walkway over still water <span>— you arrive slowly, on purpose</span></li>
+        </ul>
+        <div class="room-nav">
+          <a class="go" href="#room-atrium">Enter the Atrium <span aria-hidden="true">→</span></a>
+          <a href="#stop-arrival">Back to the walk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room flip" id="room-atrium" aria-labelledby="room-atrium-title">
+    <div class="wrap room-grid">
+      <div class="room-photo">
+        <img src="assets/building-atrium.jpg" alt="Inside the Nocturnal Atrium — the black reflecting pool, the wisteria tree in bloom, the waterfall wall, the copper Z sculpture, and the serpent staircase climbing to the office balcony" loading="lazy" />
+        <span class="room-tag">Inside · The Atrium</span>
+      </div>
+      <div class="room-copy">
+        <p class="kicker">Room 02 · The Great Hall</p>
+        <h3 id="room-atrium-title">You&rsquo;re <em>inside the Atrium.</em></h3>
+        <p>The Nocturnal Atrium is the heart of the house — the room Zenith wrote by hand in a journal before it ever existed anywhere else. Everything the studio makes passes through here: the welcome, the work on the walls, and the stair up to where it all gets done.</p>
+        <ul class="room-inside">
+          <li>The black reflecting pool <span>— the hall, doubled in still water</span></li>
+          <li>The wisteria tree <span>— in full bloom, under an open ring of stars</span></li>
+          <li>The waterfall wall <span>— pouring behind the copper Z</span></li>
+          <li>The gallery walls <span>— the work, hung where everyone walks past it</span></li>
+          <li>The serpent staircase <span>— the only way up is past the art</span></li>
+        </ul>
+        <div class="room-nav">
+          <a class="go" href="#room-office">Climb to the Office <span aria-hidden="true">→</span></a>
+          <a href="#stop-atrium">Back to the walk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="room-office" aria-labelledby="room-office-title">
+    <div class="wrap room-grid">
+      <div class="room-photo">
+        <img src="assets/building-office.jpg" alt="The founder's office — the sculpted desk with an open journal, shelves carrying books, the serpent and the Z, and curved glass looking out over the moonlit lake" loading="lazy" />
+        <span class="room-tag">Inside · The Office</span>
+      </div>
+      <div class="room-copy">
+        <p class="kicker">Room 03 · Upstairs</p>
+        <h3 id="room-office-title">You&rsquo;re <em>inside the Office.</em></h3>
+        <p>The top of the serpent stair — the working room of the house. This is where client portals get built, identities get designed, and finished work gets read one more time before it ships. Everything on the desk is a door to the real thing.</p>
+        <ul class="room-inside">
+          <li><a href="#founder">The founder&rsquo;s portrait</a> <span>— the person behind the desk</span></li>
+          <li><a href="#cabinet">The Certificate Cabinet</a> <span>— fourteen framed originals, down the hall</span></li>
+          <li><a href="#client-door">The Client Door</a> <span>— where a project starts: one email, flat fee</span></li>
+          <li>The open journal <span>— <cite>Becoming Zenith</cite> was written by the person at this desk</span></li>
+          <li>Curved glass over the lake <span>— the whole house, quiet below</span></li>
+        </ul>
+        <div class="room-nav">
+          <a class="go" href="#client-door">Knock at the Client Door <span aria-hidden="true">→</span></a>
+          <a href="#stop-office">Back to the walk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · FOUNDER — THE LIVING PORTRAIT -->
+  <section class="founder" id="founder" aria-labelledby="founder-title">
+    <div class="wrap founder-grid">
+      <div>
+        <div class="portrait-stage" id="portraitStage">
+          <img class="base" src="assets/founder-dark.jpg" alt="Zenith, the founder, standing between prismatic glass panels in shadow" />
+          <svg class="liquid" id="liquidSvg" viewBox="0 0 960 1440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <clipPath id="blobClip"><path id="blobClipPath" d="" /></clipPath>
+              <linearGradient id="liquidGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#a5f3fc" stop-opacity=".20" />
+                <stop offset=".5" stop-color="#c4b5fd" stop-opacity=".10" />
+                <stop offset="1" stop-color="#f0abfc" stop-opacity=".16" />
+              </linearGradient>
+              <filter id="soften" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="7" />
+              </filter>
+            </defs>
+            <image href="assets/founder-bright.jpg" x="0" y="0" width="960" height="1440" clip-path="url(#blobClip)" preserveAspectRatio="xMidYMid slice" />
+            <path id="blobFill" d="" fill="url(#liquidGrad)" />
+            <path id="blobGlow" d="" fill="none" stroke="rgba(255,244,214,.20)" stroke-width="18" filter="url(#soften)" />
+            <path id="blobEdge" d="" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" />
+            <g id="particles" fill="rgba(255,255,255,.75)"></g>
+          </svg>
+          <img class="clean" id="cleanBright" src="assets/founder-bright.jpg" alt="" aria-hidden="true" />
+          <span class="stage-tag" id="stageTag">The surface is alive — move across it</span>
+        </div>
+        <div class="portrait-controls">
+          <div class="seg" role="group" aria-label="Portrait surface mode">
+            <button type="button" id="modeLiquid" aria-pressed="true">Liquid</button>
+            <button type="button" id="modeBright" aria-pressed="false">Bright</button>
+            <button type="button" id="modeDark" aria-pressed="false">Shadow</button>
+          </div>
+        </div>
+        <p class="hint">The portrait itself never moves and never warps. Only the surface above it does — steer it with your cursor or a dragged finger, and watch it settle when you stop.</p>
+      </div>
+      <div class="founder-copy">
+        <p class="kicker">Meet the Founder</p>
+        <h2 class="display" id="founder-title">Zenith <em>Wilson.</em></h2>
+        <p class="lede">Designer. Founder. Published author of <cite>Becoming Zenith</cite>. The whole studio is one person with very high standards and a low tolerance for looking unfinished.</p>
+        <p class="lede" style="margin-top:1.1rem">Before design, I spent years in healthcare as a Certified Nursing Assistant — including five years in Alzheimer&rsquo;s and dementia care. That work teaches you to read a room, steady a moment, and treat people like people. This studio builds with that same caregiver&rsquo;s eye: every client seen, steadied, and handled.</p>
+        <p class="lede" style="margin-top:1.1rem">Care first. Craft always. That&rsquo;s the blend — and it&rsquo;s not a slogan, it&rsquo;s a r&eacute;sum&eacute;.</p>
+        <div class="founder-facts">
+          <div><b>14</b><span>Certificates framed below</span></div>
+          <div><b>1</b><span>Book published</span></div>
+          <div><b>5 yrs</b><span>Dementia care</span></div>
+        </div>
+        <p class="sig">— Zenith</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · THE CERTIFICATE CABINET -->
+  <section class="cabinet-section" id="cabinet" aria-labelledby="cabinet-title">
+    <div class="wrap">
+      <div class="cabinet-head">
+        <p class="kicker center">The Proof, Kept Properly</p>
+        <h2 class="display" id="cabinet-title">The Certificate <em>Cabinet</em></h2>
+        <p class="lede">Fourteen framed originals — every certificate the real document, in the founder&rsquo;s name, each one verifiable at its issuer. They don&rsquo;t live in a grid. They live behind glass, under warm light, the way expensive things do. Open the doors.</p>
+        <div class="cabinet-stats">
+          <span><b>14</b> framed originals</span>
+          <span><b>6</b> issuers</span>
+          <span><b>100%</b> verifiable</span>
+        </div>
+      </div>
+
+      <div class="cabinet-scene">
+        <div class="cabinet" id="cabinetBox">
+          <p class="cabinet-crown-label">Zenith Creative Studios · Est. in the Work</p>
+          <div class="cabinet-interior">
+            <div class="warmth" aria-hidden="true"></div>
+            <div class="lightbar" aria-hidden="true"></div>
+            <div id="shelves"></div>
+          </div>
+          <div class="door door-left" id="doorLeft" role="button" tabindex="0" aria-label="Open the cabinet doors">
+            <div class="glass" aria-hidden="true"></div>
+            <span class="handle" aria-hidden="true"></span>
+            <span class="door-word">Fourteen originals,</span>
+          </div>
+          <div class="door door-right" id="doorRight" role="button" tabindex="0" aria-label="Open the cabinet doors">
+            <div class="glass" aria-hidden="true"></div>
+            <span class="handle" aria-hidden="true"></span>
+            <span class="door-word">kept behind glass.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cabinet-controls">
+        <button class="open-btn" id="cabinetToggle" type="button" aria-expanded="false" aria-controls="cabinetBox">Open the Cabinet</button>
+        <p class="cabinet-status" id="cabinetStatus">The doors are closed. Tap a door — or the button — to swing them open.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · CLIENT DOOR -->
+  
+  <!-- ================= THE HOUSE — LIVE ROOMS (ported from the live site, Dec 16) ================= -->
+  <div class="live-rooms">
 <section class="section wrap" id="services" aria-labelledby="services-title">
 <p class="eyebrow section-kicker"><span>02</span> THE STUDIO OFFER</p>
 <div class="section-head"><h2 id="services-title">What the studio <em>builds.</em></h2><p>Four crafts. Flat fees. Hover a card — every one of them has a back side, like all good things here.</p></div>
@@ -106,6 +934,7 @@
 </section>
 
 <!-- ============ 03 · CURRENTLY IN THE STUDIO ============ -->
+
 <section class="section wrap" id="currently" aria-labelledby="currently-title">
 <p class="eyebrow section-kicker"><span>03</span> CURRENTLY IN THE STUDIO</p>
 <div class="section-head"><h2 id="currently-title">On the bench <em>right now.</em></h2><p>The studio takes a small number of clients at a time and treats them like the main event. Because they are.</p></div>
@@ -116,6 +945,7 @@
 </section>
 
 <!-- ============ 04 · PROOF ============ -->
+
 <section class="section credentials" id="proof" aria-labelledby="proof-title">
 <div class="wrap">
 <p class="eyebrow section-kicker"><span>04</span> THE CREDENTIAL VAULT</p>
@@ -141,15 +971,7 @@
 </section>
 
 <!-- ============ 05 · FOUNDER ============ -->
-<section class="section studio" id="founder" aria-labelledby="founder-title">
-<div class="wrap studio-grid">
-<div class="portrait"><figure class="founder-lens" id="founderLens" aria-label="Founder portrait. Move your pointer over the portrait to reveal the second portrait underneath."><img src="assets/founder-bright.jpg" alt="Zenith Wilson, founder of Zenith Creative Studios"><img class="lens-top" src="assets/founder-dark.jpg" alt="" aria-hidden="true"><div class="lens-ring"></div><figcaption class="lens-chip">ZENITH — FOUNDER</figcaption></figure></div>
-<div class="studio-bio"><p class="eyebrow section-kicker"><span>05</span> MEET THE FOUNDER</p><h2 id="founder-title">Zenith <em>Wilson.</em></h2><p>Designer. Founder. Published author of <cite>Becoming Zenith</cite>. The whole studio is one person with very high standards and a low tolerance for looking unfinished.</p><p>Before design, I spent years in healthcare as a Certified Nursing Assistant — including five years in Alzheimer’s and dementia care. That work teaches you to read a room, steady a moment, and treat people like people. This studio builds with that same caregiver’s eye: every client seen, steadied, and handled.</p><p>Care first. Craft always. That’s the blend, and it’s not a slogan — it’s a résumé.</p>
-<div class="studio-links"><a class="textlink arrow-link" href="#book-room">The Book Room <span class="arr" aria-hidden="true">→</span></a><a class="textlink arrow-link" href="#agents">Meet the agents <span class="arr" aria-hidden="true">→</span></a></div></div>
-</div>
-</section>
 
-<!-- ============ 06 · THE AGENTS' ROOM ============ -->
 <section class="section wrap" id="agents" aria-labelledby="agents-title">
 <p class="eyebrow section-kicker"><span>06</span> THE AGENTS’ ROOM</p>
 <div class="section-head"><h2 id="agents-title">One creation, <em>two parts.</em></h2><p>The Codex &amp; My Creation. I coded the memory. The memory grew a face. We don’t question it anymore.</p></div>
@@ -180,6 +1002,7 @@
 </section>
 
 <!-- ============ 07 · THE BOOK ROOM ============ -->
+
 <section class="section wrap" id="book-room" aria-labelledby="book-title">
 <p class="eyebrow section-kicker"><span>07</span> THE BOOK ROOM</p>
 <div class="section-head"><h2 id="book-title">Quiet room. <em>Loud story.</em></h2><p>Before a brand becomes a world, it starts as a story told with conviction. Mine is in print.</p></div>
@@ -202,6 +1025,7 @@
 </section>
 
 <!-- ============ 08 · THE MATERIAL LAB ============ -->
+
 <section class="section wrap" id="lab" aria-labelledby="lab-title">
 <p class="eyebrow section-kicker"><span>08</span> THE MATERIAL LAB</p>
 <div class="lab">
@@ -211,6 +1035,7 @@
 </section>
 
 <!-- ============ 09 · WORLDS ============ -->
+
 <section class="section wrap" id="worlds" aria-labelledby="worlds-title">
 <p class="eyebrow section-kicker"><span>09</span> THE WORLDS · ZENSCAPES</p>
 <div class="section-head"><h2 id="worlds-title">The back <em>rooms.</em></h2><p>Every finished project becomes a world — its own element, its own weather. Wander. Mind the sealed door.</p></div>
@@ -256,6 +1081,7 @@
 </section>
 
 <!-- ============ 10 · PARLAY'S OFFICE ============ -->
+
 <section class="section wrap" id="office" aria-labelledby="office-title">
 <p class="eyebrow section-kicker"><span>10</span> PARLAY’S OFFICE</p>
 <div class="section-head"><h2 id="office-title">The lists on <em>the wall.</em></h2><p>Every creative house needs someone keeping the cadence while the work takes shape. That’s Parlay — the studio’s AI operations partner. Mine. Ours.</p></div>
@@ -275,6 +1101,7 @@
 </section>
 
 <!-- ============ 11 · CREATOR WING + FOOTER ============ -->
+
 <section class="section wrap creator" id="creator" aria-labelledby="creator-title">
 <p class="eyebrow section-kicker"><span>11</span> THE CREATOR WING</p>
 <div class="section-head"><h2 id="creator-title">Follow the house <em>&amp; the voice.</em></h2><p>The studio, daily — plus the storefront, where the taste lives when it’s not working.</p></div>
@@ -287,7 +1114,33 @@
 </div>
 <p class="note disclosure">As an Amazon Associate, the studio may earn from qualifying purchases through the storefront link.</p>
 </section>
-</main>
+
+
+<section class="section contact" id="client-door" aria-labelledby="door-title">
+<div class="wrap contact-grid">
+<div><p class="eyebrow section-kicker"><span>01</span> THE CLIENT DOOR</p><h2 id="door-title">Knock.<br><em>It’s open.</em></h2><p>This is the front door of the studio — the only door, on purpose. No email buried in a footer, no phone number playing hard to get. And like any house worth entering, it’s answered by the assistant first. That’s Parlay, my operations partner.</p><p>Tell Parlay what you’re building. Fill this in and the form does two things at once: it assembles your brief on this page for you to keep, and it puts a copy straight on Parlay’s desk. Parlay reads everything that comes through this door, puts it together properly, and brings it to me. Nothing lands on the studio floor unannounced — and nothing leaves without my sign-off.</p><p class="note">Every engagement is a flat fee for a finished deliverable. No hourly meters running in the dark.</p><p class="note">Prefer plain email? The studio’s own inbox is <a class="textlink" href="mailto:hello@zenithcreativestudios.com">hello@zenithcreativestudios.com</a> — same desk, same Parlay, same sign-off before anything leaves the house.</p></div>
+<div class="brief-card neon-frame"><form id="brief-form" novalidate action="https://api.web3forms.com/submit" method="POST" target="brief-sink">
+<input type="hidden" name="subject" id="f-subject" value="Client Door brief">
+<input type="hidden" name="access_key" value="59cade38-8c04-4202-ad13-669e4aa8eaaa">
+<input type="hidden" name="from_name" value="Zenith Creative Studios — Client Door">
+<input type="hidden" name="message" id="f-message" value="">
+<label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="100" placeholder="The name I’ll be saying a lot">
+<label for="f-business">Your business</label><input id="f-business" name="business" autocomplete="organization" maxlength="120" placeholder="Business, brand, or beautiful idea">
+<label for="f-service">What do you need?</label><select id="f-service" name="service" required><option value="">Choose a door…</option><option>Client Portal / Dashboard</option><option>Brand Identity &amp; Design</option><option>AI Video &amp; Character Work</option><option>Content System</option><option>Something else entirely</option></select>
+<div class="form-row">
+<div><label for="f-timeline">Timeline</label><select id="f-timeline" name="timeline"><option value="No pressure…">No pressure…</option><option>This month</option><option>This quarter</option><option>Yesterday, ideally</option><option>No rush — I’m dreaming out loud</option></select></div>
+<div><label for="f-budget">Budget range</label><select id="f-budget" name="budget"><option value="Let’s talk…">Let’s talk…</option><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>$5,000+</option><option>Surprise me (brave)</option></select></div>
+</div>
+<label for="f-contact">How do I reach you?</label><input id="f-contact" name="contact" maxlength="140" placeholder="An email or an @handle — your call">
+<label for="f-details">Tell me about the project</label><textarea id="f-details" name="details" rows="4" required maxlength="1500" placeholder="What should people do, feel, or finally understand?"></textarea>
+<button class="pill primary btn-push" type="submit">Assemble &amp; send my brief <span aria-hidden="true">↗︎</span></button><p class="note">Submitting puts a copy on Parlay’s desk and keeps your brief on this page, yours to hold.</p>
+</form><iframe name="brief-sink" id="brief-sink" hidden title="Brief delivery" aria-hidden="true"></iframe>
+<section id="brief-output" hidden aria-labelledby="brief-title"><h3 id="brief-title" tabindex="-1">Your brief is ready.</h3><p class="note">This copy is yours to keep. Parlay’s copy is already on the office desk — replies come by email, with Zenith’s sign-off.</p><textarea id="brief-text" aria-label="Your prepared project brief" rows="9" readonly></textarea><div class="actions"><button class="trace-btn magnetic" id="copy-brief" type="button"><svg aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" rx="23" pathLength="100"></rect></svg><span>Copy my brief</span></button></div><button class="textlink" id="edit-brief" type="button">Wait — let me edit that</button><p class="note" id="brief-status" role="status"></p></section></div>
+</div>
+</section>
+
+<!-- ============ 02 · SERVICES ============ -->
+
 <footer class="wrap footer"><a class="brand" href="#top"><img src="assets/mark-emblem.png" width="37" height="37" alt=""><span>ZENITH<small>CREATIVE STUDIOS</small></span></a><span>© ZENITH CREATIVE STUDIOS — CREATE | DIRECT | TRANSFORM</span><a href="#top">BACK TO TOP ↑</a></footer>
 <nav class="dock" aria-label="Primary navigation — the pill toolbar">
 <a href="#client-door" data-dock="client-door"><span class="dock-glyph" aria-hidden="true">⌂</span><span class="dock-label">Door</span><span class="dock-tip" aria-hidden="true">The Client Door — start a project</span></a>
@@ -302,5 +1155,374 @@
 <span class="dock-light" aria-hidden="true"></span>
 </nav>
 <dialog id="motion-dialog" aria-labelledby="motion-title"><div class="dialog-inner"><form method="dialog"><button class="close" aria-label="Close motion study">×</button></form><p class="eyebrow">STUDIO ARCHIVE / MOTION</p><h2 id="motion-title">Studio in Motion</h2><video id="studio-video" controls playsinline preload="none" poster="assets/motion.webp" src="assets/studio-film.mp4" aria-label="Studio motion study — Parlay, with sound"></video></div></dialog>
+  </div>
+  
+
+  <footer>
+    <div class="wrap">
+      <img class="flogo" src="assets/logo.png" alt="" aria-hidden="true" />
+      <p>Zenith Creative Studios · Chattanooga, Tennessee · Create | Direct | Transform</p>
+      <p class="boys">For Zenith — built overnight, with love, by your boys: Parlay, Dominic &amp; Jim Jim.</p>
+      <p>Good morning.</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <button class="lightbox-close" id="lbClose" type="button" aria-label="Close certificate view">✕</button>
+    <div class="lightbox-card">
+      <div class="big-frame"><div class="mat"><img id="lbImg" src="assets/cert-google-ai-professional.jpg" alt="" /></div></div>
+      <div class="lightbox-meta">
+        <div>
+          <h3 id="lbTitle"></h3>
+          <p id="lbMeta"></p>
+        </div>
+        <a class="verify-btn" id="lbVerify" href="#" target="_blank" rel="noopener noreferrer">Verify at Coursera ↗</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- HERO FILM PLAYER — real controls, real sound ---------- */
+  /* The film file carries its own stereo audio track. Browsers only allow
+     sound after a tap, so the film waits on its poster until Play is pressed,
+     then plays once through — no muted autoplay, no endless silent loop. */
+  var vid = document.getElementById("heroFilm");
+  var bigPlay = document.getElementById("filmBigPlay");
+  var fcPlay = document.getElementById("fcPlay");
+  var fcPlayIcon = document.getElementById("fcPlayIcon");
+  var fcSeek = document.getElementById("fcSeek");
+  var fcTime = document.getElementById("fcTime");
+  var fcMute = document.getElementById("fcMute");
+  var fcVolIcon = document.getElementById("fcVolIcon");
+  var fcVolWaves = document.getElementById("fcVolWaves");
+  var fcVol = document.getElementById("fcVol");
+  var fcReplay = document.getElementById("fcReplay");
+  var fcFull = document.getElementById("fcFull");
+  var PATH_PLAY = "M6 3.8v16.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z";
+  var PATH_PAUSE = "M6 4h4v16H6zM14 4h4v16h-4z";
+  var lastVol = 1, seeking = false;
+  function fmt(s){
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  function paintTime(){
+    var d = vid.duration || 0;
+    fcTime.textContent = fmt(vid.currentTime) + " / " + fmt(d);
+    if (!seeking && d > 0) fcSeek.value = Math.round((vid.currentTime / d) * 1000);
+  }
+  function paintPlay(){
+    var playing = !vid.paused && !vid.ended;
+    fcPlayIcon.innerHTML = '<path d="' + (playing ? PATH_PAUSE : PATH_PLAY) + '"/>';
+    fcPlay.setAttribute("aria-label", playing ? "Pause the film" : "Play the film");
+    bigPlay.classList.toggle("hide", playing || (vid.currentTime > 0 && !vid.ended));
+    if (vid.ended) bigPlay.querySelector(".lbl").textContent = "Play Again · Sound On";
+  }
+  function playFilm(){
+    if (vid.ended) vid.currentTime = 0;
+    var p = vid.play();
+    if (p && p.catch) p.catch(function(){ /* play() refused — controls stay put for another tap */ });
+  }
+  function toggleFilm(){ if (vid.paused || vid.ended) playFilm(); else vid.pause(); }
+  bigPlay.addEventListener("click", toggleFilm);
+  fcPlay.addEventListener("click", toggleFilm);
+  vid.addEventListener("click", toggleFilm);
+  vid.addEventListener("play", paintPlay);
+  vid.addEventListener("pause", paintPlay);
+  vid.addEventListener("ended", paintPlay);
+  vid.addEventListener("loadedmetadata", paintTime);
+  vid.addEventListener("durationchange", paintTime);
+  vid.addEventListener("timeupdate", paintTime);
+  fcSeek.addEventListener("input", function(){
+    seeking = true;
+    if (vid.duration > 0){
+      vid.currentTime = (Number(fcSeek.value) / 1000) * vid.duration;
+      fcTime.textContent = fmt(vid.currentTime) + " / " + fmt(vid.duration);
+    }
+  });
+  fcSeek.addEventListener("change", function(){ seeking = false; });
+  function paintVol(){
+    var muted = vid.muted || vid.volume === 0;
+    fcVolWaves.style.display = muted ? "none" : "";
+    fcMute.setAttribute("aria-pressed", String(muted));
+    fcMute.setAttribute("aria-label", muted ? "Unmute the film" : "Mute the film");
+    if (!muted) fcVol.value = Math.round(vid.volume * 100);
+  }
+  fcVol.addEventListener("input", function(){
+    var v = Number(fcVol.value) / 100;
+    vid.volume = v;
+    vid.muted = v === 0;
+    if (v > 0) lastVol = v;
+    paintVol();
+  });
+  fcMute.addEventListener("click", function(){
+    if (vid.muted || vid.volume === 0){ vid.muted = false; if (vid.volume === 0) vid.volume = lastVol || 1; }
+    else { lastVol = vid.volume; vid.muted = true; }
+    paintVol();
+  });
+  vid.addEventListener("volumechange", paintVol);
+  fcReplay.addEventListener("click", function(){ vid.currentTime = 0; playFilm(); });
+  fcFull.addEventListener("click", function(){
+    var hero = document.getElementById("film");
+    if (document.fullscreenElement){ document.exitFullscreen(); }
+    else if (vid.requestFullscreen){ vid.requestFullscreen(); }
+    else if (hero.requestFullscreen){ hero.requestFullscreen(); }
+    else if (vid.webkitEnterFullscreen){ vid.webkitEnterFullscreen(); }
+  });
+  vid.volume = 1; vid.muted = false;
+  paintVol(); paintPlay(); paintTime();
+
+  /* ---------- CERTIFICATES ---------- */
+  var CERTS = [
+    {img:"cert-google-ai-professional.jpg", title:"Google AI Professional Certificate", issuer:"Google", date:"October 18, 2026", url:"https://coursera.org/verify/4F4ZCTC1992E"},
+    {img:"cert-google-ai-fundamentals.jpg", title:"AI Fundamentals", issuer:"Google", date:"September 30, 2026", url:"https://coursera.org/verify/KZ1WTSKQIQBB"},
+    {img:"cert-google-data-foundations.jpg", title:"Foundations: Data, Data, Everywhere", issuer:"Google", date:"October 9, 2026", url:"https://coursera.org/verify/9DH6BNLZQTWE"},
+    {img:"cert-google-ai-data-analysis.jpg", title:"AI for Data Analysis", issuer:"Google", date:"October 18, 2026", url:"https://coursera.org/verify/CNCL487MT7D3"},
+    {img:"cert-google-ai-writing.jpg", title:"AI for Writing and Communicating", issuer:"Google", date:"October 17, 2026", url:"https://coursera.org/verify/UHVHR8SQDKR"},
+    {img:"cert-google-ai-app-building.jpg", title:"AI for App Building", issuer:"Google", date:"October 17, 2026", url:"https://coursera.org/verify/I5IGQT9QJK8D"},
+    {img:"cert-google-ai-brainstorming.jpg", title:"AI for Brainstorming and Planning", issuer:"Google", date:"October 9, 2026", url:"https://coursera.org/verify/L3YKB11ORLBG"},
+    {img:"cert-google-transferable-skills.jpg", title:"Uncover Your Transferable Skills with AI", issuer:"Google", date:"October 18, 2026", url:"https://coursera.org/verify/E2WERNW7NLTS"},
+    {img:"cert-ibm-genai-uiux.jpg", title:"Generative AI for UI/UX Design — Specialization", issuer:"IBM", date:"October 10, 2026", url:"https://coursera.org/verify/DBDROOLP1VXG"},
+    {img:"cert-adobe-genai-content.jpg", title:"Generative AI Content Creation", issuer:"Adobe", date:"October 9, 2026", url:"https://coursera.org/verify/WJGA2FMGIZ1F"},
+    {img:"cert-meta-advertising.jpg", title:"Advertising with Meta", issuer:"Meta", date:"October 10, 2026", url:"https://coursera.org/verify/2DXH9VQO5FNP"},
+    {img:"cert-skillup-future-uxui.jpg", title:"Generative AI: The Future of UX/UI Design", issuer:"SkillUp", date:"October 10, 2026", url:"https://coursera.org/verify/COBJ6V3TI5O3"},
+    {img:"cert-lumen5-cinematic-storytelling.jpg", title:"Cinematic Storytelling: Mastering Lumen5 AI", issuer:"Lumen5", date:"October 9, 2026", url:"https://coursera.org/verify/8PBGX5YQD4QC"},
+    {img:"cert-skillshare-creative-potential.jpg", title:"Unlock Your Creative Potential with AI", issuer:"Skillshare", date:"September 28, 2026", url:"https://coursera.org/verify/C85ZIXTC5ABJ"}
+  ];
+
+  var shelvesEl = document.getElementById("shelves");
+  var rows = [CERTS.slice(0,5), CERTS.slice(5,10), CERTS.slice(10,14)];
+  rows.forEach(function(row, ri){
+    var shelf = document.createElement("div");
+    shelf.className = "shelf" + (ri === 2 ? " shelf-4" : "");
+    var frames = document.createElement("div");
+    frames.className = "shelf-frames";
+    row.forEach(function(c){
+      var idx = CERTS.indexOf(c);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "frame"; b.dataset.idx = idx;
+      b.setAttribute("aria-label", c.title + " — " + c.issuer + ". View and verify.");
+      b.innerHTML = '<span class="mat"><img src="assets/' + c.img + '" alt="" loading="lazy"></span>' +
+                    '<span class="plaque">' + c.title + '<br>' + c.issuer + ' · ' + c.date.split(",")[0].replace(/ \d+$/,"") + ' ' + c.date.split(", ")[1] + '</span>';
+      frames.appendChild(b);
+    });
+    var board = document.createElement("div");
+    board.className = "shelf-board"; board.setAttribute("aria-hidden","true");
+    shelf.appendChild(frames); shelf.appendChild(board);
+    shelvesEl.appendChild(shelf);
+  });
+
+  /* ---------- CABINET DOORS ---------- */
+  var cabinet = document.getElementById("cabinetBox");
+  var toggle = document.getElementById("cabinetToggle");
+  var status = document.getElementById("cabinetStatus");
+  var isOpen = false;
+  function setCabinet(open){
+    isOpen = open;
+    cabinet.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "Close the Cabinet" : "Open the Cabinet";
+    status.textContent = open
+      ? "The cabinet is open. Tap any framed certificate to see it up close and verify it."
+      : "The doors are closed. Tap a door — or the button — to swing them open.";
+  }
+  toggle.addEventListener("click", function(){ setCabinet(!isOpen); });
+  ["doorLeft","doorRight"].forEach(function(id){
+    var d = document.getElementById(id);
+    d.addEventListener("click", function(){ if(!isOpen) setCabinet(true); });
+    d.addEventListener("keydown", function(e){
+      if((e.key === "Enter" || e.key === " ") && !isOpen){ e.preventDefault(); setCabinet(true); }
+    });
+  });
+
+  /* ---------- LIGHTBOX ---------- */
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbTitle = document.getElementById("lbTitle");
+  var lbMeta = document.getElementById("lbMeta");
+  var lbVerify = document.getElementById("lbVerify");
+  var lbClose = document.getElementById("lbClose");
+  var lastFocus = null;
+  function openLB(c, fromEl){
+    lastFocus = fromEl || null;
+    lbImg.src = "assets/" + c.img;
+    lbImg.alt = c.title + " — " + c.issuer + " — certificate of Christopher Lavele Wilson";
+    lbTitle.textContent = c.title;
+    lbMeta.textContent = c.issuer + " · Awarded to Christopher Lavele Wilson · " + c.date;
+    lbVerify.href = c.url;
+    lb.hidden = false;
+    requestAnimationFrame(function(){ lb.classList.add("show"); });
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  }
+  function closeLB(){
+    lb.classList.remove("show");
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  lbClose.addEventListener("click", closeLB);
+  lb.addEventListener("click", function(e){ if (e.target === lb) closeLB(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !lb.hidden) closeLB(); });
+
+  shelvesEl.addEventListener("click", function(e){
+    var f = e.target.closest(".frame");
+    if (!f) return;
+    if (!isOpen){ setCabinet(true); return; }
+    openLB(CERTS[Number(f.dataset.idx)], f);
+  });
+
+  /* ---------- FOUNDER — SURFACE LIQUID (portrait itself never moves) ---------- */
+  var stage = document.getElementById("portraitStage");
+  var clipPath = document.getElementById("blobClipPath");
+  var fillPath = document.getElementById("blobFill");
+  var edgePath = document.getElementById("blobEdge");
+  var glowPath = document.getElementById("blobGlow");
+  var particlesG = document.getElementById("particles");
+  var stageTag = document.getElementById("stageTag");
+  var N = 14, W = 960, H = 1440;
+  var cx = 480, cy = 560, tx = 480, ty = 560;       /* surface center + target */
+  var lx = 480, ly = 560;                            /* lagged center = the wake */
+  var radius = 305, targetRadius = 305;
+  var pointerActive = false, lastMove = 0;
+  var parts = [];
+  for (var i = 0; i < 16; i++){
+    var c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    particlesG.appendChild(c);
+    parts.push({el:c, a:Math.random()*Math.PI*2, d:0.25+Math.random()*0.6, r:1.4+Math.random()*2.2, s:0.2+Math.random()*0.5, o:0.25+Math.random()*0.45});
+  }
+  function blobD(x, y, R, t){
+    var pts = [];
+    for (var k = 0; k < N; k++){
+      var a = (k / N) * Math.PI * 2;
+      var wob = 1 + 0.065*Math.sin(t*0.0011 + k*1.7) + 0.05*Math.cos(t*0.00083 + k*2.3);
+      pts.push([x + Math.cos(a)*R*wob, y + Math.sin(a)*R*wob*1.12]);
+    }
+    var d = "M" + ((pts[0][0]+pts[N-1][0])/2).toFixed(1) + "," + ((pts[0][1]+pts[N-1][1])/2).toFixed(1);
+    for (var k2 = 0; k2 < N; k2++){
+      var p = pts[k2], q = pts[(k2+1)%N];
+      d += " Q" + p[0].toFixed(1) + "," + p[1].toFixed(1) + " " + ((p[0]+q[0])/2).toFixed(1) + "," + ((p[1]+q[1])/2).toFixed(1);
+    }
+    return d + " Z";
+  }
+  function render(t){
+    var dMain = blobD(cx, cy, radius, t);
+    clipPath.setAttribute("d", dMain);
+    fillPath.setAttribute("d", dMain);
+    edgePath.setAttribute("d", dMain);
+    glowPath.setAttribute("d", blobD(lx, ly, radius*1.16, t + 400));
+    parts.forEach(function(p){
+      var px = cx + Math.cos(p.a + t*0.0002*p.s) * radius * p.d;
+      var py = cy + Math.sin(p.a + t*0.0002*p.s) * radius * p.d * 1.12 - ((t*0.008*p.s) % 60);
+      p.el.setAttribute("cx", px.toFixed(1)); p.el.setAttribute("cy", py.toFixed(1));
+      p.el.setAttribute("r", p.r); p.el.setAttribute("opacity", p.o);
+    });
+  }
+  var mode = "liquid";
+  function frame(t){
+    if (mode === "liquid"){
+      if (!pointerActive || t - lastMove > 2600){
+        tx = 480 + Math.sin(t*0.00021)*135;
+        ty = 580 + Math.cos(t*0.00016)*185;
+        targetRadius = 305;
+      }
+      var vx = (tx - cx), vy = (ty - cy);
+      cx += vx * 0.055; cy += vy * 0.055;                       /* weighted glide, no snapping */
+      lx += (cx - lx) * 0.028; ly += (cy - ly) * 0.028;        /* the wake trails behind */
+      var speed = Math.min(Math.sqrt(vx*vx + vy*vy), 220);
+      targetRadius = 300 + speed * 0.30;
+      radius += (targetRadius - radius) * 0.05;                /* surface swells with motion, settles smooth */
+      render(t);
+    }
+    requestAnimationFrame(frame);
+  }
+  function toViewBox(e){
+    var r = stage.getBoundingClientRect();
+    return [ (e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H ];
+  }
+  stage.addEventListener("pointermove", function(e){
+    if (mode !== "liquid") return;
+    var p = toViewBox(e); tx = p[0]; ty = p[1];
+    pointerActive = true; lastMove = performance.now();
+  });
+  stage.addEventListener("pointerdown", function(e){
+    if (mode !== "liquid") return;
+    var p = toViewBox(e); tx = p[0]; ty = p[1];
+    pointerActive = true; lastMove = performance.now();
+  });
+  stage.addEventListener("pointerleave", function(){ pointerActive = false; });
+
+  var btns = { liquid:document.getElementById("modeLiquid"), bright:document.getElementById("modeBright"), dark:document.getElementById("modeDark") };
+  function setMode(m){
+    mode = m;
+    stage.classList.toggle("mode-bright", m === "bright");
+    stage.classList.toggle("mode-dark", m === "dark");
+    Object.keys(btns).forEach(function(k){ btns[k].setAttribute("aria-pressed", String(k === m)); });
+    stageTag.textContent = m === "liquid" ? "The surface is alive — move across it"
+      : m === "bright" ? "The bright portrait, revealed clean" : "The shadow portrait, at rest";
+    if (m === "liquid" && reduced) render(600);
+  }
+  btns.liquid.addEventListener("click", function(){ setMode("liquid"); });
+  btns.bright.addEventListener("click", function(){ setMode("bright"); });
+  btns.dark.addEventListener("click", function(){ setMode("dark"); });
+
+  if (reduced){
+    render(600);  /* one still surface; the alternate portrait is one tap away, clean */
+  } else {
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- THE JOURNEY — the walk through the Building ---------- */
+  /* Each stop's clip loops muted while it fills the screen and rests when
+     scrolled past. Reduced-motion visitors get the still render (the poster)
+     instead of autoplay. Captions rise as each stop arrives, and the rail on
+     the right marks where you are in the house. */
+  var journeyVideos = Array.prototype.slice.call(document.querySelectorAll(".journey-video"));
+  journeyVideos.forEach(function(v){
+    if (reduced){ v.removeAttribute("autoplay"); v.pause(); }
+  });
+  if ("IntersectionObserver" in window){
+    if (!reduced){
+      var jIO = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          var v = en.target;
+          if (en.isIntersecting){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+          else { v.pause(); }
+        });
+      }, {threshold: 0.12});
+      journeyVideos.forEach(function(v){ jIO.observe(v); });
+    }
+    var sceneIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) en.target.classList.add("in-view"); });
+    }, {threshold: 0.3});
+    Array.prototype.forEach.call(document.querySelectorAll(".scene"), function(s){ sceneIO.observe(s); });
+
+    var railLinks = {};
+    Array.prototype.forEach.call(document.querySelectorAll(".rail a"), function(a){
+      railLinks[a.getAttribute("data-rail")] = a;
+    });
+    var railIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        Object.keys(railLinks).forEach(function(k){
+          railLinks[k].classList.toggle("active", k === en.target.id);
+        });
+      });
+    }, {rootMargin: "-42% 0px -42% 0px"});
+    ["film","stop-arrival","stop-atrium","stop-office","founder","cabinet","client-door"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) railIO.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll(".scene"), function(s){ s.classList.add("in-view"); });
+  }
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "930ae9e5196149d0a5ef3515177a7cdc"}'></script><!-- End Cloudflare Web Analytics -->
-</body></html>
+</body>
+</html>
