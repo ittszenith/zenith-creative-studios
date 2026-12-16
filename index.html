@@ -86,7 +86,33 @@
     font-size:clamp(2.9rem,11vw,9.25rem);line-height:.98;color:#fff;
     text-shadow:0 10px 60px rgba(0,0,0,.55);
   }
-  .hero h1 span{background:linear-gradient(180deg,#ffffff 30%,#c3cadb 78%,#8b96ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* Living metal title (Dec 16, Zen's ruling — the plain silver fill was
+     "too plain"): same type, same seat, only the fill comes alive. A wide
+     metallic gradient — champagne, rose gold, violet, a cool steel hint,
+     back to champagne — drifts slowly across the letters, and a narrow
+     bright band sweeps through roughly every 7s (one pass each way per
+     14s cycle, resting hidden in between). A soft champagne drop glow
+     lifts the letters off the film. Every stop stays luminous, so the
+     word reads at all times against the dark film and bottom scrim.
+     Reduced motion: fully static gradient, band parked off the letters. */
+  .hero h1 span{
+    background:
+      linear-gradient(100deg,transparent 43%,rgba(255,244,214,.95) 50%,transparent 57%),
+      linear-gradient(100deg,#f3d9a4 0%,#e0a387 24%,#b76e79 42%,#8b7fd4 60%,#aebdd4 78%,#f3d9a4 100%);
+    background-size:280% 100%,220% 100%;
+    background-repeat:no-repeat;
+    background-position:120% 0,15% 0;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 8px 28px rgba(231,201,137,.32));
+    animation:heroMetal 14s ease-in-out infinite;
+  }
+  @keyframes heroMetal{
+    0%{background-position:120% 0,15% 0}
+    22%{background-position:-20% 0,42% 0}
+    50%{background-position:-20% 0,85% 0}
+    72%{background-position:120% 0,42% 0}
+    100%{background-position:120% 0,15% 0}
+  }
   .hero .scroll-cue{
     margin:1.6rem auto 0;width:fit-content;display:flex;flex-direction:column;align-items:center;gap:.45rem;
     color:var(--ink-dim);font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;text-decoration:none;
@@ -500,6 +526,7 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .hero .scroll-cue i{animation:none}
+    .hero h1 span{animation:none;background-position:120% 0,15% 0}
     .door{transition:transform .2s ease}
     .frame{transition:none}
   }
@@ -541,7 +568,7 @@
   <!-- the promise, below the fold -->
   <section class="creed" id="creed">
     <div class="wrap">
-      <p class="kicker center">The House Is Open</p>
+      <p class="kicker center">The Studio Is Open</p>
       <p class="big">Where ideas become <em>identities</em> —<br />and identities become <em>worlds.</em></p>
       <p>I&rsquo;m Zenith. I build client portals, brand identities and small, well-dressed worlds for businesses and creators who are done looking small. Flat fee. Finished work. Handed over ready to run. Walk through it.</p>
       <div class="motto"><b>Create</b><span class="dot"></span><b>Direct</b><span class="dot"></span><b>Transform</b></div>
