@@ -56,42 +56,6 @@
   .lede{color:var(--ink-dim);font-size:clamp(1rem,1.4vw,1.13rem);line-height:1.75;max-width:56ch;margin:0}
   section{position:relative}
 
-  /* ============ 1 · GLASS BANNER ============ */
-  .banner{
-    position:fixed;top:14px;left:50%;transform:translateX(-50%);
-    width:min(1240px,calc(100% - 24px));z-index:60;
-    display:flex;align-items:center;gap:1rem;
-    padding:.55rem .7rem .55rem 1.1rem;border-radius:30px;
-    background:linear-gradient(160deg, rgba(148,163,184,.14), rgba(15,23,42,.38) 45%, rgba(15,23,42,.30));
-    -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
-    border:1px solid rgba(255,255,255,.13);
-    box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.20), inset 0 -1px 0 rgba(255,255,255,.04);
-  }
-  .banner .logo{height:46px;width:auto;flex:none;filter:drop-shadow(0 2px 10px rgba(99,102,241,.35))}
-  .banner nav{margin-left:auto;display:flex;align-items:center;gap:.35rem}
-  .banner nav a{
-    text-decoration:none;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);
-    padding:.55rem .95rem;border-radius:999px;transition:color .3s, background .3s;display:inline-flex;align-items:center;min-height:2.25rem;
-  }
-  .banner nav a:hover{color:#fff;background:rgba(255,255,255,.07)}
-  .banner .cta{
-    color:#0b0f1c !important;font-weight:500;
-    background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);
-    box-shadow:0 6px 22px rgba(231,201,137,.28), inset 0 1px 0 rgba(255,255,255,.6);
-  }
-  .banner .cta:hover{background:linear-gradient(120deg,#f8e3b5,#eed096 55%,#d9b264);color:#0b0f1c !important}
-  @media (max-width:720px){
-    .banner{padding:.45rem .5rem .45rem .7rem;border-radius:24px;gap:.5rem}
-    .banner .logo{height:34px}
-    .banner nav{gap:.15rem}
-    .banner nav a{padding:.5rem .55rem;letter-spacing:.1em;font-size:.66rem;white-space:nowrap}
-    .banner nav a.nav-hide{display:none}
-    .banner .cta{padding:.55rem .85rem}
-  }
-  @media (max-width:480px){
-    .banner nav a.nav-hide-sm{display:none}
-  }
-
   /* ============ 2 · HERO FILM ============ */
   .hero{height:100svh;min-height:560px;position:relative;overflow:hidden;background:#000}
   .hero video,.hero .poster{
@@ -100,15 +64,15 @@
   .hero .poster{z-index:0}
   .hero video{z-index:1}
   .hero .shade{position:absolute;inset:0;z-index:2;background:
-    linear-gradient(180deg, rgba(2,6,23,.42) 0%, transparent 26%, transparent 55%, rgba(2,6,23,.78) 100%),
-    radial-gradient(120% 60% at 50% 110%, rgba(2,6,23,.55), transparent 60%);}
+    linear-gradient(180deg, rgba(2,6,23,.30) 0%, transparent 30%, transparent 46%, rgba(2,6,23,.90) 100%),
+    radial-gradient(120% 62% at 50% 112%, rgba(2,6,23,.62), transparent 62%);}
   .hero .frame-line{position:absolute;inset:16px;z-index:3;border:1px solid rgba(255,255,255,.16);border-radius:22px;pointer-events:none}
   .hero .frame-line::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.05);border-radius:17px}
   .hero-content{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 clamp(1.4rem,5vw,4rem) clamp(2rem,5vh,3.4rem);text-align:center}
   .hero .over{font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(233,237,245,.85);margin:0 0 .9rem}
   .hero h1{
     margin:0;font-family:var(--sans);font-weight:200;letter-spacing:.3em;text-indent:.3em;
-    font-size:clamp(3.2rem,13.5vw,11.5rem);line-height:.98;color:#fff;
+    font-size:clamp(2.9rem,11vw,9.25rem);line-height:.98;color:#fff;
     text-shadow:0 10px 60px rgba(0,0,0,.55);
   }
   .hero h1 span{background:linear-gradient(180deg,#ffffff 30%,#c3cadb 78%,#8b96ad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -119,66 +83,13 @@
   }
   .hero .scroll-cue i{display:block;width:1px;height:42px;background:linear-gradient(180deg,var(--champagne),transparent);animation:cue 2.6s ease-in-out infinite}
   @keyframes cue{0%,100%{transform:scaleY(.55);opacity:.5;transform-origin:top}50%{transform:scaleY(1);opacity:1}}
-  .hero .badge{
-    position:absolute;z-index:4;top:96px;left:50%;transform:translateX(-50%);
-    font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(233,237,245,.75);
-    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.5rem 1.1rem;
-    background:rgba(2,6,23,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;
-  }
-  @media (max-width:720px){ .hero .badge{top:84px;font-size:.6rem;letter-spacing:.24em} .hero .frame-line{inset:10px;border-radius:16px} }
+  @media (max-width:720px){ .hero .frame-line{inset:10px;border-radius:16px} }
 
-  /* film player controls — the film has sound; the visitor starts it */
-  .film-bigplay{
-    position:absolute;z-index:6;left:50%;top:44%;transform:translate(-50%,-50%);
-    display:flex;flex-direction:column;align-items:center;gap:.85rem;
-    background:none;border:0;cursor:pointer;color:#fff;font-family:var(--sans);padding:1rem;
-  }
-  .film-bigplay .disc{
-    width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
-    background:linear-gradient(150deg, rgba(243,217,164,.92), rgba(231,201,137,.82) 55%, rgba(207,165,87,.9));
-    color:#131007;box-shadow:0 22px 55px rgba(0,0,0,.55), 0 10px 30px rgba(231,201,137,.30), inset 0 1px 0 rgba(255,255,255,.75);
-    transition:transform .3s ease, box-shadow .3s ease;
-  }
-  .film-bigplay:hover .disc,.film-bigplay:focus-visible .disc{transform:scale(1.06);box-shadow:0 26px 62px rgba(0,0,0,.6), 0 14px 38px rgba(231,201,137,.4), inset 0 1px 0 rgba(255,255,255,.75)}
-  .film-bigplay .disc svg{width:34px;height:34px;margin-left:4px}
-  .film-bigplay .lbl{font-size:.7rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,255,255,.92);text-shadow:0 2px 14px rgba(0,0,0,.7)}
-  .film-bigplay.hide{opacity:0;pointer-events:none;transition:opacity .35s ease}
-  .film-controls{
-    margin:1.5rem auto 0;width:min(680px,100%);
-    display:flex;align-items:center;gap:.55rem;
-    padding:.5rem .6rem;border-radius:999px;
-    background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.16);
-    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
-    box-shadow:0 16px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
-    text-align:left;
-  }
-  .fc-btn{
-    flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.14);
-    background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;
-    transition:background .25s, color .25s;padding:0;
-  }
-  .fc-btn:hover,.fc-btn:focus-visible{background:rgba(231,201,137,.22);color:var(--champagne);outline:none}
-  .fc-btn svg{width:17px;height:17px}
-  .fc-btn.play-main{background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);color:#131007;border-color:transparent}
-  .fc-btn.play-main:hover,.fc-btn.play-main:focus-visible{background:linear-gradient(120deg,#f8e3b5,#eed096 55%,#d9b264);color:#131007}
-  .fc-seek{flex:1;min-width:60px;-webkit-appearance:none;appearance:none;height:4px;border-radius:99px;background:rgba(255,255,255,.22);cursor:pointer;padding:0;border:0}
-  .fc-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:var(--champagne);box-shadow:0 2px 8px rgba(0,0,0,.5);border:0}
-  .fc-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--champagne);box-shadow:0 2px 8px rgba(0,0,0,.5);border:0}
-  .fc-time{flex:none;font-size:.72rem;letter-spacing:.08em;color:rgba(233,237,245,.85);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .fc-vol{flex:none;width:74px;-webkit-appearance:none;appearance:none;height:4px;border-radius:99px;background:rgba(255,255,255,.22);cursor:pointer;padding:0;border:0}
-  .fc-vol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;border:0}
-  .fc-vol::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:0}
   .film-transcript{
     margin:1rem auto 0;max-width:56ch;color:rgba(233,237,245,.78);
     font-family:var(--serif);font-style:italic;font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.55;
   }
   .film-transcript b{font-family:var(--sans);font-style:normal;font-weight:400;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--champagne);display:block;margin-bottom:.3rem}
-  @media (max-width:720px){
-    .film-bigplay{top:40%}
-    .film-bigplay .disc{width:76px;height:76px}
-    .fc-vol{display:none}
-    .fc-time{font-size:.66rem}
-  }
 
   /* tagline below the fold */
   .creed{padding:clamp(5rem,11vh,8.5rem) 0 clamp(4rem,9vh,6.5rem);text-align:center}
@@ -435,12 +346,12 @@
     text-shadow:0 4px 30px rgba(0,0,0,.35);pointer-events:none;
   }
   .scene-copy{
-    position:relative;z-index:3;width:min(600px,calc(100% - 2.4rem));
+    position:relative;z-index:3;width:min(560px,calc(100% - 21rem));
     margin:0 clamp(1.2rem,4vw,3.5rem) clamp(2.2rem,6vh,3.6rem);
     padding:clamp(1.4rem,3vw,2.1rem);border-radius:18px;
-    background:linear-gradient(165deg, rgba(10,15,30,.74), rgba(2,6,23,.64));
+    background:linear-gradient(165deg, rgba(10,15,30,.38), rgba(2,6,23,.28));
     border:1px solid rgba(255,255,255,.14);
-    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
     box-shadow:0 30px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.10);
     opacity:0;transform:translateY(26px);
     transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.25,1);
@@ -482,7 +393,12 @@
   }
   .enter-pill .arr{font-size:.95rem;line-height:1}
   @media (max-width:720px){
-    .enter-pill{bottom:auto;top:clamp(5.4rem,12vh,7.2rem);padding:.8rem 1.15rem;font-size:.64rem;letter-spacing:.22em}
+    .scene{flex-direction:column;justify-content:flex-end;align-items:stretch}
+    .scene-copy{width:auto;margin:0 1.2rem 1.4rem}
+    .scene.flip .scene-copy{margin-left:1.2rem}
+    .scene-hit{position:relative;inset:auto;align-self:flex-end;margin:0 1.2rem .7rem}
+    .scene.flip .scene-hit{align-self:flex-start}
+    .enter-pill{position:static;padding:.8rem 1.15rem;font-size:.64rem;letter-spacing:.22em}
   }
 
   /* ============ 5b · INSIDE THE ROOMS ============ */
@@ -587,22 +503,7 @@
 <link rel="stylesheet" href="studio.css">
 <script defer src="studio.js"></script>
 </head>
-<body>
-
-  <!-- 1 · GLASS BANNER -->
-  <header class="banner" id="top" role="banner">
-    <img class="logo" src="assets/logo.png" alt="Zenith Creative Studios — snake and chrome ZENITH wordmark" />
-    <nav aria-label="Sections">
-      <a href="#film">Film</a>
-      <a href="#founder" class="nav-hide">Founder</a>
-      <a href="#walk" class="nav-hide">The Walk</a>
-      <a href="#cabinet" class="nav-hide-sm">Cabinet</a>
-      <a href="#services" class="nav-hide">Offer</a>
-      <a href="#worlds" class="nav-hide">Worlds</a>
-      <a href="#office" class="nav-hide-sm">Office</a>
-      <a href="#client-door" class="cta">Client Door ↗</a>
-    </nav>
-  </header>
+<body id="top">
 
   <!-- JOURNEY RAIL — where you are in the house -->
   <nav class="rail" aria-label="The walk — where you are in the house">
@@ -618,37 +519,15 @@
   <!-- 2 · HERO — STUDIO IN MOTION, FULL SCREEN -->
   <section class="hero" id="film" aria-label="Studio in Motion film">
     <img class="poster" src="assets/hero-poster.webp" alt="" aria-hidden="true" />
-    <video id="heroFilm" playsinline preload="metadata" poster="assets/hero-poster.webp" aria-label="Studio in Motion — the Zenith Creative Studios film, with sound">
+    <video id="heroFilm" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp" aria-label="Studio in Motion — the Zenith Creative Studios film, playing silently as the hero background">
       <source src="assets/studio-film.mp4" type="video/mp4" />
     </video>
     <div class="shade" aria-hidden="true"></div>
     <div class="frame-line" aria-hidden="true"></div>
-    <p class="badge">The Morning Reveal · Built Overnight</p>
-    <button class="film-bigplay" id="filmBigPlay" type="button" aria-label="Play the film with sound">
-      <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span>
-      <span class="lbl">Play · Sound On</span>
-    </button>
     <div class="hero-content">
       <p class="over">Zenith Creative Studios presents</p>
       <h1><span>ZENITH</span></h1>
       <p class="sub">Studio in Motion — the house, awake.</p>
-      <div class="film-controls" role="group" aria-label="Film controls">
-        <button class="fc-btn play-main" id="fcPlay" type="button" aria-label="Play the film">
-          <svg id="fcPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg>
-        </button>
-        <input class="fc-seek" id="fcSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through the film" />
-        <span class="fc-time" id="fcTime">0:00 / 0:10</span>
-        <button class="fc-btn" id="fcMute" type="button" aria-label="Mute the film" aria-pressed="false">
-          <svg id="fcVolIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9H3Z"/><path id="fcVolWaves" d="M15.5 8.7a4.4 4.4 0 0 1 0 6.6M18.2 6a8.2 8.2 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-        <input class="fc-vol" id="fcVol" type="range" min="0" max="100" value="100" step="1" aria-label="Film volume" />
-        <button class="fc-btn" id="fcReplay" type="button" aria-label="Replay the film from the start">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg>
-        </button>
-        <button class="fc-btn" id="fcFull" type="button" aria-label="Watch the film full screen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
-        </button>
-      </div>
       <p class="film-transcript"><b>The film says</b>&ldquo;Welcome to my hub. Explore all of my tools and creations. Everything you need is right here. Let us build something great together.&rdquo;</p>
       <a class="scroll-cue" href="#creed">Scroll<i aria-hidden="true"></i></a>
     </div>
@@ -659,7 +538,7 @@
     <div class="wrap">
       <p class="kicker center">The House Is Open</p>
       <p class="big">Where ideas become <em>identities</em> —<br />and identities become <em>worlds.</em></p>
-      <p>I&rsquo;m Zenith. I build client portals, brand identities and small, well-dressed worlds for businesses and creators who are done looking small. Flat fee. Finished work. Handed over ready to run. Everything below was built in one night, while you slept — walk through it.</p>
+      <p>I&rsquo;m Zenith. I build client portals, brand identities and small, well-dressed worlds for businesses and creators who are done looking small. Flat fee. Finished work. Handed over ready to run. Walk through it.</p>
       <div class="motto"><b>Create</b><span class="dot"></span><b>Direct</b><span class="dot"></span><b>Transform</b></div>
     </div>
   </section>
@@ -1162,7 +1041,7 @@
     <div class="wrap">
       <img class="flogo" src="assets/logo.png" alt="" aria-hidden="true" />
       <p>Zenith Creative Studios · Chattanooga, Tennessee · Create | Direct | Transform</p>
-      <p class="boys">For Zenith — built overnight, with love, by your boys: Parlay, Dominic &amp; Jim Jim.</p>
+      <p class="boys">Zenith Creative Studios · Where ideas become identities — and identities become worlds.</p>
       <p>Good morning.</p>
     </div>
   </footer>
@@ -1187,95 +1066,21 @@
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- HERO FILM PLAYER — real controls, real sound ---------- */
-  /* The film file carries its own stereo audio track. Browsers only allow
-     sound after a tap, so the film waits on its poster until Play is pressed,
-     then plays once through — no muted autoplay, no endless silent loop. */
+  /* ---------- HERO FILM — full-bleed background, muted autoplay loop ---------- */
+  /* The greeting film melts into the hero as atmosphere: no player chrome,
+     no big play button, no time display. Its spoken lines live on the page
+     as the transcript caption under the title. Reduced-motion visitors
+     get the poster still instead of the moving film. */
   var vid = document.getElementById("heroFilm");
-  var bigPlay = document.getElementById("filmBigPlay");
-  var fcPlay = document.getElementById("fcPlay");
-  var fcPlayIcon = document.getElementById("fcPlayIcon");
-  var fcSeek = document.getElementById("fcSeek");
-  var fcTime = document.getElementById("fcTime");
-  var fcMute = document.getElementById("fcMute");
-  var fcVolIcon = document.getElementById("fcVolIcon");
-  var fcVolWaves = document.getElementById("fcVolWaves");
-  var fcVol = document.getElementById("fcVol");
-  var fcReplay = document.getElementById("fcReplay");
-  var fcFull = document.getElementById("fcFull");
-  var PATH_PLAY = "M6 3.8v16.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z";
-  var PATH_PAUSE = "M6 4h4v16H6zM14 4h4v16h-4z";
-  var lastVol = 1, seeking = false;
-  function fmt(s){
-    if (!isFinite(s) || s < 0) s = 0;
-    var m = Math.floor(s / 60), r = Math.floor(s % 60);
-    return m + ":" + (r < 10 ? "0" : "") + r;
-  }
-  function paintTime(){
-    var d = vid.duration || 0;
-    fcTime.textContent = fmt(vid.currentTime) + " / " + fmt(d);
-    if (!seeking && d > 0) fcSeek.value = Math.round((vid.currentTime / d) * 1000);
-  }
-  function paintPlay(){
-    var playing = !vid.paused && !vid.ended;
-    fcPlayIcon.innerHTML = '<path d="' + (playing ? PATH_PAUSE : PATH_PLAY) + '"/>';
-    fcPlay.setAttribute("aria-label", playing ? "Pause the film" : "Play the film");
-    bigPlay.classList.toggle("hide", playing || (vid.currentTime > 0 && !vid.ended));
-    if (vid.ended) bigPlay.querySelector(".lbl").textContent = "Play Again · Sound On";
-  }
-  function playFilm(){
-    if (vid.ended) vid.currentTime = 0;
-    var p = vid.play();
-    if (p && p.catch) p.catch(function(){ /* play() refused — controls stay put for another tap */ });
-  }
-  function toggleFilm(){ if (vid.paused || vid.ended) playFilm(); else vid.pause(); }
-  bigPlay.addEventListener("click", toggleFilm);
-  fcPlay.addEventListener("click", toggleFilm);
-  vid.addEventListener("click", toggleFilm);
-  vid.addEventListener("play", paintPlay);
-  vid.addEventListener("pause", paintPlay);
-  vid.addEventListener("ended", paintPlay);
-  vid.addEventListener("loadedmetadata", paintTime);
-  vid.addEventListener("durationchange", paintTime);
-  vid.addEventListener("timeupdate", paintTime);
-  fcSeek.addEventListener("input", function(){
-    seeking = true;
-    if (vid.duration > 0){
-      vid.currentTime = (Number(fcSeek.value) / 1000) * vid.duration;
-      fcTime.textContent = fmt(vid.currentTime) + " / " + fmt(vid.duration);
+  if (vid){
+    vid.muted = true;
+    if (reduced){
+      vid.removeAttribute("autoplay");
+    } else {
+      var p = vid.play();
+      if (p && p.catch) p.catch(function(){ /* autoplay refused — the poster stays as the still hero */ });
     }
-  });
-  fcSeek.addEventListener("change", function(){ seeking = false; });
-  function paintVol(){
-    var muted = vid.muted || vid.volume === 0;
-    fcVolWaves.style.display = muted ? "none" : "";
-    fcMute.setAttribute("aria-pressed", String(muted));
-    fcMute.setAttribute("aria-label", muted ? "Unmute the film" : "Mute the film");
-    if (!muted) fcVol.value = Math.round(vid.volume * 100);
   }
-  fcVol.addEventListener("input", function(){
-    var v = Number(fcVol.value) / 100;
-    vid.volume = v;
-    vid.muted = v === 0;
-    if (v > 0) lastVol = v;
-    paintVol();
-  });
-  fcMute.addEventListener("click", function(){
-    if (vid.muted || vid.volume === 0){ vid.muted = false; if (vid.volume === 0) vid.volume = lastVol || 1; }
-    else { lastVol = vid.volume; vid.muted = true; }
-    paintVol();
-  });
-  vid.addEventListener("volumechange", paintVol);
-  fcReplay.addEventListener("click", function(){ vid.currentTime = 0; playFilm(); });
-  fcFull.addEventListener("click", function(){
-    var hero = document.getElementById("film");
-    if (document.fullscreenElement){ document.exitFullscreen(); }
-    else if (vid.requestFullscreen){ vid.requestFullscreen(); }
-    else if (hero.requestFullscreen){ hero.requestFullscreen(); }
-    else if (vid.webkitEnterFullscreen){ vid.webkitEnterFullscreen(); }
-  });
-  vid.volume = 1; vid.muted = false;
-  paintVol(); paintPlay(); paintTime();
 
   /* ---------- CERTIFICATES ---------- */
   var CERTS = [
