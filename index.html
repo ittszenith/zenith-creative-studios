@@ -81,12 +81,27 @@
   .hero .frame-line::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.05);border-radius:17px}
   .hero-content{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 clamp(1.4rem,5vw,4rem) clamp(2rem,5vh,3.4rem);text-align:center}
   .hero .over{font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(233,237,245,.85);margin:0 0 .9rem}
-  .hero h1{
-    margin:0;font-family:var(--sans);font-weight:200;letter-spacing:.3em;text-indent:.3em;
-    font-size:clamp(2.9rem,11vw,9.25rem);line-height:.98;color:#fff;
-    text-shadow:0 10px 60px rgba(0,0,0,.55);
+  /* The title is the serpent lockup (Zen's ruling, Dec 16): a 5s silent loop —
+     ZENITH in metallic letters with the serpent woven through, CREATIVE
+     STUDIOS beneath, on pure black. mix-blend-mode:screen drops the black
+     over the dark hero film so only the bright letters and serpent float.
+     The square frame's empty black above/below the art (art band = source
+     rows ~95–345 of 500) is cropped by a 500/280 window (rows 80–360) so
+     the letters seat where the text title sat and the face zone above the
+     bottom stack stays clear; a soft vertical mask feather keeps the
+     window edges from ever showing a line. The h1 keeps "ZENITH" as
+     visually-hidden text for screen readers and search. */
+  .hero h1{margin:0;line-height:0}
+  .hero .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hero .lockup{
+    position:relative;inset:auto;z-index:auto;display:block;margin:0 auto;
+    width:min(520px,80vw,64vh);height:auto;aspect-ratio:500/280;
+    object-fit:cover;object-position:50% 36%;
+    mix-blend-mode:screen;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
+            mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
   }
-  .hero h1 span{background:linear-gradient(180deg,#ffffff 30%,#c3cadb 78%,#8b96ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero img.lockup-still{display:none}
   .hero .scroll-cue{
     margin:1.6rem auto 0;width:fit-content;display:flex;flex-direction:column;align-items:center;gap:.45rem;
     color:var(--ink-dim);font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;text-decoration:none;
@@ -500,6 +515,8 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .hero .scroll-cue i{animation:none}
+    .hero video.lockup{display:none}
+    .hero img.lockup-still{display:block}
     .door{transition:transform .2s ease}
     .frame{transition:none}
   }
@@ -533,7 +550,9 @@
     <div class="frame-line" aria-hidden="true"></div>
     <div class="hero-content">
       <p class="over">Zenith Creative Studios presents</p>
-      <h1><span>ZENITH</span></h1>
+      <h1><span class="vh">ZENITH</span><video class="lockup" id="heroLockup" autoplay muted loop playsinline preload="auto" poster="assets/serpent-lockup.jpg" aria-hidden="true" tabindex="-1">
+        <source src="assets/serpent-lockup.mp4" type="video/mp4" />
+      </video><img class="lockup lockup-still" src="assets/serpent-lockup.jpg" alt="" aria-hidden="true" /></h1>
       <a class="scroll-cue" href="#creed">Scroll<i aria-hidden="true"></i></a>
     </div>
   </section>
@@ -1124,6 +1143,24 @@
         });
         hero.addEventListener("pointerleave", function(){ target = 0; kick(); });
       }
+    }
+  }
+
+  /* ---------- HERO TITLE LOCKUP — the serpent wordmark ---------- */
+  /* Screen-blended over the film (see .hero .lockup). Reduced-motion
+     visitors get the poster still instead (the CSS media query swaps the
+     still frame in; here we simply never start the loop). If autoplay is
+     refused, the video's poster — the same blended lockup frame — stays
+     as the still title. Never a black box. */
+  var lockup = document.getElementById("heroLockup");
+  if (lockup){
+    lockup.muted = true;
+    if (reduced){
+      lockup.removeAttribute("autoplay");
+      lockup.pause();
+    } else {
+      var lp = lockup.play();
+      if (lp && lp.catch) lp.catch(function(){ /* autoplay refused — the poster stays as the still title */ });
     }
   }
 
