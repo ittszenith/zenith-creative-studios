@@ -63,7 +63,7 @@
   }
   .hero .poster{z-index:0}
   .hero video{z-index:1}
-  /* Hover reveal (Zen's direction; mechanism rebuilt Dec 16 \u2014 v2): the
+  /* Hover reveal (Zen's direction; mechanism rebuilt Dec 16 \u2014 v3): the
      purple-nebula take sits underneath the dark hero film, frame-synced.
      Moving the pointer through the space around the model opens a soft
      window in the top film and the purple shows through; over the model
@@ -71,11 +71,18 @@
      effect. v1 masked the <video> element itself via CSS custom
      properties and armed only behind a (hover:hover)+(pointer:fine)
      media-query gate \u2014 the window never opened in any tested browser,
-     including the user's Chromebook. v2 masks a plain wrapper DIV around
-     the top video instead, and JS writes the wrapper's inline mask-image
-     with computed pixel values every animation frame: no custom-property
-     mask repaint, no media-query gate. Arming comes from the pointer
-     events themselves (mouse/pen only; touch never arms it). */
+     including the user's Chromebook. v2 moved the mask to a plain
+     wrapper DIV around the top video and dropped the gate, but painted
+     from an rAF easing loop \u2014 and the window was
+     still never observed in any automated test browser, where rAF is
+     commonly starved on pages the driver treats as occluded (CSS
+     animation and video playback, which need no rAF, worked in those
+     same tests). v3 keeps the wrapper and the design but paints
+     SYNCHRONOUSLY inside the pointermove handler itself \u2014 no
+     rAF anywhere in the reveal path \u2014 so the mask
+     is written in the same task that delivers an event automation
+     demonstrably fires. Arming comes from the pointer events themselves
+     (mouse/pen only; touch never arms it). */
   .hero video.hero-under{z-index:0}
   .hero .hero-topwrap{position:absolute;inset:0;z-index:1}
   .hero video.hero-top{z-index:1}
@@ -1132,48 +1139,51 @@
           }
         }, 500);
       }
-      /* pointer reveal v2: purple shows through around the model, never on
+      /* pointer reveal v3: purple shows through around the model, never on
          him. The mask lives on the wrapper DIV around the top film (never on
          the <video> itself) and is written as an inline style with computed
-         pixel values each frame. No media-query gate: the effect arms from
-         the pointer events themselves \u2014 mouse and pen arm it, touch never
-         does. This block runs only when motion is allowed, so reduced-motion
-         visitors keep the plain hero (and the under-take stays paused). */
+         pixel values SYNCHRONOUSLY inside the pointermove handler \u2014 there
+         is no rAF anywhere in this path. v2 eased the
+         window from an rAF easing loop, and rAF is commonly starved in
+         automation-driven browsers (page treated as occluded), so the mask
+         never painted there even though the pointer events themselves were
+         delivered; painting in the handler makes the effect provable in
+         test browsers as well as real ones. Smoothness without rAF: the
+         gradient's falloff is wide and soft, and real mice fire pointermove
+         at high frequency, so direct following reads as a soft lantern, not
+         a hard stamp. No media-query gate: the effect arms from the pointer
+         events themselves \u2014 mouse and pen arm it, touch never does. This
+         block runs only when motion is allowed, so reduced-motion visitors
+         keep the plain hero (and the under-take stays paused). */
       var wrap = document.getElementById("heroTopWrap");
       if (hero && wrap){
-        var tx = 0.5, ty = 0.42, cx = 0.5, cy = 0.42, target = 0, radius = 0, raf = null, armed = false;
-        function paint(){
-          var w = hero.clientWidth, h = hero.clientHeight;
+        var lastX = 0, lastY = 0;
+        function paint(px, py, radius){
           var grad = "radial-gradient(circle " + radius.toFixed(1) + "px at " +
-            (cx * w).toFixed(1) + "px " + (cy * h).toFixed(1) +
+            px.toFixed(1) + "px " + py.toFixed(1) +
             "px, transparent 0%, transparent 42%, rgba(0,0,0,0.55) 68%, #000 100%)";
           wrap.style.webkitMaskImage = grad;
           wrap.style.maskImage = grad;
         }
-        function tick(){
-          cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14;
-          radius += (target - radius) * 0.12;
-          paint();
-          if (Math.abs(target - radius) > 0.5 || Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001){
-            raf = requestAnimationFrame(tick);
-          } else { raf = null; }
-        }
-        function kick(){ if (!raf) raf = requestAnimationFrame(tick); }
         hero.addEventListener("pointermove", function(e){
           if (e.pointerType === "touch") return; /* coarse pointers never arm it */
           var r = hero.getBoundingClientRect();
-          tx = (e.clientX - r.left) / r.width;
-          ty = (e.clientY - r.top) / r.height;
-          if (!armed){ armed = true; cx = tx; cy = ty; paint(); }
-          /* model zone: centred figure \u2014 the window closes over him */
-          var dx = (tx - 0.5) / 0.17, dy = (ty - 0.42) / 0.46;
-          var overModel = (dx * dx + dy * dy) < 1;
-          target = overModel ? 0 : Math.min(r.width, r.height) * 0.34;
-          kick();
+          if (r.width < 1 || r.height < 1) return;
+          var px = e.clientX - r.left, py = e.clientY - r.top;
+          lastX = px; lastY = py;
+          /* model zone: centred figure \u2014 the window refuses to touch him.
+             Elliptical distance from the figure (centre 0.5/0.42, radii
+             0.17/0.46): at or inside the edge the radius is 0; it then
+             grows linearly across a falloff band one ellipse-width wide
+             and reaches full size \u2014 0.34 x min(hero w, h) \u2014 beyond it. */
+          var dx = (px / r.width - 0.5) / 0.17, dy = (py / r.height - 0.42) / 0.46;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          var scale = d <= 1 ? 0 : (d >= 2 ? 1 : d - 1);
+          paint(px, py, Math.min(r.width, r.height) * 0.34 * scale);
         });
         hero.addEventListener("pointerleave", function(e){
           if (e.pointerType === "touch") return;
-          target = 0; kick();
+          paint(lastX, lastY, 0); /* close the window where it stood */
         });
       }
     }
