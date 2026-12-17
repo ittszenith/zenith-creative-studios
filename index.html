@@ -131,6 +131,32 @@
   }
   .hero .scroll-cue i{display:block;width:1px;height:42px;background:linear-gradient(180deg,var(--champagne),transparent);animation:cue 2.6s ease-in-out infinite}
   @keyframes cue{0%,100%{transform:scaleY(.55);opacity:.5;transform-origin:top}50%{transform:scaleY(1);opacity:1}}
+  /* Sound toggle (Dec 17, Zen's ruling — the greeting film carries his
+     voice; it autoplays muted by browser law, and the native player
+     chrome stays off the film by his order, so the sound gets one small
+     house pill of its own). Seated top-right of the hero: the title and
+     scroll cue own the bottom centre, the model's face owns the centre,
+     and the fixed dock owns the page's bottom edge — the top-right
+     corner is the one seat clear of all four at every size. It sits
+     above every film layer (z 5) and OUTSIDE the reveal's masked
+     wrapper, so the nebula window may open around it on pointermove
+     but can never mask or cover it. */
+  .hero .hero-sound{
+    position:absolute;z-index:5;top:clamp(1.4rem,4vh,2.1rem);right:clamp(1.4rem,4vw,2.6rem);
+    display:inline-flex;align-items:center;gap:.5rem;min-height:2.5rem;
+    padding:.55rem 1rem;border-radius:999px;cursor:pointer;
+    background:rgba(2,6,23,.46);border:1px solid rgba(231,201,137,.38);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    color:var(--champagne);font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+    transition:border-color .3s,color .3s,background .3s;
+  }
+  .hero .hero-sound:hover{border-color:rgba(231,201,137,.75);color:#f3d9a4}
+  .hero .hero-sound:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+  .hero .hero-sound svg{width:17px;height:17px;flex:none}
+  .hero .hero-sound .waves{display:none}
+  .hero .hero-sound[aria-pressed="true"] .waves{display:block}
+  .hero .hero-sound[aria-pressed="true"] .slash{display:none}
+  @media (max-width:720px){ .hero .hero-sound{top:1.25rem;right:1.25rem} }
   @media (max-width:720px){ .hero .frame-line{inset:10px;border-radius:16px} }
 
   /* tagline below the fold */
@@ -586,6 +612,14 @@
       <h1><span>ZENITH</span></h1>
       <a class="scroll-cue" href="#creed">Scroll<i aria-hidden="true"></i></a>
     </div>
+    <button class="hero-sound" id="heroSoundToggle" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4z" fill="currentColor"/>
+        <path class="waves" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path class="slash" d="M4.5 4.5l15 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="hero-sound-label">Sound off</span>
+    </button>
   </section>
 
   <!-- the promise, below the fold -->
@@ -1061,6 +1095,31 @@
     requestAnimationFrame(frame);
   }
 
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* Hero sound toggle (Dec 17): flips ONLY the top greeting film's
+     muted flag. The purple under-take is a frame-matched silent twin —
+     it is never referenced here and keeps the muted state the main
+     script set at load, so Zen's voice can never double. Turning the
+     sound on also resumes playback if the film is paused (the
+     reduced-motion poster path), which the click itself authorises.
+     No state persists across pages. */
+  var btn = document.getElementById("heroSoundToggle");
+  var vid = document.getElementById("heroFilm");
+  if (!btn || !vid) return;
+  var label = btn.querySelector(".hero-sound-label");
+  btn.addEventListener("click", function(){
+    vid.muted = !vid.muted;
+    if (!vid.muted && vid.paused){
+      var p = vid.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+    btn.setAttribute("aria-pressed", String(!vid.muted));
+    if (label) label.textContent = vid.muted ? "Sound off" : "Sound on";
+  });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "930ae9e5196149d0a5ef3515177a7cdc"}'></script><!-- End Cloudflare Web Analytics -->
