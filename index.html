@@ -658,7 +658,7 @@
       <source src="assets/studio-film-purple.mp4" type="video/mp4" />
     </video>
     <div class="hero-topwrap" id="heroTopWrap">
-    <video class="hero-top" id="heroFilm" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp" aria-label="Studio in Motion — the Zenith Creative Studios film, playing silently as the hero background">
+    <video class="hero-top" id="heroFilm" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp" aria-label="Studio in Motion — the Zenith Creative Studios film; its sound begins on your first touch anywhere on the page">
       <source src="assets/studio-film.mp4" type="video/mp4" />
     </video>
     </div>
@@ -669,14 +669,6 @@
       <h1><span>ZENITH</span></h1>
       <a class="scroll-cue" href="#creed">Scroll<i aria-hidden="true"></i></a>
     </div>
-    <button class="hero-sound" id="heroSoundToggle" type="button" aria-pressed="false">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-        <path d="M4 9.5v5h3.5L12 18.6V5.4L7.5 9.5H4z" fill="currentColor"/>
-        <path class="waves" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        <path class="slash" d="M4.5 4.5l15 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
-      <span class="hero-sound-label">Sound off</span>
-    </button>
   </section>
 
   <!-- the promise, below the fold — the Building as ground, the Gravity Piece as weather -->
@@ -1186,26 +1178,31 @@
 <script>
 (function(){
   "use strict";
-  /* Hero sound toggle (Dec 17): flips ONLY the top greeting film's
-     muted flag. The purple under-take is a frame-matched silent twin —
-     it is never referenced here and keeps the muted state the main
-     script set at load, so Zen's voice can never double. Turning the
-     sound on also resumes playback if the film is paused (the
-     reduced-motion poster path), which the click itself authorises.
-     No state persists across pages. */
-  var btn = document.getElementById("heroSoundToggle");
+  /* Hero sound (Dec 18, Zen's ruling): there is NO sound switch.
+     Browsers forbid audible autoplay, so the greeting film starts
+     muted; the visitor's FIRST interaction anywhere on the page —
+     a tap, a click, a key — turns the top film's sound on, and it
+     stays on. Only #heroFilm is ever unmuted: the purple under-take
+     is a frame-matched silent twin and is never referenced here,
+     so Zen's voice can never double. */
   var vid = document.getElementById("heroFilm");
-  if (!btn || !vid) return;
-  var label = btn.querySelector(".hero-sound-label");
-  btn.addEventListener("click", function(){
-    vid.muted = !vid.muted;
-    if (!vid.muted && vid.paused){
+  if (!vid) return;
+  var lit = false;
+  function ignite(){
+    if (lit) return;
+    lit = true;
+    vid.muted = false;
+    if (vid.paused){
       var p = vid.play();
       if (p && p.catch) p.catch(function(){});
     }
-    btn.setAttribute("aria-pressed", String(!vid.muted));
-    if (label) label.textContent = vid.muted ? "Sound off" : "Sound on";
-  });
+    window.removeEventListener("pointerdown", ignite, true);
+    window.removeEventListener("touchend", ignite, true);
+    window.removeEventListener("keydown", ignite, true);
+  }
+  window.addEventListener("pointerdown", ignite, true);
+  window.addEventListener("touchend", ignite, true);
+  window.addEventListener("keydown", ignite, true);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "930ae9e5196149d0a5ef3515177a7cdc"}'></script><!-- End Cloudflare Web Analytics -->
