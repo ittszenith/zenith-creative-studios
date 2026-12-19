@@ -210,6 +210,63 @@
   .founder-facts div b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:600;color:#fff;line-height:1}
   .founder-facts div span{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
 
+  /* ============ 2b · CREED — THE BUILDING AS GROUND, GRAVITY AS WEATHER (Dec 18) ============ */
+  /* Layer 1: a building film runs behind the creed as ground. Layer 2: the
+     Gravity Piece, home at last — the six services as draggable physics
+     pills over the film, behind the words. The Motion switch sits in the
+     section corner; OFF freezes the pills in readable rows at the floor
+     of the field — nothing disappears. */
+  .creed{overflow:hidden;display:flex;align-items:center;min-height:min(100svh,940px)}
+  .creed-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.55;pointer-events:none}
+  .creed-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#020617 0%,rgba(2,6,23,.52) 26%,rgba(2,6,23,.60) 68%,#020617 100%)}
+  .creed-field{position:absolute;inset:0;z-index:2}
+  .creed .wrap{position:relative;z-index:3;pointer-events:none}
+  .creed .g-chip{
+    position:absolute;left:0;top:0;display:block;padding:.78rem 1.35rem;border-radius:999px;
+    font-family:var(--sans);font-weight:600;font-size:.95rem;letter-spacing:.02em;color:var(--ink);white-space:nowrap;
+    background:rgba(15,23,42,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border:1.5px solid var(--c,#6366f1);box-shadow:0 0 26px -6px var(--c,#6366f1);
+    cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;will-change:transform;
+  }
+  .creed .g-chip:active{cursor:grabbing}
+  .creed-field.still{display:flex;flex-wrap:wrap;gap:.7rem;align-content:flex-end;justify-content:center;padding:0 1.2rem 1.4rem}
+  .creed-field.still .g-chip{position:static;transform:none!important;cursor:default}
+  .motion-toggle{
+    position:absolute;top:1.15rem;right:1.15rem;z-index:6;min-height:2.25rem;
+    font-family:var(--sans);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);
+    background:rgba(15,23,42,.66);border:1px solid rgba(231,201,137,.45);border-radius:999px;
+    padding:.55rem 1.05rem;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    transition:border-color .3s,color .3s;
+  }
+  .motion-toggle:hover{border-color:rgba(231,201,137,.85);color:#f3d9a4}
+  .motion-toggle:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+  @media (prefers-reduced-motion: reduce){ .creed-film{display:none} }
+
+  /* ============ 3b · FOUNDER REVEAL — THE POSTER (Dec 18) ============ */
+  .founder-grid{grid-template-columns:1fr}
+  .founder-reveal{margin:0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 90px rgba(99,102,241,.10)}
+  .founder-reveal img{width:100%;height:auto}
+  .founder-copy{max-width:780px}
+
+  /* ============ 4b · THE SKY GATE — the jump, invited from the front page (Dec 18) ============ */
+  .sky-gate{overflow:hidden;padding:clamp(5rem,12vh,8rem) 0;text-align:center}
+  .sky-gate-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;pointer-events:none;animation:skyDrift 36s ease-in-out infinite alternate}
+  @keyframes skyDrift{from{transform:scale(1)}to{transform:scale(1.08)}}
+  .sky-gate-scrim{position:absolute;inset:0;background:linear-gradient(180deg,#020617 0%,rgba(2,6,23,.38) 30%,rgba(2,6,23,.38) 70%,#020617 100%);pointer-events:none}
+  .sky-gate .wrap{position:relative}
+  .sky-gate .lede{margin:1.2rem auto 0;text-align:center}
+  .sky-gate-worlds{margin:1.6rem auto 0;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-dim)}
+  .sky-gate-worlds b{color:var(--ink);font-weight:500}
+  .sky-gate-worlds .sealed{color:var(--muted)}
+  .sky-gate-btn{display:inline-flex;align-items:center;gap:.6rem;margin-top:2.2rem;padding:.95rem 1.9rem;border-radius:999px;
+    border:1px solid rgba(231,201,137,.55);color:#f3d9a4;background:rgba(15,23,42,.55);
+    font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .3s,background .3s,transform .3s}
+  .sky-gate-btn:hover{border-color:rgba(231,201,137,.9);background:rgba(15,23,42,.8);transform:translateY(-2px)}
+  .sky-gate-btn:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+  @media (prefers-reduced-motion: reduce){ .sky-gate-bg{animation:none} }
+
   /* ============ 4 · THE CERTIFICATE CABINET ============ */
   .cabinet-section{padding:clamp(4rem,9vh,7rem) 0 clamp(5rem,10vh,8rem)}
   .cabinet-head{text-align:center;max-width:720px;margin:0 auto clamp(2.4rem,5vh,3.6rem)}
@@ -622,13 +679,39 @@
     </button>
   </section>
 
-  <!-- the promise, below the fold -->
+  <!-- the promise, below the fold — the Building as ground, the Gravity Piece as weather -->
   <section class="creed" id="creed">
+    <video class="creed-film" id="creedFilm" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+      <source src="assets/building-atrium.mp4" type="video/mp4" />
+    </video>
+    <div class="creed-scrim" aria-hidden="true"></div>
+    <div class="creed-field" id="creedField" aria-hidden="true">
+      <span class="g-chip" style="--c:#818cf8">Client Portals</span>
+      <span class="g-chip" style="--c:#c084fc">Brand Identities</span>
+      <span class="g-chip" style="--c:#f472b6">AI Film &amp; Imagery</span>
+      <span class="g-chip" style="--c:#22d3ee">Dressed Worlds</span>
+      <span class="g-chip" style="--c:#e7c989">AI Tools &amp; Apps</span>
+      <span class="g-chip" style="--c:#f59e0b">Digital Assets</span>
+    </div>
+    <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true">Motion: ON</button>
     <div class="wrap">
       <p class="kicker center">The Studio Is Open</p>
       <p class="big">Where ideas become <em>identities</em> —<br />and identities become <em>worlds.</em></p>
       <p>I&rsquo;m Zenith. I build client portals, brand identities, AI film and imagery, and small, well-dressed worlds for businesses and creators who are done looking small. Flat fee. Finished work. Handed over ready to run. Walk through it.</p>
       <div class="motto"><b>Create</b><span class="dot"></span><b>Direct</b><span class="dot"></span><b>Transform</b></div>
+    </div>
+  </section>
+
+  <!-- THE SKY GATE — the voyage, invited from the front page -->
+  <section class="sky-gate" aria-labelledby="sky-gate-title">
+    <img class="sky-gate-bg" src="assets/nebula-reveal.jpg" alt="" aria-hidden="true" loading="lazy" />
+    <div class="sky-gate-scrim" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker center">The Sky · ZenScapes</p>
+      <h2 class="display" id="sky-gate-title">Pick a world. <em>Make the jump.</em></h2>
+      <p class="lede">Every ZenScape hangs in one sky — and you don&rsquo;t scroll to them, you travel. Choose a world and jump: the voyage is click-to-travel, the way flying should feel.</p>
+      <p class="sky-gate-worlds"><b>Aqua</b> · <b>Toy</b> · <b>Toon</b> · <b>Reality</b> · <span class="sealed">Zeduced — sealed</span></p>
+      <a class="sky-gate-btn" href="worlds.html#sky">Enter the Sky <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -657,39 +740,9 @@
   <!-- 4 · FOUNDER — THE LIVING PORTRAIT -->
   <section class="founder" id="founder" aria-labelledby="founder-title">
     <div class="wrap founder-grid">
-      <div>
-        <div class="portrait-stage" id="portraitStage">
-          <img class="base" src="assets/founder-dark.jpg" alt="Zenith, the founder, standing between prismatic glass panels in shadow" />
-          <svg class="liquid" id="liquidSvg" viewBox="0 0 960 1440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <clipPath id="blobClip"><path id="blobClipPath" d="" /></clipPath>
-              <linearGradient id="liquidGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#a5f3fc" stop-opacity=".20" />
-                <stop offset=".5" stop-color="#c4b5fd" stop-opacity=".10" />
-                <stop offset="1" stop-color="#f0abfc" stop-opacity=".16" />
-              </linearGradient>
-              <filter id="soften" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="7" />
-              </filter>
-            </defs>
-            <image href="assets/founder-bright.jpg" x="0" y="0" width="960" height="1440" clip-path="url(#blobClip)" preserveAspectRatio="xMidYMid slice" />
-            <path id="blobFill" d="" fill="url(#liquidGrad)" />
-            <path id="blobGlow" d="" fill="none" stroke="rgba(255,244,214,.20)" stroke-width="18" filter="url(#soften)" />
-            <path id="blobEdge" d="" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" />
-            <g id="particles" fill="rgba(255,255,255,.75)"></g>
-          </svg>
-          <img class="clean" id="cleanBright" src="assets/founder-bright.jpg" alt="" aria-hidden="true" />
-          <span class="stage-tag" id="stageTag">The surface is alive — move across it</span>
-        </div>
-        <div class="portrait-controls">
-          <div class="seg" role="group" aria-label="Portrait surface mode">
-            <button type="button" id="modeLiquid" aria-pressed="true">Liquid</button>
-            <button type="button" id="modeBright" aria-pressed="false">Bright</button>
-            <button type="button" id="modeDark" aria-pressed="false">Shadow</button>
-          </div>
-        </div>
-        <p class="hint">The portrait itself never moves and never warps. Only the surface above it does — steer it with your cursor or a dragged finger, and watch it settle when you stop.</p>
-      </div>
+      <figure class="founder-reveal">
+        <img src="assets/founder-zenith.webp" alt="Zenith, founder of Zenith Creative Studios — the poster reads ‘Hi, I’m Zenith. Many sides. One me.’ Author, digital creator, worldbuilder — storyteller, gamer, creator, always becoming." />
+      </figure>
       <div class="founder-copy">
         <p class="kicker">Meet the Founder</p>
         <h2 class="display" id="founder-title">Zenith <em>Wilson.</em></h2>
@@ -995,106 +1048,139 @@
     openLB(CERTS[Number(f.dataset.idx)], f);
   });
 
-  /* ---------- FOUNDER — SURFACE LIQUID (portrait itself never moves) ---------- */
-  var stage = document.getElementById("portraitStage");
-  var clipPath = document.getElementById("blobClipPath");
-  var fillPath = document.getElementById("blobFill");
-  var edgePath = document.getElementById("blobEdge");
-  var glowPath = document.getElementById("blobGlow");
-  var particlesG = document.getElementById("particles");
-  var stageTag = document.getElementById("stageTag");
-  var N = 14, W = 960, H = 1440;
-  var cx = 480, cy = 560, tx = 480, ty = 560;       /* surface center + target */
-  var lx = 480, ly = 560;                            /* lagged center = the wake */
-  var radius = 305, targetRadius = 305;
-  var pointerActive = false, lastMove = 0;
-  var parts = [];
-  for (var i = 0; i < 16; i++){
-    var c = document.createElementNS("http://www.w3.org/2000/svg","circle");
-    particlesG.appendChild(c);
-    parts.push({el:c, a:Math.random()*Math.PI*2, d:0.25+Math.random()*0.6, r:1.4+Math.random()*2.2, s:0.2+Math.random()*0.5, o:0.25+Math.random()*0.45});
+  /* Founder: the liquid portrait retired Dec 18 — the reveal is the poster above. */
+
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* ---------- THE GRAVITY PIECE, HOME — the services as weather over the creed ----------
+     The six services are chunky pills over the Building film: they fall,
+     settle and pile at the floor of the field, and any of them can be
+     grabbed and thrown. The Motion switch in the section corner freezes
+     them into readable rows — nothing disappears. The engine only runs
+     while the creed is on screen; reduced-motion visitors start frozen. */
+  var field = document.getElementById("creedField");
+  var btn = document.getElementById("motionToggle");
+  var film = document.getElementById("creedFilm");
+  if (!field) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var chips = Array.prototype.slice.call(field.querySelectorAll(".g-chip"));
+  if (!chips.length) return;
+  var W = 0, H = 0, running = false, raf = 0, onScreen = false, motion = !reduced;
+  var S = chips.map(function(e, i){
+    return { e:e, w:0, h:0, x:0, y:0, vx:0, vy:0,
+             rot:(i % 2 ? -1 : 1) * (2 + (i * 1.3) % 3), drag:false };
+  });
+  function measure(){
+    W = field.clientWidth; H = field.clientHeight;
+    S.forEach(function(s){ s.w = s.e.offsetWidth; s.h = s.e.offsetHeight; });
   }
-  function blobD(x, y, R, t){
-    var pts = [];
-    for (var k = 0; k < N; k++){
-      var a = (k / N) * Math.PI * 2;
-      var wob = 1 + 0.065*Math.sin(t*0.0011 + k*1.7) + 0.05*Math.cos(t*0.00083 + k*2.3);
-      pts.push([x + Math.cos(a)*R*wob, y + Math.sin(a)*R*wob*1.12]);
-    }
-    var d = "M" + ((pts[0][0]+pts[N-1][0])/2).toFixed(1) + "," + ((pts[0][1]+pts[N-1][1])/2).toFixed(1);
-    for (var k2 = 0; k2 < N; k2++){
-      var p = pts[k2], q = pts[(k2+1)%N];
-      d += " Q" + p[0].toFixed(1) + "," + p[1].toFixed(1) + " " + ((p[0]+q[0])/2).toFixed(1) + "," + ((p[1]+q[1])/2).toFixed(1);
-    }
-    return d + " Z";
+  function paint(s){
+    s.e.style.transform = "translate3d(" + s.x + "px," + s.y + "px,0) rotate(" + s.rot + "deg)";
   }
-  function render(t){
-    var dMain = blobD(cx, cy, radius, t);
-    clipPath.setAttribute("d", dMain);
-    fillPath.setAttribute("d", dMain);
-    edgePath.setAttribute("d", dMain);
-    glowPath.setAttribute("d", blobD(lx, ly, radius*1.16, t + 400));
-    parts.forEach(function(p){
-      var px = cx + Math.cos(p.a + t*0.0002*p.s) * radius * p.d;
-      var py = cy + Math.sin(p.a + t*0.0002*p.s) * radius * p.d * 1.12 - ((t*0.008*p.s) % 60);
-      p.el.setAttribute("cx", px.toFixed(1)); p.el.setAttribute("cy", py.toFixed(1));
-      p.el.setAttribute("r", p.r); p.el.setAttribute("opacity", p.o);
+  function spread(){
+    measure();
+    var cols = Math.max(2, Math.min(3, Math.floor(W / 320) || 2));
+    S.forEach(function(s, i){
+      var col = i % cols, row = Math.floor(i / cols);
+      s.x = Math.max(8, Math.min(Math.max(8, W - s.w - 8), 30 + col * ((W - 60) / cols) + (row % 2) * 26));
+      s.y = 24 + row * 92 + (i % 3) * 14;
+      s.vx = 0; s.vy = 0;
+      paint(s);
     });
   }
-  var mode = "liquid";
-  function frame(t){
-    if (mode === "liquid"){
-      if (!pointerActive || t - lastMove > 2600){
-        tx = 480 + Math.sin(t*0.00021)*135;
-        ty = 580 + Math.cos(t*0.00016)*185;
-        targetRadius = 305;
+  function separate(){
+    for (var i = 0; i < S.length; i++) for (var j = i + 1; j < S.length; j++){
+      var a = S[i], b = S[j];
+      if (a.drag || b.drag) continue;
+      var ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      var oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (ox > 0 && oy > 0){
+        if (ox < oy){
+          var push = ox / 2 + 0.5;
+          if (a.x < b.x){ a.x -= push; b.x += push; } else { a.x += push; b.x -= push; }
+        } else {
+          var pushY = oy / 2 + 0.5;
+          if (a.y < b.y){ a.y -= pushY; b.y += pushY; if (b.vy > 0) b.vy = 0; }
+          else { b.y -= pushY; a.y += pushY; if (a.vy > 0) a.vy = 0; }
+        }
       }
-      var vx = (tx - cx), vy = (ty - cy);
-      cx += vx * 0.055; cy += vy * 0.055;                       /* weighted glide, no snapping */
-      lx += (cx - lx) * 0.028; ly += (cy - ly) * 0.028;        /* the wake trails behind */
-      var speed = Math.min(Math.sqrt(vx*vx + vy*vy), 220);
-      targetRadius = 300 + speed * 0.30;
-      radius += (targetRadius - radius) * 0.05;                /* surface swells with motion, settles smooth */
-      render(t);
     }
-    requestAnimationFrame(frame);
   }
-  function toViewBox(e){
-    var r = stage.getBoundingClientRect();
-    return [ (e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H ];
+  function tick(){
+    S.forEach(function(s){
+      if (s.drag) return;
+      s.vy += 0.32;
+      s.vx *= 0.995; s.vy = Math.min(s.vy, 14);
+      s.x += s.vx; s.y += s.vy;
+      if (s.x < 0){ s.x = 0; s.vx = Math.abs(s.vx) * 0.55; }
+      if (s.x > W - s.w){ s.x = W - s.w; s.vx = -Math.abs(s.vx) * 0.55; }
+      if (s.y < 0){ s.y = 0; s.vy = Math.abs(s.vy) * 0.4; }
+      if (s.y > H - s.h){
+        s.y = H - s.h;
+        s.vy = -Math.abs(s.vy) * 0.38;
+        s.vx *= 0.82;
+        if (Math.abs(s.vy) < 1.1){ s.vy = 0; s.vx *= 0.9; }
+      }
+      paint(s);
+    });
+    separate();
+    S.forEach(paint);
+    if (running) raf = requestAnimationFrame(tick);
   }
-  stage.addEventListener("pointermove", function(e){
-    if (mode !== "liquid") return;
-    var p = toViewBox(e); tx = p[0]; ty = p[1];
-    pointerActive = true; lastMove = performance.now();
+  function start(){ if (!running && motion && onScreen){ running = true; measure(); raf = requestAnimationFrame(tick); } }
+  function stop(){ running = false; cancelAnimationFrame(raf); }
+  /* drag & throw */
+  var dragS = null, offX = 0, offY = 0, lastX = 0, lastY = 0, lastT = 0;
+  function fieldPos(e){ var r = field.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  chips.forEach(function(e, i){
+    e.addEventListener("pointerdown", function(ev){
+      if (!motion) return;
+      var s = S[i], p = fieldPos(ev);
+      dragS = s; s.drag = true;
+      offX = p[0] - s.x; offY = p[1] - s.y;
+      lastX = p[0]; lastY = p[1]; lastT = performance.now();
+      s.vx = 0; s.vy = 0;
+      try { e.setPointerCapture(ev.pointerId); } catch (err) {}
+      e.style.zIndex = 5;
+    });
+    e.addEventListener("pointermove", function(ev){
+      if (!dragS || dragS.e !== e) return;
+      var p = fieldPos(ev), now = performance.now(), dt = Math.max(1, now - lastT);
+      dragS.x = Math.max(0, Math.min(W - dragS.w, p[0] - offX));
+      dragS.y = Math.max(0, Math.min(H - dragS.h, p[1] - offY));
+      dragS.vx = (p[0] - lastX) / dt * 16;
+      dragS.vy = (p[1] - lastY) / dt * 16;
+      lastX = p[0]; lastY = p[1]; lastT = now;
+      paint(dragS);
+    });
+    function endDrag(){
+      if (!dragS || dragS.e !== e) return;
+      dragS.drag = false; dragS = null; e.style.zIndex = "";
+    }
+    e.addEventListener("pointerup", endDrag);
+    e.addEventListener("pointercancel", endDrag);
   });
-  stage.addEventListener("pointerdown", function(e){
-    if (mode !== "liquid") return;
-    var p = toViewBox(e); tx = p[0]; ty = p[1];
-    pointerActive = true; lastMove = performance.now();
-  });
-  stage.addEventListener("pointerleave", function(){ pointerActive = false; });
-
-  var btns = { liquid:document.getElementById("modeLiquid"), bright:document.getElementById("modeBright"), dark:document.getElementById("modeDark") };
-  function setMode(m){
-    mode = m;
-    stage.classList.toggle("mode-bright", m === "bright");
-    stage.classList.toggle("mode-dark", m === "dark");
-    Object.keys(btns).forEach(function(k){ btns[k].setAttribute("aria-pressed", String(k === m)); });
-    stageTag.textContent = m === "liquid" ? "The surface is alive — move across it"
-      : m === "bright" ? "The bright portrait, revealed clean" : "The shadow portrait, at rest";
-    if (m === "liquid" && reduced) render(600);
+  function setMotion(on){
+    motion = on;
+    if (btn){ btn.textContent = on ? "Motion: ON" : "Motion: OFF"; btn.setAttribute("aria-pressed", String(on)); }
+    if (on){ field.classList.remove("still"); spread(); start(); }
+    else { stop(); field.classList.add("still"); }
   }
-  btns.liquid.addEventListener("click", function(){ setMode("liquid"); });
-  btns.bright.addEventListener("click", function(){ setMode("bright"); });
-  btns.dark.addEventListener("click", function(){ setMode("dark"); });
-
-  if (reduced){
-    render(600);  /* one still surface; the alternate portrait is one tap away, clean */
-  } else {
-    requestAnimationFrame(frame);
-  }
-
+  if (btn) btn.addEventListener("click", function(){ setMotion(!motion); });
+  var io = new IntersectionObserver(function(en){
+    onScreen = en[0].isIntersecting;
+    if (film){
+      if (onScreen && !reduced){ var pr = film.play(); if (pr && pr.catch) pr.catch(function(){}); }
+      else film.pause();
+    }
+    if (onScreen) start(); else stop();
+  }, { threshold: 0.04 });
+  io.observe(field);
+  window.addEventListener("resize", function(){ if (motion) measure(); });
+  if (reduced){ setMotion(false); } else { spread(); }
 })();
 </script>
 <script>
