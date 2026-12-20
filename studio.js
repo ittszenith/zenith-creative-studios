@@ -66,8 +66,9 @@ for(const box of all('.direction-box')){
  box.addEventListener('pointerleave',e=>{overlay.style.transform=from(getDirection(e,box));});
 }
 
-/* ---------- Pill toolbar — the primary navigation ---------- */
+/* ---------- Pill toolbar — legacy fallback guard when .zcs-dock replaces .dock ---------- */
 const dock=one('.dock'), dockLinks=all('[data-dock]');
+if(dock){
 function positionDock(a){dock.style.setProperty('--da',a?'1':'0');if(a){dock.style.setProperty('--dx',a.offsetLeft+'px');dock.style.setProperty('--dw',a.offsetWidth+'px');}}
 let current=null;
 function setCurrent(a){
@@ -91,6 +92,7 @@ for(const a of dockLinks){
 dock.addEventListener('focusout',()=>positionDock(current));
 window.addEventListener('resize',()=>positionDock(dockLinks.find(a=>a.matches(':hover'))||current));
 positionDock(null);
+}
 
 /* ---------- Service flip cards (touch/keyboard) ---------- */
 for(const card of all('.flip-card')){
@@ -111,7 +113,7 @@ for(const btn of all('[data-inquire]'))btn.addEventListener('click',()=>{
 
 /* ---------- Client Door: brief assembly + copy ---------- */
 const form=one('#brief-form'), output=one('#brief-output'), result=one('#brief-text'), status=one('#brief-status');
-if(form&&output&&result&&status){
+if(form&&output&&result&&status&&!form.hasAttribute('data-zcs-door-managed')){
 form.addEventListener('submit',e=>{
  e.preventDefault();const fd=new FormData(form);
  const name=String(fd.get('name')||'').trim(), details=String(fd.get('details')||'').trim();
@@ -135,8 +137,8 @@ form.addEventListener('submit',e=>{
  if(contact&&contact.includes('@'))payload.set('replyto',contact);
  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body:payload})
   .then(r=>r.json())
-  .then(j=>{status.textContent=j&&j.success?'Sent. Your brief is on Parlay’s desk — Parlay has it from here, and replies come by email with Zenith’s sign-off.':'That didn’t go through — your brief is written out above; copy it, or email parlayesme@muse.ai and Parlay will take it from there.';})
-  .catch(()=>{status.textContent='That didn’t go through — your brief is written out above; copy it, or email parlayesme@muse.ai and Parlay will take it from there.';});
+  .then(j=>{status.textContent=j&&j.success?'Sent. Your brief is on Parlay’s desk — Parlay has it from here, and replies come by email with Zenith’s sign-off.':'That didn’t go through — your brief is written out above; copy it, or email hello@zenithcreativestudios.com and Parlay will take it from there.';})
+  .catch(()=>{status.textContent='That didn’t go through — your brief is written out above; copy it, or email hello@zenithcreativestudios.com and Parlay will take it from there.';});
 });
 for(const field of [one('#f-name'),one('#f-details')])field.addEventListener('input',()=>field.setCustomValidity(''));
 /* Draft persists on-device (the donor build did this; the habit stays) */
