@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Founder — The Living Editorial Portrait | Zenith Creative Studios</title>
+<meta name="description" content="Collector's-edition editorial portrait of Zenith Wilson — Published Author &amp; Founder of Zenith Creative Studios, Agent assisted creative professional, and Machine Whisperer in Chattanooga, Tennessee." />
+<meta name="theme-color" content="#7E0D17" />
+<link rel="icon" type="image/png" href="assets/favicon-emblem.png" />
+<link rel="stylesheet" href="studio-system.css" />
+<style>
+  /* ==========================================================================
+     FOUNDER — "THE LIVING EDITORIAL PORTRAIT"
+     Material Identity: Personality / Archival Cream & Museum Crimson
+     Shares ZCS local typography & rebuilt .zcs-dock from studio-system.css.
+     ========================================================================== */
+  :root {
+    --ed-cream: #f6f0e5;
+    --ed-cream-warm: #efe6d6;
+    --ed-cream-card: #fbf7ef;
+    --ed-ink: #191313;
+    --ed-ink-soft: #3d3130;
+    --ed-ink-muted: #6c5a57;
+    --ed-crimson: #7e0d17;
+    --ed-crimson-rich: #620911;
+    --ed-crimson-deep: #3d0409;
+    --ed-crimson-night: #220306;
+    --ed-gold: #f3d7b6;
+    --ed-bronze: #996d3f;
+    --ed-rule: rgba(126, 13, 23, .18);
+    --ed-rule-strong: rgba(126, 13, 23, .36);
+    --ed-serif: "ZCS Cormorant Garamond", Georgia, serif;
+    --ed-sans: "ZCS Jost", system-ui, -apple-system, sans-serif;
+    --ed-ease: cubic-bezier(.16, 1, .3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--ed-cream); }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(64% 40% at 88% 4%, rgba(126, 13, 23, .06), transparent 62%),
+      radial-gradient(50% 34% at 10% 18%, rgba(153, 109, 63, .07), transparent 62%),
+      var(--ed-cream);
+    color: var(--ed-ink);
+    font-family: var(--ed-sans);
+    line-height: 1.66;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  :where(a) { color: inherit; }
+
+  /* Override .zcs-experience dark background on archival cream magazine bands */
+  .zcs-experience.ed-cover,
+  .zcs-experience.ed-bio,
+  .zcs-experience.ed-book,
+  .zcs-experience.ed-onward {
+    background: transparent;
+    color: var(--ed-ink);
+  }
+  .zcs-return-sky { color: #f3d7b6; }
+
+  .ed-skip {
+    position: fixed; top: -100px; left: 16px; z-index: 120;
+    padding: 10px 18px; border-radius: 999px;
+    background: var(--ed-crimson); color: var(--ed-cream);
+    font-weight: 600; text-decoration: none;
+  }
+  .ed-skip:focus-visible { top: 16px; outline: 3px solid var(--ed-ink); outline-offset: 4px; }
+
+  :focus-visible {
+    outline: 3px solid var(--ed-crimson);
+    outline-offset: 4px;
+  }
+  .ed-thread :focus-visible,
+  .zcs-dock :focus-visible,
+  .zcs-return-sky:focus-visible {
+    outline: 3px solid var(--ed-gold);
+    outline-offset: 4px;
+  }
+
+  .ed-shell {
+    max-width: 1220px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 60px);
+  }
+
+  /* Collector's Magazine Masthead Bar */
+  .ed-masthead {
+    position: sticky; top: 0; z-index: 50;
+    border-bottom: 1px solid var(--ed-rule);
+    background: rgba(246, 240, 229, .92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .ed-masthead-inner {
+    max-width: 1220px; margin-inline: auto;
+    padding: 10px clamp(20px, 5vw, 60px);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .ed-issue-brand {
+    display: inline-flex; align-items: center; gap: 11px;
+    min-height: 44px; text-decoration: none;
+    font-size: .72rem; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--ed-crimson); font-weight: 650;
+  }
+  .ed-issue-brand img {
+    width: 26px; height: 26px;
+    background: #141016; border-radius: 50%; padding: 3px;
+  }
+  .ed-masthead-nav {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .ed-masthead-nav a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    text-decoration: none; color: var(--ed-ink-muted);
+    transition: color .2s ease;
+  }
+  .ed-masthead-nav a:hover { color: var(--ed-crimson); }
+
+  /* Editorial Typography */
+  .ed-folio {
+    margin: 0 0 .55rem;
+    font-size: .72rem; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--ed-crimson); font-weight: 650;
+  }
+  .ed-display {
+    margin: 0;
+    font: 400 clamp(2.5rem, 5.2vw, 4.4rem)/.97 var(--ed-serif);
+    letter-spacing: -.04em;
+    color: var(--ed-ink);
+  }
+  .ed-display em { font-style: italic; color: var(--ed-crimson); }
+  .ed-section-title {
+    margin: 0;
+    font: 400 clamp(2.15rem, 4.2vw, 3.55rem)/1.03 var(--ed-serif);
+    letter-spacing: -.03em;
+    color: var(--ed-ink);
+  }
+  .ed-section-title em { font-style: italic; color: var(--ed-crimson); }
+
+  /* ==========================================================================
+     1 · COLLECTOR'S ISSUE COVER & TWO-POSTER LIQUID REVEAL CENTERPIECE
+     ========================================================================== */
+  .ed-cover {
+    padding: clamp(20px, 3vw, 34px) 0 clamp(44px, 5.5vw, 72px);
+    border-bottom: 1px solid var(--ed-rule);
+  }
+  .ed-cover-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: 12px 40px;
+    align-items: end;
+    margin-bottom: clamp(16px, 2.2vw, 24px);
+  }
+  .ed-cover-meta {
+    justify-self: end;
+    text-align: right;
+    font-size: .74rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ed-ink-muted);
+    line-height: 1.65;
+  }
+  .ed-cover-meta strong { color: var(--ed-crimson); display: block; font-weight: 650; }
+
+  /* Centerpiece Display Wrapper */
+  .ed-portrait-display[data-view="both"] .ed-liquid-wrap { display: none; }
+  .ed-portrait-display[data-view="single"] .ed-diptych { display: none; }
+
+  /* Interactive Liquid Reveal Stage (State A: Cream Poster ↔ State B: Crimson Arch) */
+  .ed-liquid-stage {
+    position: relative;
+    width: min(100%, 940px);
+    max-height: min(55vh, 520px);
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--ed-rule-strong);
+    background: #efeae0;
+    box-shadow:
+      0 28px 70px rgba(42, 16, 16, .16),
+      0 6px 18px rgba(42, 16, 16, .08);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Plate I: Cream Poster ("Hi, I'm Zenith. Many sides. One me.") — exact 16:9 unobstructed */
+  .ed-plate-cream {
+    position: absolute;
+    inset: 0;
+  }
+  .ed-plate-cream img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+
+  /* Plate II: Crimson Red-Arch Composition — revealed via organic radial liquid wave */
+  .ed-plate-crimson {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    padding: clamp(14px, 2.2vw, 26px) clamp(18px, 3.2vw, 44px);
+    background:
+      radial-gradient(64% 84% at 50% 44%, #94080d 0%, #6d0408 48%, #3c0205 100%);
+    clip-path: circle(0% at var(--rx, 50%) var(--ry, 50%));
+    transition: clip-path .82s var(--ed-ease);
+    will-change: clip-path;
+  }
+  .ed-liquid-stage[data-reveal="crimson"] .ed-plate-crimson {
+    clip-path: circle(150% at var(--rx, 50%) var(--ry, 50%));
+  }
+
+  /* Subtle editorial margin notes far outside the arch — never touching face or portrait */
+  .ed-crimson-wing {
+    color: rgba(246, 240, 229, .82);
+    font-size: .68rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    line-height: 1.9;
+    pointer-events: none;
+  }
+  .ed-crimson-wing strong {
+    display: block;
+    font: 400 clamp(1.3rem, 2vw, 1.9rem)/1.08 var(--ed-serif);
+    letter-spacing: -.01em;
+    text-transform: none;
+    color: var(--ed-gold);
+    margin-bottom: .3rem;
+  }
+  .ed-crimson-wing.is-right { text-align: right; }
+
+  /* Sculpted Crimson Arch holding full-length zenith.webp cleanly unobstructed */
+  .ed-arch-frame {
+    position: relative;
+    height: 100%;
+    max-height: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px 10px 10px;
+    overflow: hidden;
+    border: 1px solid rgba(243, 215, 182, .48);
+    background: #7c060a;
+    box-shadow:
+      0 24px 56px rgba(18, 1, 3, .55),
+      inset 0 0 0 1px rgba(243, 215, 182, .16);
+  }
+  .ed-arch-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 8%;
+  }
+
+  /* Subtle liquid wavefront halo (purely decorative, pointer-events none) */
+  .ed-liquid-wave {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      circle at var(--rx, 50%) var(--ry, 50%),
+      transparent 0%,
+      rgba(243, 215, 182, .22) 22%,
+      rgba(126, 13, 23, .16) 36%,
+      transparent 54%
+    );
+    transition: opacity .45s ease;
+  }
+  .ed-liquid-stage.is-rippling .ed-liquid-wave { opacity: 1; }
+
+  /* Dual-Portrait Diptych (No-Motion / Both Portraits state — side-by-side desktop, stacked mobile) */
+  .ed-diptych {
+    display: grid;
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, .62fr);
+    gap: clamp(16px, 2.2vw, 26px);
+    align-items: start;
+  }
+  .ed-diptych-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .ed-diptych-art {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--ed-rule-strong);
+    box-shadow: 0 20px 52px rgba(42, 16, 16, .14);
+  }
+  .ed-diptych-art.is-cream {
+    background: #efeae0;
+    aspect-ratio: 16 / 9;
+  }
+  .ed-diptych-art.is-cream img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .ed-diptych-art.is-crimson {
+    background: radial-gradient(70% 80% at 50% 45%, #94080d 0%, #6a0408 55%, #3c0205 100%);
+    padding: 14px;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5.1;
+  }
+  .ed-diptych-art.is-crimson .ed-arch-frame {
+    width: 100%;
+    height: 100%;
+    max-width: 310px;
+  }
+  .ed-diptych-card figcaption {
+    margin-top: 9px;
+    font-size: .78rem;
+    color: var(--ed-ink-muted);
+    line-height: 1.48;
+  }
+  .ed-diptych-card figcaption strong {
+    color: var(--ed-crimson);
+    font-weight: 600;
+  }
+
+  /* External Caption & Reveal Controls Bar (strictly outside & below artwork) */
+  .ed-plate-bar {
+    width: min(100%, 940px);
+    margin: 14px auto 0;
+    padding: 12px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--ed-rule);
+    background: var(--ed-cream-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    flex-wrap: wrap;
+  }
+  .ed-portrait-display[data-view="both"] .ed-plate-bar {
+    width: 100%;
+  }
+  .ed-plate-caption {
+    margin: 0;
+    font-size: .84rem;
+    color: var(--ed-ink-soft);
+    line-height: 1.48;
+  }
+  .ed-plate-caption strong { color: var(--ed-crimson); font-weight: 650; }
+  .ed-plate-hint {
+    display: block;
+    font-size: .74rem;
+    color: var(--ed-ink-muted);
+    margin-top: 2px;
+  }
+  .ed-plate-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ed-ctrl-btn {
+    appearance: none;
+    min-height: 44px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--ed-rule-strong);
+    background: transparent;
+    color: var(--ed-ink-soft);
+    font: 600 .74rem/1 var(--ed-sans);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .ed-ctrl-btn:hover {
+    border-color: var(--ed-crimson);
+    color: var(--ed-crimson);
+    background: rgba(126, 13, 23, .06);
+  }
+  .ed-ctrl-btn[aria-pressed="true"] {
+    background: var(--ed-crimson);
+    border-color: var(--ed-crimson);
+    color: var(--ed-cream);
+  }
+
+  /* ==========================================================================
+     2 · APPROVED CANONICAL BIO — MAGAZINE FEATURE SPREAD
+     ========================================================================== */
+  .ed-bio {
+    padding: clamp(56px, 7.5vw, 102px) 0;
+    border-bottom: 1px solid var(--ed-rule);
+    scroll-margin-top: 76px;
+  }
+  .ed-bio-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: clamp(28px, 5vw, 76px);
+    align-items: start;
+  }
+  .ed-bio-rail {
+    position: sticky;
+    top: 96px;
+  }
+  .ed-headline-deck {
+    margin: 1rem 0 1.6rem;
+    font: 400 clamp(1.32rem, 2.05vw, 1.72rem)/1.36 var(--ed-serif);
+    color: var(--ed-ink);
+    padding-left: 18px;
+    border-left: 3px solid var(--ed-crimson);
+  }
+  .ed-identity-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+  }
+  .ed-identity-tags li {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--ed-rule-strong);
+    background: var(--ed-cream-card);
+    font-size: .74rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ed-crimson);
+    font-weight: 650;
+  }
+  .ed-dateline {
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--ed-rule);
+    font-size: .76rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ed-ink-muted);
+  }
+  .ed-dateline strong { color: var(--ed-ink); font-weight: 600; }
+
+  /* Magazine Body Column */
+  .ed-bio-body {
+    max-width: 60ch;
+  }
+  .ed-bio-body p {
+    margin: 0 0 1.35rem;
+    font-size: clamp(1.04rem, 1.28vw, 1.16rem);
+    line-height: 1.78;
+    color: var(--ed-ink-soft);
+  }
+  .ed-bio-body p:first-child::first-letter {
+    float: left;
+    font: 500 4.2rem/.82 var(--ed-serif);
+    color: var(--ed-crimson);
+    padding: 6px 12px 0 0;
+  }
+  .ed-bio-body p:last-child {
+    margin-bottom: 0;
+    font: 500 clamp(1.26rem, 1.8vw, 1.55rem)/1.45 var(--ed-serif);
+    font-style: italic;
+    color: var(--ed-crimson);
+    padding-top: .5rem;
+  }
+
+  /* ==========================================================================
+     3 · THE HEALTHCARE-TO-CREATIVE THREAD (MUSEUM CRIMSON SPREAD)
+     ========================================================================== */
+  .ed-thread {
+    padding: clamp(60px, 8vw, 108px) 0;
+    background:
+      radial-gradient(62% 72% at 86% 18%, rgba(243, 215, 182, .11), transparent 62%),
+      linear-gradient(165deg, var(--ed-crimson-rich) 0%, var(--ed-crimson-deep) 56%, var(--ed-crimson-night) 100%);
+    color: var(--ed-cream);
+    border-bottom: 1px solid rgba(243, 215, 182, .24);
+    scroll-margin-top: 76px;
+  }
+  .ed-thread .ed-folio { color: var(--ed-gold); }
+  .ed-thread .ed-section-title { color: var(--ed-cream); }
+  .ed-thread .ed-section-title em { color: var(--ed-gold); }
+
+  .ed-pullquote {
+    margin: clamp(22px, 3vw, 34px) 0 clamp(32px, 4.4vw, 52px);
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: 20px;
+    border: 1px solid rgba(243, 215, 182, .26);
+    background: rgba(25, 3, 6, .42);
+    font: 400 clamp(1.5rem, 2.8vw, 2.35rem)/1.28 var(--ed-serif);
+    font-style: italic;
+    color: var(--ed-gold);
+    max-width: 34ch;
+  }
+  .ed-thread-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .ed-thread-step {
+    padding: 24px 22px;
+    border-radius: 18px;
+    border: 1px solid rgba(243, 215, 182, .22);
+    background: rgba(255, 248, 240, .04);
+  }
+  .ed-thread-num {
+    display: inline-block;
+    font-size: .68rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--ed-gold);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .ed-thread-step h3 {
+    margin: 0 0 8px;
+    font: 500 1.48rem/1.15 var(--ed-serif);
+    color: #fff;
+  }
+  .ed-thread-step p {
+    margin: 0;
+    font-size: .92rem;
+    line-height: 1.65;
+    color: rgba(246, 240, 229, .84);
+  }
+
+  /* ==========================================================================
+     4 · AUTHORSHIP — "BECOMING ZENITH"
+     ========================================================================== */
+  .ed-book {
+    padding: clamp(58px, 7.5vw, 102px) 0;
+    border-bottom: 1px solid var(--ed-rule);
+    scroll-margin-top: 76px;
+  }
+  .ed-book-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+    gap: clamp(28px, 5vw, 68px);
+    align-items: center;
+  }
+
+  /* Typographic Collector's Edition Folio Plate (no fabricated cover claims) */
+  .ed-book-edition {
+    aspect-ratio: 3 / 4;
+    max-width: 340px;
+    width: 100%;
+    margin-inline: auto;
+    border-radius: 6px 18px 18px 6px;
+    padding: clamp(24px, 3vw, 34px);
+    background:
+      linear-gradient(90deg, rgba(243, 215, 182, .18) 0 10px, rgba(0, 0, 0, .24) 10px 12px, transparent 12px),
+      radial-gradient(80% 70% at 70% 20%, rgba(243, 215, 182, .14), transparent 62%),
+      linear-gradient(158deg, #740b15 0%, #44050b 62%, #240205 100%);
+    border: 1px solid rgba(243, 215, 182, .38);
+    box-shadow:
+      0 28px 60px rgba(42, 10, 12, .26),
+      inset 0 1px 0 rgba(243, 215, 182, .35);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--ed-gold);
+  }
+  .ed-book-edition-top {
+    font-size: .64rem;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    opacity: .84;
+    border-bottom: 1px solid rgba(243, 215, 182, .26);
+    padding-bottom: 10px;
+  }
+  .ed-book-edition-title {
+    font: 400 clamp(2.1rem, 3.2vw, 2.8rem)/1.02 var(--ed-serif);
+    font-style: italic;
+    color: #fff6ea;
+    margin: 0;
+  }
+  .ed-book-edition-sub {
+    margin: .65rem 0 0;
+    font-size: .74rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(243, 215, 182, .85);
+  }
+  .ed-book-edition-foot {
+    border-top: 1px solid rgba(243, 215, 182, .26);
+    padding-top: 10px;
+    font-size: .68rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ed-book-copy p {
+    margin: 1.15rem 0 0;
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    line-height: 1.72;
+    color: var(--ed-ink-soft);
+    max-width: 56ch;
+  }
+  .ed-book-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 1.5rem 0 1.7rem;
+  }
+  .ed-book-facts span {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--ed-rule-strong);
+    background: var(--ed-cream-card);
+    font-size: .74rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ed-ink-soft);
+  }
+  .ed-book-facts b { color: var(--ed-crimson); font-weight: 650; }
+  .ed-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    border: 1px solid var(--ed-crimson);
+    background: var(--ed-crimson);
+    color: var(--ed-cream);
+    text-decoration: none;
+    font: 600 .82rem/1 var(--ed-sans);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transform: translate(var(--zcs-x, 0px), var(--zcs-y, 0px));
+    transition: transform .42s var(--ed-ease), background .2s ease;
+  }
+  .ed-link-pill:hover { background: var(--ed-crimson-rich); }
+
+  /* ==========================================================================
+     5 · ROUTES ONWARD (WORK, CREDENTIALS CABINET CROSS-LINK, SERVICES, CLIENT DOOR)
+     ========================================================================== */
+  .ed-onward {
+    padding: clamp(56px, 7vw, 96px) 0 calc(clamp(56px, 7vw, 96px) + var(--zcs-dock-occupied, 86px));
+    scroll-margin-top: 76px;
+  }
+  .ed-onward-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: clamp(26px, 3.6vw, 40px);
+  }
+  .ed-route-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 24px 22px;
+    border-radius: 20px;
+    border: 1px solid var(--ed-rule-strong);
+    background: var(--ed-cream-card);
+    text-decoration: none;
+    color: var(--ed-ink);
+    transition: border-color .25s ease, transform .35s var(--ed-ease), box-shadow .35s ease;
+  }
+  .ed-route-card:hover {
+    border-color: var(--ed-crimson);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 38px rgba(74, 6, 12, .12);
+  }
+  .ed-route-num {
+    font-size: .66rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--ed-crimson);
+    font-weight: 650;
+  }
+  .ed-route-card h3 {
+    margin: 6px 0 6px;
+    font: 500 1.48rem/1.12 var(--ed-serif);
+    color: var(--ed-ink);
+  }
+  .ed-route-card p {
+    margin: 0;
+    font-size: .88rem;
+    line-height: 1.56;
+    color: var(--ed-ink-muted);
+  }
+  .ed-route-go {
+    font-size: .74rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ed-crimson);
+    font-weight: 650;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 1020px) {
+    .ed-onward-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ed-crimson-wing { display: none; }
+    .ed-plate-crimson { grid-template-columns: 1fr; justify-items: center; }
+  }
+  @media (max-width: 860px) {
+    .ed-cover-head,
+    .ed-bio-grid,
+    .ed-book-grid,
+    .ed-diptych {
+      grid-template-columns: 1fr;
+    }
+    .ed-cover-meta { justify-self: start; text-align: left; }
+    .ed-bio-rail { position: static; }
+    .ed-thread-steps { grid-template-columns: 1fr; }
+  }
+  /* Chromebook / short desktop tuning: keep full stage + plate controls clear of dock */
+  @media (min-width: 781px) and (max-height: 840px) {
+    .ed-cover { padding-top: 14px; }
+    .ed-cover-head { margin-bottom: 12px; }
+    .ed-display { font-size: clamp(2.1rem, 4.2vw, 3.3rem); }
+    .ed-liquid-stage { max-height: 415px; width: min(100%, 738px); }
+    .ed-plate-bar { width: min(100%, 738px); margin-top: 10px; padding: 9px 14px; }
+    .ed-ctrl-btn { min-height: 36px; padding: 7px 13px; font-size: .68rem; }
+  }
+
+  @media (max-width: 640px) {
+    .ed-masthead { position: static; }
+    .ed-masthead-inner { padding: 10px 18px; gap: 8px; }
+    .ed-masthead-nav { gap: 4px 12px; }
+    .ed-masthead-nav a { min-height: 36px; font-size: .66rem; }
+    .ed-onward-grid { grid-template-columns: 1fr; }
+    .ed-plate-bar { padding: 12px 14px; }
+    .ed-ctrl-btn { padding: 8px 12px; font-size: .68rem; }
+    .ed-diptych-art.is-crimson { aspect-ratio: auto; padding: 12px; }
+    .ed-diptych-art.is-crimson .ed-arch-frame { max-height: 360px; width: auto; }
+  }
+
+  /* Reduced Motion: instant swap, zero liquid animation */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ed-plate-crimson,
+    .ed-liquid-wave,
+    .ed-ctrl-btn,
+    .ed-link-pill,
+    .ed-route-card {
+      transition: none !important;
+    }
+    .ed-liquid-wave { display: none !important; }
+    .ed-route-card:hover,
+    .ed-link-pill { transform: none !important; }
+  }
+</style>
+</head>
+<body id="top">
+  <a class="ed-skip" href="#main-content">Skip to founder editorial</a>
+
+  <header class="ed-masthead">
+    <div class="ed-masthead-inner">
+      <a class="ed-issue-brand" href="index.html">
+        <img src="assets/mark.svg" width="26" height="26" alt="" />
+        <span>Zenith · Founder Feature</span>
+      </a>
+      <nav class="ed-masthead-nav" aria-label="Founder feature sections">
+        <a href="#portrait-feature">Portrait</a>
+        <a href="#profile">Profile</a>
+        <a href="#origin-thread">Origin</a>
+        <a href="#authorship">Becoming Zenith</a>
+        <a href="#onward">Continue</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1 · COLLECTOR'S COVER & TWO-POSTER LIQUID REVEAL -->
+    <section class="ed-cover zcs-experience" id="portrait-feature" aria-labelledby="founder-feature-title">
+      <div class="ed-shell">
+        <div class="ed-cover-head">
+          <div>
+            <p class="ed-folio">Founder · The Living Editorial Portrait</p>
+            <h1 class="ed-display" id="founder-feature-title">Many sides. <em>One Zenith.</em></h1>
+          </div>
+          <div class="ed-cover-meta">
+            <strong>Zenith Wilson</strong>
+            Chattanooga, Tennessee · Collector’s Feature
+          </div>
+        </div>
+
+        <div class="ed-portrait-display" id="portraitDisplay" data-view="single">
+          <!-- Single Interactive Liquid Reveal Stage -->
+          <div class="ed-liquid-wrap">
+            <div
+              class="ed-liquid-stage"
+              id="liquidStage"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+              data-reveal="cream"
+              aria-label="Founder editorial portrait reveal — currently showing Cream Poster. Hover, tap, or press Enter to reveal the Crimson Arch portrait."
+            >
+              <!-- Plate I: Cream Poster -->
+              <div class="ed-plate-cream">
+                <img
+                  src="assets/founder-zenith.webp"
+                  width="2080"
+                  height="1168"
+                  alt="Zenith Wilson editorial cream poster reading 'Hi, I'm Zenith. Many sides. One me. Author, Digital creator, Worldbuilder' with handwritten annotations storyteller, gamer, creator, always becoming"
+                />
+              </div>
+
+              <!-- Plate II: Crimson Red-Arch Composition -->
+              <div class="ed-plate-crimson">
+                <div class="ed-crimson-wing" aria-hidden="true">
+                  <strong>Plate II</strong>
+                  The Crimson Arch<br />Editorial Portrait
+                </div>
+                <div class="ed-arch-frame">
+                  <img
+                    src="assets/zenith.webp"
+                    width="1122"
+                    height="1402"
+                    alt="Full-length editorial portrait of Zenith Wilson wearing a cream knit sweater and black trousers framed in a deep crimson arch"
+                  />
+                </div>
+                <div class="ed-crimson-wing is-right" aria-hidden="true">
+                  <strong>Zenith Wilson</strong>
+                  Chattanooga, TN<br />Founder &amp; Author
+                </div>
+              </div>
+
+              <div class="ed-liquid-wave" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Dual-Portrait Diptych (No-Motion / Both Portraits state) -->
+          <div class="ed-diptych" id="portraitDiptych" aria-label="Both founder portraits displayed without motion">
+            <figure class="ed-diptych-card">
+              <div class="ed-diptych-art is-cream">
+                <img
+                  src="assets/founder-zenith.webp"
+                  width="2080"
+                  height="1168"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Zenith Wilson editorial cream poster reading 'Hi, I'm Zenith. Many sides. One me. Author, Digital creator, Worldbuilder'"
+                />
+              </div>
+              <figcaption><strong>Plate I · Cream Poster:</strong> “Hi, I’m Zenith. Many sides. One me.” — Author, digital creator, worldbuilder.</figcaption>
+            </figure>
+            <figure class="ed-diptych-card">
+              <div class="ed-diptych-art is-crimson">
+                <div class="ed-arch-frame">
+                  <img
+                    src="assets/zenith.webp"
+                    width="1122"
+                    height="1402"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Full-length editorial portrait of Zenith Wilson framed in a deep crimson arch"
+                  />
+                </div>
+              </div>
+              <figcaption><strong>Plate II · The Crimson Arch:</strong> Collector’s studio portrait of founder Zenith Wilson.</figcaption>
+            </figure>
+          </div>
+
+          <!-- External Plate Caption & Accessible Mode Controls (never overlaying artwork) -->
+          <div class="ed-plate-bar">
+            <p class="ed-plate-caption" id="plateCaption" role="status" aria-live="polite">
+              <strong>Plate I · Cream Poster</strong> — “Hi, I’m Zenith. Many sides. One me.”
+              <span class="ed-plate-hint" id="plateHint">Hover, tap, or focus the portrait to reveal Plate II (The Crimson Arch), or view both portraits side by side.</span>
+            </p>
+            <div class="ed-plate-controls" role="group" aria-label="Portrait display mode">
+              <button class="ed-ctrl-btn" type="button" data-ed-mode="cream" aria-pressed="true">Plate I · Cream</button>
+              <button class="ed-ctrl-btn" type="button" data-ed-mode="crimson" aria-pressed="false">Plate II · Crimson</button>
+              <button class="ed-ctrl-btn" type="button" data-ed-mode="both" aria-pressed="false">Both Portraits</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · APPROVED CANONICAL BIO (VERBATIM PUBLIC LINKEDIN TEXT, EDITORIALLY SET) -->
+    <section class="ed-bio zcs-experience" id="profile" aria-labelledby="profile-title">
+      <div class="ed-shell ed-bio-grid">
+        <aside class="ed-bio-rail">
+          <p class="ed-folio">The Founder · In His Own Words</p>
+          <h2 class="ed-section-title" id="profile-title">Zenith <em>Wilson.</em></h2>
+          <p class="ed-headline-deck">Published Author &amp; Founder of Zenith Creative Studios | Skilled Agent Assisted Visual Designer, Machine Whisperer and Digital Tool developer | UX/UI Design / Google Certified.</p>
+          <ul class="ed-identity-tags" aria-label="Founder disciplines">
+            <li>Agent assisted creative professional</li>
+            <li>Machine Whisperer</li>
+          </ul>
+          <p class="ed-dateline"><strong>Based in:</strong> Chattanooga, Tennessee</p>
+        </aside>
+
+        <article class="ed-bio-body" aria-label="Founder biography">
+          <p>I'm an Agent assisted creative professional, gamer, and founder of Zenith Creative Studios, where I develop AI assisting digital tools, apps, and visual content.</p>
+          <p>I specialize in custom FX effects, building and evaluating AI imagery for likeness, texture, lighting, and those tiny details that make or break a Still! I hope to build workflow tools that could one day help small brands operate like bigger ones.</p>
+          <p>I hold a Google AI Professional Certificate, an IBM Generative AI for UX/UI specialization, and self published my novella 'Becoming Zenith.'</p>
+          <p>Before this, I spent years in healthcare; behavioral health, which is where I learned how to really see people and developed my patience for the little details.</p>
+          <p>My goal is future collaborations with smaller brands. Let's reach our Zenith!</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 · THE HEALTHCARE-TO-CREATIVE THREAD -->
+    <section class="ed-thread zcs-experience" id="origin-thread" aria-labelledby="thread-title">
+      <div class="ed-shell">
+        <p class="ed-folio">Origin Thread · Healthcare to Creative Direction</p>
+        <h2 class="ed-section-title" id="thread-title">Patience for the <em>little details.</em></h2>
+        <blockquote class="ed-pullquote">
+          “Before this, I spent years in healthcare; behavioral health, which is where I learned how to really see people and developed my patience for the little details.”
+        </blockquote>
+        <ol class="ed-thread-steps">
+          <li class="ed-thread-step">
+            <span class="ed-thread-num">I · Healthcare &amp; Behavioral Health</span>
+            <h3>Learning to really see people</h3>
+            <p>Years in healthcare and behavioral health shaped how Zenith listens, observes, and steadies complex moments before making a single decision.</p>
+          </li>
+          <li class="ed-thread-step">
+            <span class="ed-thread-num">II · The Discipline of the Still</span>
+            <h3>Likeness, texture &amp; lighting</h3>
+            <p>That same patience carries directly into visual design — building and evaluating custom FX and AI imagery for the subtle details that make or break a still.</p>
+          </li>
+          <li class="ed-thread-step">
+            <span class="ed-thread-num">III · Zenith Creative Studios</span>
+            <h3>Built for smaller brands</h3>
+            <p>Developing AI-assisting digital tools, apps, and visual content designed to help smaller brands operate with the clarity and reach of bigger ones.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4 · AUTHORSHIP — "BECOMING ZENITH" -->
+    <section class="ed-book zcs-experience" id="authorship" aria-labelledby="book-title">
+      <div class="ed-shell ed-book-grid">
+        <div class="ed-book-edition" aria-label="Becoming Zenith novella colophon">
+          <div class="ed-book-edition-top">Self-Published Novella · Authorship</div>
+          <div>
+            <p class="ed-book-edition-title">Becoming<br />Zenith</p>
+            <p class="ed-book-edition-sub">Written by Zenith</p>
+          </div>
+          <div class="ed-book-edition-foot">
+            <span>Authorship</span>
+            <span>Chattanooga, TN</span>
+          </div>
+        </div>
+
+        <div class="ed-book-copy">
+          <p class="ed-folio">Authorship · Literary Work</p>
+          <h2 class="ed-section-title" id="book-title"><cite>Becoming Zenith.</cite></h2>
+          <p>Storytelling sits at the root of everything Zenith builds — from interactive worlds and visual productions to written narrative. <cite>Becoming Zenith</cite> is his self-published novella, credited here in the Founder portrait and alongside original creations in ZenScapes.</p>
+          <div class="ed-book-facts">
+            <span><b>Format:</b> Self-published novella</span>
+            <span><b>Author:</b> Zenith Wilson</span>
+            <span><b>Also credited in:</b> ZenScapes</span>
+          </div>
+          <a class="ed-link-pill" data-zcs-magnetic href="worlds.html#worlds">Explore ZenScapes →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · ROUTES ONWARD -->
+    <section class="ed-onward zcs-experience" id="onward" aria-labelledby="onward-title">
+      <div class="ed-shell">
+        <p class="ed-folio">Continue Through the Studio</p>
+        <h2 class="ed-section-title" id="onward-title">Where to go <em>next.</em></h2>
+        <div class="ed-onward-grid">
+          <a class="ed-route-card" href="work.html">
+            <div>
+              <span class="ed-route-num">01 · Work</span>
+              <h3>The Obsidian Gallery</h3>
+              <p>Inspect Orbit Studio, the Luma checkout UX study, and how the studio moves from research to delivery.</p>
+            </div>
+            <span class="ed-route-go">Enter Work →</span>
+          </a>
+
+          <a class="ed-route-card" href="work.html#cabinet">
+            <div>
+              <span class="ed-route-num">02 · Credentials</span>
+              <h3>The Certificate Cabinet</h3>
+              <p>View all 14 framed certificates of completion — including Google AI Professional and IBM Generative AI for UX/UI — with issuer verification links.</p>
+            </div>
+            <span class="ed-route-go">Open Cabinet →</span>
+          </a>
+
+          <a class="ed-route-card" href="studio.html#services">
+            <div>
+              <span class="ed-route-num">03 · Services</span>
+              <h3>The Creative Laboratory</h3>
+              <p>Review the studio’s six flat-fee capabilities — websites, identities, cinematic AI, worlds, intelligent apps, and digital assets.</p>
+            </div>
+            <span class="ed-route-go">Explore Services →</span>
+          </a>
+
+          <a class="ed-route-card" href="door.html">
+            <div>
+              <span class="ed-route-num">04 · Commissions</span>
+              <h3>The Client Door</h3>
+              <p>Start a future collaboration. Assemble your project brief for Parlay’s desk and Zenith’s sign-off.</p>
+            </div>
+            <span class="ed-route-go">Enter Client Door →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTEXTUAL RETURN TO SKY -->
+  <a class="zcs-return-sky" href="sky.html"><span aria-hidden="true">←</span> Return to Sky</a>
+
+  <!-- SHARED REBUILT DOCK (HOME EMBLEM + 5 DESTINATIONS, FOUNDER MARKED CURRENT) -->
+  <nav class="zcs-dock" aria-label="Primary">
+    <a class="zcs-dock-home" href="index.html#top" aria-label="Home — Zenith Creative Studios">
+      <img src="assets/mark.svg" width="26" height="26" alt="" />
+    </a>
+    <span class="zcs-dock-sep" aria-hidden="true"></span>
+    <ul class="zcs-dock-track">
+      <li><a class="zcs-dock-link" href="work.html"><span class="zcs-dock-glyph" aria-hidden="true">✧</span><span>Work</span></a></li>
+      <li><a class="zcs-dock-link" href="studio.html#services"><span class="zcs-dock-glyph" aria-hidden="true">✦</span><span>Services</span></a></li>
+      <li><a class="zcs-dock-link" href="founder.html" aria-current="page" data-zcs-page="true"><span class="zcs-dock-glyph" aria-hidden="true">✱</span><span>Founder</span></a></li>
+      <li><a class="zcs-dock-link" href="worlds.html#worlds"><span class="zcs-dock-glyph" aria-hidden="true">≋</span><span>ZenScapes</span></a></li>
+      <li><a class="zcs-dock-link" href="door.html"><span class="zcs-dock-glyph" aria-hidden="true">⌂</span><span>Client Door</span></a></li>
+      <li class="zcs-dock-indicator" aria-hidden="true"></li>
+    </ul>
+  </nav>
+
+  <script src="studio-system.js" defer></script>
+  <script>
+  (() => {
+    'use strict';
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const pointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+    const display = document.getElementById('portraitDisplay');
+    const stage = document.getElementById('liquidStage');
+    const caption = document.getElementById('plateCaption');
+    const buttons = [...document.querySelectorAll('[data-ed-mode]')];
+
+    if (!display || !stage || !caption) return;
+
+    let pinnedMode = motion.matches ? 'both' : 'cream';
+    let currentReveal = 'cream';
+    let rippleTimer = null;
+    let lastInteractionWasKeyboard = false;
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') lastInteractionWasKeyboard = true;
+    }, true);
+    document.addEventListener('pointerdown', () => {
+      lastInteractionWasKeyboard = false;
+    }, true);
+
+    const updateCaption = (view, reveal) => {
+      if (view === 'both') {
+        caption.innerHTML =
+          '<strong>Plates I &amp; II · Collector’s Diptych (No Motion)</strong> — Both the Cream Poster and the Crimson Arch portrait displayed together.' +
+          '<span class="ed-plate-hint">Select Plate I or Plate II for single-frame view.</span>';
+      } else if (reveal === 'crimson') {
+        caption.innerHTML =
+          '<strong>Plate II · The Crimson Arch</strong> — Collector’s studio portrait of Zenith Wilson.' +
+          '<span class="ed-plate-hint">Tap, press Enter, or select Plate I to return to the Cream Poster.</span>';
+      } else {
+        caption.innerHTML =
+          '<strong>Plate I · Cream Poster</strong> — “Hi, I’m Zenith. Many sides. One me.”' +
+          '<span class="ed-plate-hint">Hover, tap, or focus the portrait to reveal Plate II (The Crimson Arch), or view both portraits side by side.</span>';
+      }
+    };
+
+    const syncButtons = activeMode => {
+      buttons.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.edMode === activeMode));
+      });
+    };
+
+    const pulseWave = () => {
+      if (motion.matches) return;
+      stage.classList.add('is-rippling');
+      if (rippleTimer) clearTimeout(rippleTimer);
+      rippleTimer = setTimeout(() => stage.classList.remove('is-rippling'), 520);
+    };
+
+    const applyState = (view, reveal, originX, originY) => {
+      if (typeof originX === 'number' && typeof originY === 'number') {
+        stage.style.setProperty('--rx', originX.toFixed(1) + '%');
+        stage.style.setProperty('--ry', originY.toFixed(1) + '%');
+      }
+      display.dataset.view = view;
+      currentReveal = reveal;
+      stage.dataset.reveal = reveal;
+      stage.setAttribute('aria-pressed', String(reveal === 'crimson'));
+      stage.setAttribute(
+        'aria-label',
+        reveal === 'crimson'
+          ? 'Founder editorial portrait reveal — currently showing Plate II, The Crimson Arch. Activate to return to Plate I, the Cream Poster.'
+          : 'Founder editorial portrait reveal — currently showing Plate I, the Cream Poster. Hover, tap, or press Enter to reveal Plate II, The Crimson Arch.'
+      );
+      syncButtons(view === 'both' ? 'both' : reveal);
+      updateCaption(view, reveal);
+    };
+
+    const setMode = (mode, ox, oy) => {
+      pinnedMode = mode;
+      if (mode === 'both') {
+        applyState('both', 'cream');
+      } else {
+        pulseWave();
+        applyState('single', mode, ox, oy);
+      }
+    };
+
+    /* Button bar controls */
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setMode(btn.dataset.edMode || 'cream', 50, 50);
+      });
+    });
+
+    /* Pointer hover reveal (mouse / fine pointer) */
+    const setOriginFromEvent = e => {
+      const r = stage.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) return [50, 50];
+      const rx = Math.max(8, Math.min(92, ((e.clientX - r.left) / r.width) * 100));
+      const ry = Math.max(8, Math.min(92, ((e.clientY - r.top) / r.height) * 100));
+      return [rx, ry];
+    };
+
+    stage.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse' || !pointer.matches || display.dataset.view === 'both') return;
+      const [rx, ry] = setOriginFromEvent(e);
+      if (currentReveal !== 'crimson') {
+        pulseWave();
+        applyState('single', 'crimson', rx, ry);
+      }
+    });
+
+    stage.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || !pointer.matches || display.dataset.view === 'both') return;
+      const [rx, ry] = setOriginFromEvent(e);
+      stage.style.setProperty('--rx', rx.toFixed(1) + '%');
+      stage.style.setProperty('--ry', ry.toFixed(1) + '%');
+    });
+
+    stage.addEventListener('pointerleave', e => {
+      if (e.pointerType !== 'mouse' || !pointer.matches || display.dataset.view === 'both') return;
+      if (pinnedMode !== 'crimson') {
+        applyState('single', 'cream');
+      }
+    });
+
+    /* Touch tap & click toggle (pins State B so touch visitors can read cleanly) */
+    stage.addEventListener('click', e => {
+      if (display.dataset.view === 'both') return;
+      const [rx, ry] = e.clientX || e.clientY ? setOriginFromEvent(e) : [50, 50];
+      const next = pinnedMode === 'crimson' ? 'cream' : 'crimson';
+      setMode(next, rx, ry);
+    });
+
+    /* Keyboard focus & Enter/Space activation */
+    stage.addEventListener('focus', () => {
+      if (display.dataset.view === 'both') return;
+      if (lastInteractionWasKeyboard && currentReveal !== 'crimson') {
+        pulseWave();
+        applyState('single', 'crimson', 50, 48);
+      }
+    });
+
+    stage.addEventListener('blur', () => {
+      if (display.dataset.view === 'both') return;
+      if (pinnedMode !== 'crimson' && currentReveal === 'crimson') {
+        applyState('single', 'cream');
+      }
+    });
+
+    stage.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const next = currentReveal === 'crimson' && pinnedMode === 'crimson' ? 'cream' : 'crimson';
+        setMode(next, 50, 48);
+      }
+    });
+
+    /* Reduced-motion live listener */
+    const syncReducedMotion = () => {
+      if (motion.matches) {
+        setMode('both');
+      } else if (pinnedMode === 'both') {
+        setMode('cream', 50, 50);
+      }
+    };
+    motion.addEventListener?.('change', syncReducedMotion);
+
+    /* Initial state: Both Portraits diptych under reduced-motion, Plate I interactive reveal otherwise */
+    if (motion.matches) {
+      applyState('both', 'cream');
+    } else {
+      applyState('single', 'cream', 50, 50);
+    }
+  })();
+  </script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "930ae9e5196149d0a5ef3515177a7cdc"}'></script>
+</body>
+</html>

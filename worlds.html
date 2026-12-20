@@ -1,746 +1,1763 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<link rel="icon" href="assets/favicon-emblem.png" type="image/png" />
-<title>The Worlds — Zenith Creative Studios</title>
-<meta name="description" content="Zenith Creative Studios builds client portals, brand identities, AI-assisted media and little worlds for small businesses and creators. One front door: the Client Door.">
-<meta name="theme-color" content="#020617">
-<meta property="og:title" content="Zenith Creative Studios"><meta property="og:description" content="Where ideas become identities — and identities become worlds. Create | Direct | Transform.">
-<link rel="preload" as="image" href="assets/threshold.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080614" />
+<title>ZenScapes — The Creative Multiverse | Zenith Creative Studios</title>
+<meta name="description" content="ZenScapes — the studio's original story worlds (Aqua, Toy, Toon, Reality), the sealed door, and published authorship by Zenith." />
+<link rel="icon" type="image/png" href="assets/favicon-emblem.png" />
+<link rel="stylesheet" href="studio-system.css" />
+<script defer src="studio-system.js"></script>
 <style>
-  :root{
-    --bg:#020617; --bg2:#0f172a; --panel:#0b1222;
-    --ink:#e9edf5; --ink-dim:#a7b0c2; --muted:#7d879c;
-    --line:rgba(167,176,194,.16); --line-soft:rgba(167,176,194,.09);
-    --champagne:#e7c989; --champagne-dim:rgba(231,201,137,.55);
-    --indigo:#818cf8; --violet:#c084fc; --pink:#f472b6; --cyan:#22d3ee;
-    --serif:"Cormorant Garamond", Georgia, serif;
-    --sans:"Jost", "Avenir Next", system-ui, sans-serif;
+  /* ==========================================================================
+     ZENSCAPES — "THE CREATIVE MULTIVERSE"
+     Material Identity: Imagination / Iridescent Violet
+     Shared ZCS design system (ZCS Cormorant Garamond, ZCS Jost, .zcs-dock)
+     ========================================================================== */
+  :root {
+    --zs-void: #080614;
+    --zs-deep: #0f0a21;
+    --zs-surface: #151030;
+    --zs-panel: rgba(21, 16, 48, .72);
+    --zs-panel-strong: rgba(16, 12, 36, .88);
+    --zs-ink: #F8F7FC;
+    --zs-ink-soft: #CFCBE2;
+    --zs-muted: #9E98BA;
+    --zs-champagne: #F3D7B6;
+    --zs-violet: #8B7BFF;
+    --zs-orchid: #D884F6;
+    --zs-cyan: #67E8F9;
+    --zs-amber: #FBBF24;
+    --zs-rule: rgba(203, 185, 255, .18);
+    --zs-rule-strong: rgba(243, 215, 182, .30);
+    --zs-serif: "ZCS Cormorant Garamond", "Cormorant Garamond", Georgia, serif;
+    --zs-sans: "ZCS Jost", "Jost", system-ui, -apple-system, sans-serif;
+    --zs-ease: cubic-bezier(.16, 1, .3, 1);
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  html,body{margin:0;padding:0}
-  body{
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--zs-void);
+    color: var(--zs-ink);
+  }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--zs-void);
+    color: var(--zs-ink);
+    font-family: var(--zs-sans);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  :where(a) { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* Skip link */
+  .zs-skip {
+    position: fixed;
+    left: 16px;
+    top: -120px;
+    z-index: 300;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--zs-champagne);
+    color: var(--zs-void);
+    font: 600 .82rem/1 var(--zs-sans);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .zs-skip:focus-visible { top: 16px; outline: 3px solid var(--zs-violet); outline-offset: 4px; }
+
+  /* Focus ring across the page */
+  .zs-page :focus-visible {
+    outline: 3px solid #9FA8FF;
+    outline-offset: 4px;
+  }
+
+  /* ==========================================================================
+     ATMOSPHERIC COSMOS LAYER — GPU-composited opacity crossfade between worlds
+     No continuous animation loop; transitions only on explicit world shift.
+     ========================================================================== */
+  .zs-cosmos {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
     background:
-      radial-gradient(1100px 520px at 85% -5%, rgba(99,102,241,.13), transparent 60%),
-      radial-gradient(900px 500px at -10% 30%, rgba(34,211,238,.06), transparent 60%),
-      linear-gradient(180deg,#020617 0%, #030818 55%, #020617 100%);
-    color:var(--ink); font-family:var(--sans); font-weight:300;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+      radial-gradient(62% 48% at 16% 12%, rgba(109, 74, 255, .24), transparent 68%),
+      radial-gradient(52% 44% at 86% 18%, rgba(216, 132, 246, .16), transparent 66%),
+      radial-gradient(48% 42% at 54% 88%, rgba(103, 232, 249, .10), transparent 68%),
+      linear-gradient(180deg, #090616 0%, #0d0920 48%, #070511 100%);
   }
-  button,[role="button"],a.pill-btn{min-height:2.25rem}
-  ::selection{background:rgba(231,201,137,.35)}
-  img{display:block;max-width:100%}
-  a{color:inherit}
-  .wrap{width:min(1240px,100% - 3rem);margin-inline:auto}
-  .kicker{
-    font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--champagne);
-    display:flex;align-items:center;gap:.9rem;font-weight:400;margin:0 0 1.1rem;
+  .zs-atmo-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .65s var(--zs-ease);
+    will-change: opacity;
   }
-  .kicker::before{content:"";width:2.4rem;height:1px;background:linear-gradient(90deg,transparent,var(--champagne-dim))}
-  .kicker.center{justify-content:center}
-  .kicker.center::after{content:"";width:2.4rem;height:1px;background:linear-gradient(90deg,var(--champagne-dim),transparent)}
-  h2.display{
-    font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.2vw,4.2rem);
-    line-height:1.04;margin:0 0 1.2rem;letter-spacing:.01em;
-  }
-  h2.display em{font-style:italic;background:linear-gradient(100deg,#f3d9a4,#e7c989 45%,#b98a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{color:var(--ink-dim);font-size:clamp(1rem,1.4vw,1.13rem);line-height:1.75;max-width:56ch;margin:0}
-  section{position:relative}
-
-  /* ============ 2 · HERO FILM ============ */
-  .hero{height:100svh;min-height:560px;position:relative;overflow:hidden;background:#000}
-  .hero video,.hero .poster{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;
-  }
-  .hero .poster{z-index:0}
-  .hero video{z-index:1}
-  /* Hover reveal (Zen's direction; mechanism rebuilt Dec 16 \u2014 v3): the
-     purple-nebula take sits underneath the dark hero film, frame-synced.
-     Moving the pointer through the space around the model opens a soft
-     window in the top film and the purple shows through; over the model
-     the window closes, so the figure itself is never touched by the
-     effect. v1 masked the <video> element itself via CSS custom
-     properties and armed only behind a (hover:hover)+(pointer:fine)
-     media-query gate \u2014 the window never opened in any tested browser,
-     including the user's Chromebook. v2 moved the mask to a plain
-     wrapper DIV around the top video and dropped the gate, but painted
-     from an rAF easing loop \u2014 and the window was
-     still never observed in any automated test browser, where rAF is
-     commonly starved on pages the driver treats as occluded (CSS
-     animation and video playback, which need no rAF, worked in those
-     same tests). v3 keeps the wrapper and the design but paints
-     SYNCHRONOUSLY inside the pointermove handler itself \u2014 no
-     rAF anywhere in the reveal path \u2014 so the mask
-     is written in the same task that delivers an event automation
-     demonstrably fires. Arming comes from the pointer events themselves
-     (mouse/pen only; touch never arms it). */
-  .hero video.hero-under{z-index:0}
-  .hero .hero-topwrap{position:absolute;inset:0;z-index:1}
-  .hero video.hero-top{z-index:1}
-  .hero .shade{position:absolute;inset:0;z-index:2;background:
-    linear-gradient(180deg, rgba(2,6,23,.30) 0%, transparent 30%, transparent 46%, rgba(2,6,23,.90) 100%),
-    radial-gradient(120% 62% at 50% 112%, rgba(2,6,23,.62), transparent 62%);}
-  .hero .frame-line{position:absolute;inset:16px;z-index:3;border:1px solid rgba(255,255,255,.16);border-radius:22px;pointer-events:none}
-  .hero .frame-line::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.05);border-radius:17px}
-  .hero-content{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:0 clamp(1.4rem,5vw,4rem) clamp(2rem,5vh,3.4rem);text-align:center}
-  .hero .over{font-size:.72rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(233,237,245,.85);margin:0 0 .9rem}
-  .hero h1{
-    margin:0;font-family:var(--sans);font-weight:200;letter-spacing:.3em;text-indent:.3em;
-    font-size:clamp(2.9rem,11vw,9.25rem);line-height:.98;color:#fff;
-    text-shadow:0 10px 60px rgba(0,0,0,.55);
-  }
-  /* Living metal title (Dec 16, Zen's ruling — the plain silver fill was
-     "too plain"): same type, same seat, only the fill comes alive. A wide
-     metallic gradient — champagne, rose gold, violet, a cool steel hint,
-     back to champagne — drifts slowly across the letters, and a narrow
-     bright band sweeps through roughly every 7s (one pass each way per
-     14s cycle, resting hidden in between). A soft champagne drop glow
-     lifts the letters off the film. Every stop stays luminous, so the
-     word reads at all times against the dark film and bottom scrim.
-     Reduced motion: fully static gradient, band parked off the letters. */
-  .hero h1 span{
+  .zs-atmo-layer[data-atmo="multiverse"] {
     background:
-      linear-gradient(100deg,transparent 43%,rgba(255,244,214,.95) 50%,transparent 57%),
-      linear-gradient(100deg,#f3d9a4 0%,#e0a387 24%,#b76e79 42%,#8b7fd4 60%,#aebdd4 78%,#f3d9a4 100%);
-    background-size:280% 100%,220% 100%;
-    background-repeat:no-repeat;
-    background-position:120% 0,15% 0;
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 8px 28px rgba(231,201,137,.32));
-    animation:heroMetal 14s ease-in-out infinite;
+      radial-gradient(56% 46% at 72% 24%, rgba(139, 123, 255, .22), transparent 68%),
+      radial-gradient(42% 38% at 24% 72%, rgba(243, 215, 182, .08), transparent 65%);
   }
-  @keyframes heroMetal{
-    0%{background-position:120% 0,15% 0}
-    22%{background-position:-20% 0,42% 0}
-    50%{background-position:-20% 0,85% 0}
-    72%{background-position:120% 0,42% 0}
-    100%{background-position:120% 0,15% 0}
-  }
-  .hero .scroll-cue{
-    margin:1.6rem auto 0;width:fit-content;display:flex;flex-direction:column;align-items:center;gap:.45rem;
-    color:var(--ink-dim);font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;text-decoration:none;
-  }
-  .hero .scroll-cue i{display:block;width:1px;height:42px;background:linear-gradient(180deg,var(--champagne),transparent);animation:cue 2.6s ease-in-out infinite}
-  @keyframes cue{0%,100%{transform:scaleY(.55);opacity:.5;transform-origin:top}50%{transform:scaleY(1);opacity:1}}
-  @media (max-width:720px){ .hero .frame-line{inset:10px;border-radius:16px} }
-
-  /* tagline below the fold */
-  .creed{padding:clamp(5rem,11vh,8.5rem) 0 clamp(4rem,9vh,6.5rem);text-align:center}
-  .creed .big{
-    font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5.4vw,3.9rem);line-height:1.18;margin:0 auto;max-width:20em;
-  }
-  .creed .big em{font-style:italic;color:var(--champagne)}
-  .creed p{color:var(--ink-dim);line-height:1.8;max-width:58ch;margin:1.8rem auto 0;font-size:clamp(.98rem,1.3vw,1.08rem)}
-  .creed .motto{
-    margin:2.6rem auto 0;display:flex;justify-content:center;align-items:center;gap:1.1rem;flex-wrap:wrap;
-    font-size:.74rem;letter-spacing:.44em;text-transform:uppercase;color:var(--ink-dim);
-  }
-  .creed .motto b{font-weight:400;color:var(--ink)}
-  .creed .motto .dot{width:5px;height:5px;border-radius:50%;background:var(--champagne);opacity:.8}
-
-  /* ============ 3 · FOUNDER — LIVING PORTRAIT ============ */
-  .founder{padding:clamp(3.5rem,8vh,6rem) 0 clamp(4.5rem,9vh,7rem)}
-  .founder-grid{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:clamp(2.2rem,6vw,5.5rem);align-items:center}
-  @media (max-width:900px){.founder-grid{grid-template-columns:1fr;justify-items:center}.founder-copy{max-width:600px}}
-  .portrait-stage{
-    position:relative;width:min(460px,100%);aspect-ratio:2/3;border-radius:22px;overflow:hidden;
-    border:1px solid rgba(255,255,255,.14);background:#05070f;
-    box-shadow:0 40px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(0,0,0,.4), 0 0 90px rgba(99,102,241,.10);
-    touch-action:pan-y;cursor:crosshair;
-  }
-  .portrait-stage img.base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .portrait-stage img.clean{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;pointer-events:none;
-  }
-  .portrait-stage.mode-bright img.clean{opacity:1}
-  .portrait-stage svg.liquid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s ease}
-  .portrait-stage.mode-bright svg.liquid,.portrait-stage.mode-dark svg.liquid{opacity:0}
-  .portrait-stage .stage-tag{
-    position:absolute;left:14px;bottom:12px;z-index:5;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;
-    color:rgba(255,255,255,.85);background:rgba(2,6,23,.45);border:1px solid rgba(255,255,255,.14);
-    padding:.45rem .8rem;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;
-  }
-  .portrait-controls{display:flex;gap:.5rem;margin-top:1.1rem;flex-wrap:wrap}
-  .seg{display:inline-flex;background:rgba(15,23,42,.6);border:1px solid var(--line);border-radius:999px;padding:.28rem;gap:.25rem}
-  .seg button{
-    border:0;background:transparent;color:var(--ink-dim);font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;
-    text-transform:uppercase;padding:.5rem 1rem;border-radius:999px;cursor:pointer;transition:all .3s;min-height:2.25rem;
-  }
-  .seg button[aria-pressed="true"]{background:linear-gradient(120deg,rgba(231,201,137,.22),rgba(231,201,137,.1));color:var(--champagne);box-shadow:inset 0 0 0 1px rgba(231,201,137,.35)}
-  .hint{color:var(--muted);font-size:.85rem;line-height:1.6;margin:.9rem 0 0;max-width:44ch}
-  .founder-copy .sig{
-    font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--champagne);margin-top:2rem;
-  }
-  .founder-facts{display:flex;gap:2.2rem;margin-top:2.2rem;flex-wrap:wrap}
-  .founder-facts div b{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:600;color:#fff;line-height:1}
-  .founder-facts div span{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
-
-  /* ============ 4 · THE CERTIFICATE CABINET ============ */
-  .cabinet-section{padding:clamp(4rem,9vh,7rem) 0 clamp(5rem,10vh,8rem)}
-  .cabinet-head{text-align:center;max-width:720px;margin:0 auto clamp(2.4rem,5vh,3.6rem)}
-  .cabinet-head .lede{margin-inline:auto}
-  .cabinet-stats{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem}
-  .cabinet-stats span{
-    font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);
-    border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;background:rgba(15,23,42,.45);
-  }
-  .cabinet-stats b{color:var(--champagne);font-weight:500}
-  .cabinet-scene{perspective:1900px;perspective-origin:50% 38%;max-width:1180px;margin:0 auto}
-  .cabinet{
-    position:relative;border-radius:18px;padding:0;
-    background:linear-gradient(165deg,#171d2e 0%,#0a0f1e 38%,#060a16 100%);
-    box-shadow:0 60px 120px rgba(0,0,0,.65), 0 24px 50px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.10);
-    transform-style:preserve-3d;
-  }
-  .cabinet::before{ /* crown */
-    content:"";position:absolute;top:-16px;left:3%;right:3%;height:26px;border-radius:12px 12px 4px 4px;
-    background:linear-gradient(180deg,#232c44,#101828 70%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 6px 18px rgba(0,0,0,.5);
-  }
-  .cabinet::after{ /* plinth */
-    content:"";position:absolute;bottom:-18px;left:2%;right:2%;height:26px;border-radius:4px 4px 12px 12px;
-    background:linear-gradient(180deg,#101828,#070c17);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 22px 40px rgba(0,0,0,.55);
-  }
-  .cabinet-crown-label{
-    position:relative;z-index:6;text-align:center;padding:1.35rem 1rem .4rem;
-    font-size:.68rem;letter-spacing:.5em;text-transform:uppercase;color:var(--champagne-dim);
-  }
-  .cabinet-interior{
-    position:relative;margin:10px 14px 16px;border-radius:10px;overflow:hidden;
+  .zs-atmo-layer[data-atmo="aqua"] {
     background:
-      radial-gradient(120% 90% at 50% 0%, rgba(255,196,110,.16), transparent 55%),
-      linear-gradient(180deg,#131a2c 0%, #0a0f1f 60%, #070b16 100%);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), inset 0 24px 60px rgba(0,0,0,.65), inset 0 -18px 44px rgba(0,0,0,.6);
-    padding:clamp(1rem,2.6vw,2rem) clamp(.8rem,2.4vw,1.9rem) clamp(1.1rem,2.4vw,1.8rem);
-    transition:filter 1.4s ease;
+      radial-gradient(60% 50% at 24% 28%, rgba(34, 211, 238, .24), transparent 68%),
+      radial-gradient(50% 44% at 80% 76%, rgba(14, 116, 144, .22), transparent 66%);
   }
-  .cabinet .warmth{
-    position:absolute;inset:0;pointer-events:none;opacity:.35;transition:opacity 1.6s ease;
-    background:radial-gradient(90% 70% at 50% 8%, rgba(255,205,130,.34), rgba(255,180,90,.08) 45%, transparent 72%);
+  .zs-atmo-layer[data-atmo="toy"] {
+    background:
+      radial-gradient(56% 48% at 74% 26%, rgba(232, 121, 249, .22), transparent 66%),
+      radial-gradient(48% 42% at 22% 70%, rgba(251, 191, 36, .14), transparent 66%);
   }
-  .cabinet.open .warmth{opacity:1}
-  .cabinet .lightbar{
-    position:absolute;top:10px;left:12%;right:12%;height:5px;border-radius:99px;pointer-events:none;
-    background:linear-gradient(90deg,transparent,#ffd9a0,#fff3d6,#ffd9a0,transparent);
-    filter:blur(2px);opacity:.35;transition:opacity 1.6s ease;
+  .zs-atmo-layer[data-atmo="toon"] {
+    background:
+      radial-gradient(58% 46% at 30% 24%, rgba(129, 140, 248, .26), transparent 66%),
+      radial-gradient(44% 40% at 78% 72%, rgba(192, 132, 252, .18), transparent 66%);
   }
-  .cabinet.open .lightbar{opacity:.95}
-  .shelf{position:relative;padding:0 0 clamp(.9rem,1.8vw,1.3rem);margin-bottom:clamp(.9rem,1.8vw,1.3rem)}
-  .shelf:last-child{margin-bottom:0}
-  .shelf-frames{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.55rem,1.5vw,1.1rem);align-items:end;position:relative;z-index:2}
-  .shelf.shelf-4 .shelf-frames{grid-template-columns:repeat(4,1fr);max-width:82%;margin-inline:auto;width:100%}
-  .shelf-board{
-    position:absolute;left:-6px;right:-6px;bottom:0;height:12px;border-radius:3px;z-index:1;
-    background:linear-gradient(180deg, rgba(214,230,255,.34), rgba(150,180,220,.10) 45%, rgba(10,14,24,.9));
-    box-shadow:0 10px 22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  .zs-atmo-layer[data-atmo="reality"] {
+    background:
+      radial-gradient(56% 46% at 62% 22%, rgba(243, 215, 182, .16), transparent 66%),
+      radial-gradient(46% 42% at 24% 74%, rgba(148, 163, 184, .14), transparent 66%);
   }
-  .shelf-board::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(180deg,rgba(0,0,0,.4),transparent)}
-  .frame{
-    appearance:none;border:0;background:linear-gradient(160deg,#241b10,#120d07 60%,#1a130a);
-    padding:6px;border-radius:4px;cursor:pointer;text-align:center;width:100%;
-    box-shadow:0 14px 26px rgba(0,0,0,.55), inset 0 0 0 1px rgba(231,201,137,.28), inset 0 1px 0 rgba(255,255,255,.14);
-    transition:transform .45s cubic-bezier(.2,.8,.25,1), box-shadow .45s ease;
-    font-family:var(--sans);
+  .zs-atmo-layer[data-atmo="sealed"] {
+    background:
+      radial-gradient(54% 48% at 50% 34%, rgba(126, 34, 206, .20), transparent 66%),
+      radial-gradient(46% 40% at 50% 82%, rgba(136, 19, 55, .20), transparent 68%);
   }
-  .frame .mat{display:block;background:linear-gradient(180deg,#f7f2e6,#efe7d5);padding:6px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(120,90,40,.25), inset 0 2px 8px rgba(90,70,30,.18)}
-  .frame img{width:100%;aspect-ratio:960/740;object-fit:cover;border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
-  .frame .plaque{
-    display:block;margin-top:6px;padding:.34rem .3rem .3rem;border-radius:2px;
-    background:linear-gradient(180deg,#3a2d18,#2a2011);color:#ecd9ac;
-    font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.45;
-    box-shadow:inset 0 1px 0 rgba(255,235,190,.35), inset 0 0 0 1px rgba(0,0,0,.4);
-  }
-  .cabinet.open .frame:hover,.cabinet.open .frame:focus-visible{
-    transform:translateY(-8px) scale(1.035);
-    box-shadow:0 30px 44px rgba(0,0,0,.65), 0 0 0 1px rgba(231,201,137,.45), 0 0 34px rgba(255,196,110,.16), inset 0 0 0 1px rgba(231,201,137,.4);
-    outline:none;z-index:3;position:relative;
-  }
-  /* doors */
-  .door{
-    position:absolute;top:58px;bottom:10px;width:calc(50% - 8px);z-index:8;border-radius:12px;
-    background:linear-gradient(170deg,#1b2338,#0b1120 65%,#0d1425);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.16), 0 24px 50px rgba(0,0,0,.5);
-    transition:transform 1.7s cubic-bezier(.25,.85,.25,1), opacity .5s ease 1.2s;
-    cursor:pointer;
-  }
-  .door-left{left:8px;transform-origin:left center}
-  .door-right{right:8px;transform-origin:right center}
-  .cabinet.open .door-left{transform:rotateY(-114deg)}
-  .cabinet.open .door-right{transform:rotateY(114deg)}
-  .cabinet.open .door{pointer-events:none}
-  .door .glass{
-    position:absolute;inset:16px;border-radius:7px;overflow:hidden;
-    background:linear-gradient(118deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.045) 34%, rgba(147,197,253,.07) 55%, rgba(255,255,255,.10) 100%);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.22), inset 0 0 42px rgba(190,220,255,.07);
-    -webkit-backdrop-filter:blur(1.6px) brightness(1.06);backdrop-filter:blur(1.6px) brightness(1.06);
-  }
-  .door .glass::before{
-    content:"";position:absolute;top:-30%;bottom:-30%;width:34%;left:16%;transform:rotate(14deg);
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.20),transparent);
-  }
-  .door .glass::after{
-    content:"";position:absolute;top:-30%;bottom:-30%;width:16%;right:20%;transform:rotate(14deg);
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);
-  }
-  .door .handle{
-    position:absolute;top:50%;width:7px;height:110px;transform:translateY(-50%);border-radius:99px;
-    background:linear-gradient(180deg,#f6e2ac,#c9a45c 55%,#96762f);
-    box-shadow:0 4px 14px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.7);
-  }
-  .door-left .handle{right:12px}
-  .door-right .handle{left:12px}
-  .door .door-word{
-    position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:2;
-    font-family:var(--serif);font-style:italic;font-size:clamp(.95rem,1.8vw,1.25rem);color:rgba(255,255,255,.82);
-    text-shadow:0 2px 14px rgba(0,0,0,.6);letter-spacing:.04em;padding:0 2.4rem;
-  }
-  .cabinet-controls{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:2.6rem;flex-wrap:wrap}
-  .open-btn{
-    border:1px solid rgba(231,201,137,.5);cursor:pointer;font-family:var(--sans);
-    background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);color:#131007;font-weight:500;
-    font-size:.82rem;letter-spacing:.26em;text-transform:uppercase;padding:.95rem 2.1rem;border-radius:999px;
-    box-shadow:0 14px 34px rgba(231,201,137,.22), inset 0 1px 0 rgba(255,255,255,.65);transition:transform .3s, box-shadow .3s;
-    min-height:3rem;
-  }
-  .open-btn:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(231,201,137,.3), inset 0 1px 0 rgba(255,255,255,.65)}
-  .cabinet-status{color:var(--muted);font-size:.85rem;letter-spacing:.08em;margin:0}
-  @media (max-width:860px){
-    .shelf-frames{grid-template-columns:repeat(3,1fr)}
-    .shelf.shelf-4 .shelf-frames{grid-template-columns:repeat(3,1fr);max-width:100%}
-    .shelf .frame:nth-child(n){display:block}
-  }
-  @media (max-width:560px){
-    .shelf-frames{grid-template-columns:repeat(2,1fr)}
-    .shelf.shelf-4 .shelf-frames{grid-template-columns:repeat(2,1fr)}
-    .door .glass{inset:10px}
-    .door .handle{height:74px}
-    .cabinet-interior{margin:8px 9px 12px}
+  body[data-world-atmo="multiverse"] .zs-atmo-layer[data-atmo="multiverse"],
+  body[data-world-atmo="aqua"] .zs-atmo-layer[data-atmo="aqua"],
+  body[data-world-atmo="toy"] .zs-atmo-layer[data-atmo="toy"],
+  body[data-world-atmo="toon"] .zs-atmo-layer[data-atmo="toon"],
+  body[data-world-atmo="reality"] .zs-atmo-layer[data-atmo="reality"],
+  body[data-world-atmo="sealed"] .zs-atmo-layer[data-atmo="sealed"] {
+    opacity: 1;
   }
 
-  /* lightbox */
-  .lightbox{
-    position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:1.2rem;
-    background:rgba(2,6,23,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  }
-  .lightbox.show{display:flex}
-  .lightbox-card{
-    width:min(880px,100%);max-height:92svh;overflow:auto;border-radius:18px;padding:clamp(1rem,3vw,1.8rem);
-    background:linear-gradient(170deg,#141b2e,#0a0f1e);border:1px solid rgba(255,255,255,.13);
-    box-shadow:0 50px 110px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.14);
-  }
-  .lightbox-card .big-frame{background:linear-gradient(160deg,#241b10,#120d07);padding:9px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(231,201,137,.3)}
-  .lightbox-card .big-frame .mat{background:linear-gradient(180deg,#f8f3e7,#efe7d5);padding:9px}
-  .lightbox-card img{width:100%;height:auto}
-  .lightbox-meta{display:flex;gap:1rem;align-items:flex-start;justify-content:space-between;margin-top:1.2rem;flex-wrap:wrap}
-  .lightbox-meta h3{font-family:var(--serif);font-weight:600;font-size:1.55rem;margin:0 0 .3rem;line-height:1.15}
-  .lightbox-meta p{margin:0;color:var(--muted);font-size:.88rem;letter-spacing:.06em}
-  .verify-btn{
-    flex:none;text-decoration:none;font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;
-    color:#131007;background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);
-    padding:.85rem 1.5rem;border-radius:999px;box-shadow:0 10px 26px rgba(231,201,137,.25);display:inline-flex;align-items:center;min-height:2.9rem;
-  }
-  .lightbox-close{
-    position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;cursor:pointer;
-    border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.7);color:#fff;font-size:1.15rem;line-height:1;
+  /* Subtle static starfield texture — pure CSS, zero animation loop */
+  .zs-cosmos::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .34;
+    background-image:
+      radial-gradient(1.5px 1.5px at 14% 22%, rgba(255, 255, 255, .85), transparent),
+      radial-gradient(1px 1px at 31% 14%, rgba(243, 215, 182, .8), transparent),
+      radial-gradient(1.5px 1.5px at 66% 18%, rgba(216, 180, 254, .9), transparent),
+      radial-gradient(1px 1px at 84% 34%, rgba(255, 255, 255, .75), transparent),
+      radial-gradient(1.5px 1.5px at 46% 42%, rgba(103, 232, 249, .8), transparent),
+      radial-gradient(1px 1px at 22% 68%, rgba(255, 255, 255, .7), transparent),
+      radial-gradient(1.5px 1.5px at 78% 72%, rgba(243, 215, 182, .85), transparent),
+      radial-gradient(1px 1px at 58% 86%, rgba(216, 180, 254, .75), transparent),
+      radial-gradient(1px 1px at 9% 84%, rgba(103, 232, 249, .7), transparent);
   }
 
-  /* ============ 5 · THE JOURNEY — A WALK THROUGH THE BUILDING ============ */
-  .journey{padding:clamp(4rem,9vh,7rem) 0 clamp(4.5rem,9vh,7rem)}
-  .journey-intro{text-align:center;max-width:720px;margin:0 auto;padding:0 1.5rem}
-  .journey-intro .lede{margin-inline:auto}
-  .journey-steps{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-top:1.7rem}
-  .journey-steps span{
-    font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-dim);
-    border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;background:rgba(15,23,42,.45);
+  /* Main layout container */
+  .zs-page {
+    position: relative;
+    z-index: 1;
   }
-  .journey-steps b{color:var(--champagne);font-weight:500;margin-right:.4rem}
-  .scene{
-    position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#000;
-    margin-top:clamp(2.2rem,5vh,4rem);border-block:1px solid rgba(255,255,255,.08);
-  }
-  .scene-media{position:absolute;inset:0}
-  .scene-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .scene-shade{position:absolute;inset:0;background:
-    linear-gradient(180deg, rgba(2,6,23,.48) 0%, transparent 30%, transparent 46%, rgba(2,6,23,.85) 94%),
-    linear-gradient(90deg, rgba(2,6,23,.42), transparent 58%);}
-  .scene.flip .scene-shade{background:
-    linear-gradient(180deg, rgba(2,6,23,.48) 0%, transparent 30%, transparent 46%, rgba(2,6,23,.85) 94%),
-    linear-gradient(270deg, rgba(2,6,23,.42), transparent 58%);}
-  .scene-tag{
-    position:absolute;left:clamp(1.2rem,4vw,3.5rem);top:clamp(5.2rem,11vh,7rem);z-index:2;
-    font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.88);
-    background:rgba(2,6,23,.45);border:1px solid rgba(255,255,255,.16);
-    padding:.45rem .8rem;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;
-  }
-  .scene-num{
-    position:absolute;top:clamp(4.6rem,10vh,6.4rem);right:clamp(1.2rem,4vw,3rem);z-index:2;
-    font-family:var(--serif);font-style:italic;font-size:clamp(4rem,10vw,7.5rem);line-height:1;color:rgba(255,255,255,.15);
-    text-shadow:0 4px 30px rgba(0,0,0,.35);pointer-events:none;
-  }
-  .scene-copy{
-    position:relative;z-index:3;width:min(560px,calc(100% - 21rem));
-    margin:0 clamp(1.2rem,4vw,3.5rem) clamp(2.2rem,6vh,3.6rem);
-    padding:clamp(1.4rem,3vw,2.1rem);border-radius:18px;
-    background:linear-gradient(165deg, rgba(10,15,30,.38), rgba(2,6,23,.28));
-    border:1px solid rgba(255,255,255,.14);
-    -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
-    box-shadow:0 30px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.10);
-    opacity:0;transform:translateY(26px);
-    transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.25,1);
-  }
-  .scene.in-view .scene-copy{opacity:1;transform:none}
-  .scene.flip .scene-copy{margin-left:auto}
-  .scene-step{font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--champagne);margin:0 0 .8rem;font-weight:400}
-  .scene-copy h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.08;margin:0 0 .7rem}
-  .scene-copy h3 em{font-style:italic;color:var(--champagne)}
-  .scene-copy p{margin:0;color:var(--ink-dim);line-height:1.75;font-size:clamp(.97rem,1.3vw,1.05rem)}
-  .scene-copy .scene-next{
-    margin-top:1.15rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);line-height:1.6;
-  }
-  .scene-copy .scene-next a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--champagne-dim);padding-bottom:.2rem;transition:color .3s, border-color .3s}
-  .scene-copy .scene-next a:hover{color:var(--champagne);border-color:var(--champagne)}
-  @media (prefers-reduced-motion: reduce){
-    .scene-copy{opacity:1;transform:none;transition:none}
+  .zs-shell {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4.5vw, 64px);
   }
 
-  /* the rooms are doors — tap the picture, step inside */
-  .scene-hit{
-    position:absolute;inset:0;z-index:2;display:block;text-decoration:none;cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .scene-hit:focus-visible{outline:2px solid var(--champagne);outline-offset:-6px}
-  .enter-pill{
-    position:absolute;right:clamp(1.2rem,4vw,3.5rem);bottom:clamp(2.2rem,6vh,3.6rem);
-    display:inline-flex;align-items:center;gap:.6rem;
-    font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#131007;font-weight:500;
-    background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);
-    padding:.95rem 1.5rem;border-radius:999px;
-    box-shadow:0 16px 38px rgba(0,0,0,.5), 0 10px 26px rgba(231,201,137,.22), inset 0 1px 0 rgba(255,255,255,.65);
-    transition:transform .3s ease, box-shadow .3s ease;
-  }
-  .scene.flip .enter-pill{right:auto;left:clamp(1.2rem,4vw,3.5rem)}
-  .scene-hit:hover .enter-pill,.scene-hit:focus-visible .enter-pill{
-    transform:translateY(-3px);
-    box-shadow:0 22px 46px rgba(0,0,0,.55), 0 14px 32px rgba(231,201,137,.32), inset 0 1px 0 rgba(255,255,255,.65);
-  }
-  .enter-pill .arr{font-size:.95rem;line-height:1}
-  @media (max-width:720px){
-    .scene{flex-direction:column;justify-content:flex-end;align-items:stretch}
-    .scene-copy{width:auto;margin:0 1.2rem 1.4rem}
-    .scene.flip .scene-copy{margin-left:1.2rem}
-    .scene-hit{position:relative;inset:auto;align-self:flex-end;margin:0 1.2rem .7rem}
-    .scene.flip .scene-hit{align-self:flex-start}
-    .enter-pill{position:static;padding:.8rem 1.15rem;font-size:.64rem;letter-spacing:.22em}
+  /* Override .zcs-experience opaque void bg so the iridescent cosmos breathes through */
+  .zcs-experience.zs-section {
+    background: transparent;
+    color: var(--zs-ink);
   }
 
-  /* ============ 5b · INSIDE THE ROOMS ============ */
-  .room{padding:clamp(4rem,9vh,6.5rem) 0 0}
-  .room:last-of-type{padding-bottom:clamp(1rem,3vh,2rem)}
-  .room-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
-  .room.flip .room-grid{direction:rtl}
-  .room.flip .room-grid>*{direction:ltr}
-  @media (max-width:900px){.room-grid{grid-template-columns:1fr}}
-  .room-photo{
-    position:relative;border-radius:20px;overflow:hidden;
-    border:1px solid rgba(255,255,255,.14);
-    box-shadow:0 40px 90px rgba(0,0,0,.6), 0 0 80px rgba(99,102,241,.08);
+  /* ==========================================================================
+     MASTHEAD
+     ========================================================================== */
+  .zs-masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(8, 6, 20, .74);
+    border-bottom: 1px solid var(--zs-rule);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
   }
-  .room-photo img{width:100%;height:auto}
-  .room-photo .room-tag{
-    position:absolute;left:14px;bottom:12px;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;
-    color:rgba(255,255,255,.88);background:rgba(2,6,23,.5);border:1px solid rgba(255,255,255,.16);
-    padding:.45rem .8rem;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  .zs-masthead-inner {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 13px clamp(20px, 4.5vw, 64px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
   }
-  .room-copy h3{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;margin:0 0 .9rem}
-  .room-copy h3 em{font-style:italic;color:var(--champagne)}
-  .room-copy p{margin:0 0 1rem;color:var(--ink-dim);line-height:1.78;font-size:clamp(.97rem,1.3vw,1.05rem)}
-  .room-inside{list-style:none;margin:1.5rem 0 0;padding:0;border-top:1px solid var(--line-soft)}
-  .room-inside li{
-    display:flex;gap:.9rem;align-items:baseline;padding:.72rem 0;border-bottom:1px solid var(--line-soft);
-    color:var(--ink);font-size:.98rem;line-height:1.55;
+  .zs-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--zs-ink);
   }
-  .room-inside li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--champagne);transform:translateY(-2px)}
-  .room-inside li span{color:var(--ink-dim)}
-  .room-inside li a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--champagne-dim);padding-bottom:.1rem;transition:color .3s, border-color .3s}
-  .room-inside li a:hover{color:var(--champagne);border-color:var(--champagne)}
-  .room-nav{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.9rem}
-  .room-nav a{
-    text-decoration:none;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;
-    padding:.85rem 1.4rem;border-radius:999px;min-height:2.9rem;display:inline-flex;align-items:center;gap:.5rem;
-    border:1px solid var(--line);color:var(--ink-dim);transition:color .3s, border-color .3s, background .3s;
+  .zs-brand-mark {
+    width: 28px;
+    height: 28px;
+    flex: none;
   }
-  .room-nav a:hover{color:#fff;border-color:rgba(255,255,255,.35)}
-  .room-nav a.go{
-    color:#131007;font-weight:500;border-color:transparent;
-    background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);
-    box-shadow:0 12px 30px rgba(231,201,137,.22), inset 0 1px 0 rgba(255,255,255,.65);
+  .zs-brand-label {
+    font-size: .72rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--zs-champagne);
   }
-  .room-nav a.go:hover{color:#131007}
+  .zs-brand-label span {
+    color: var(--zs-muted);
+    margin-left: 8px;
+  }
+  .zs-masthead-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px 20px;
+    flex-wrap: wrap;
+  }
+  .zs-masthead-nav a {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--zs-ink-soft);
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+    transition: color .22s ease, border-color .22s ease;
+  }
+  .zs-masthead-nav a:hover {
+    color: var(--zs-champagne);
+    border-bottom-color: rgba(243, 215, 182, .5);
+  }
 
-  /* journey rail — where you are in the house */
-  .rail{
-    position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:55;
-    display:none;flex-direction:column;gap:1.05rem;
+  /* ==========================================================================
+     1 · MULTIVERSE OVERVIEW HERO
+     ========================================================================== */
+  .zs-hero {
+    padding: clamp(32px, 5.5vw, 72px) 0 clamp(36px, 5vw, 64px);
   }
-  @media (min-width:1100px){.rail{display:flex}}
-  .rail a{display:flex;align-items:center;gap:.65rem;flex-direction:row-reverse;text-decoration:none;min-height:1.4rem}
-  .rail .dot{
-    flex:none;width:9px;height:9px;border-radius:50%;border:1px solid rgba(231,201,137,.65);
-    background:rgba(2,6,23,.4);transition:background .3s, box-shadow .3s, transform .3s;
+  .zs-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
   }
-  .rail .lbl{
-    font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim);white-space:nowrap;
-    opacity:0;transform:translateX(5px);transition:opacity .3s, transform .3s, color .3s;
+  .zs-eyebrow {
+    margin: 0 0 14px;
+    font-size: .72rem;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--zs-champagne);
   }
-  .rail a:hover .lbl,.rail a:focus-visible .lbl,.rail a.active .lbl{opacity:1;transform:none}
-  .rail a.active .lbl{color:var(--champagne)}
-  .rail a.active .dot{background:var(--champagne);box-shadow:0 0 12px rgba(231,201,137,.75);transform:scale(1.25)}
+  .zs-display {
+    margin: 0;
+    font: 400 clamp(2.85rem, 6.4vw, 5.4rem)/.98 var(--zs-serif);
+    letter-spacing: -.03em;
+    color: var(--zs-ink);
+    max-width: 13ch;
+  }
+  .zs-display em {
+    font-style: italic;
+    background: linear-gradient(120deg, #F3D7B6 0%, #E0C3FC 48%, #93C5FD 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .zs-lede {
+    margin: 20px 0 0;
+    max-width: 50ch;
+    font-size: clamp(1.02rem, 1.35vw, 1.18rem);
+    line-height: 1.66;
+    color: var(--zs-ink-soft);
+  }
 
-  /* ============ 6 · CLIENT DOOR ============ */
-  .door-section{padding:clamp(4.5rem,10vh,7.5rem) 0;text-align:center}
-  .door-card{
-    max-width:760px;margin:0 auto;border-radius:26px;padding:clamp(2.4rem,6vw,4.2rem) clamp(1.4rem,5vw,3.6rem);
-    background:linear-gradient(165deg, rgba(148,163,184,.10), rgba(15,23,42,.5) 55%, rgba(15,23,42,.35));
-    border:1px solid rgba(255,255,255,.12);
-    box-shadow:0 40px 90px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.16);
-    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  /* Multiverse Atmosphere & Direct World Index Bar */
+  .zs-index-panel {
+    margin-top: 28px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--zs-rule);
+    background: linear-gradient(155deg, rgba(30, 22, 68, .66), rgba(12, 9, 29, .78));
+    box-shadow: 0 24px 56px -28px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .10);
   }
-  .door-card h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,6vw,4rem);margin:0 0 1.1rem;line-height:1.05}
-  .door-card h2 em{font-style:italic;color:var(--champagne)}
-  .door-card p{color:var(--ink-dim);line-height:1.8;max-width:52ch;margin:0 auto 1rem}
-  .door-card .fine{font-size:.86rem;color:var(--muted)}
-  .mail-btn{
-    display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem;text-decoration:none;min-height:3.1rem;
-    font-size:.84rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:#131007;
-    background:linear-gradient(120deg,#f3d9a4,#e7c989 55%,#cfa557);padding:1rem 2rem;border-radius:999px;
-    box-shadow:0 16px 38px rgba(231,201,137,.25), inset 0 1px 0 rgba(255,255,255,.65);transition:transform .3s;
+  .zs-index-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
   }
-  .mail-btn:hover{transform:translateY(-2px)}
-  @media (max-width:560px){
-    .mail-btn{max-width:100%;font-size:.74rem;letter-spacing:.1em;padding:.95rem 1.1rem;justify-content:center;text-align:center;word-break:break-all}
+  .zs-index-label {
+    font-size: .68rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--zs-champagne);
+    font-weight: 600;
   }
-  footer{
-    border-top:1px solid var(--line-soft);padding:2.6rem 0 3rem;text-align:center;color:var(--muted);
+  .zs-atmo-readout {
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--zs-muted);
   }
-  footer .flogo{height:54px;width:auto;margin:0 auto 1rem;opacity:.95}
-  footer p{margin:.35rem 0;font-size:.85rem;letter-spacing:.06em}
-  footer .boys{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--ink-dim)}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    .hero .scroll-cue i{animation:none}
-    .hero h1 span{animation:none;background-position:120% 0,15% 0}
-    .door{transition:transform .2s ease}
-    .frame{transition:none}
+  .zs-atmo-readout b {
+    color: var(--zs-ink);
+    font-weight: 500;
   }
-</style>
-<link rel="stylesheet" href="studio.css">
-<script defer src="studio.js"></script>
-<style>
-  /* ============ THE SKY — the voyage, in the hero's own nebula (worlds, Dec 16) ============ */
-  .sky{position:relative;padding:clamp(4.5rem,10vh,7.5rem) 0 clamp(3.5rem,8vh,5.5rem);overflow:hidden;background:
-    radial-gradient(60% 50% at 18% 8%, rgba(99,102,241,.20), transparent 65%),
-    radial-gradient(50% 42% at 84% 22%, rgba(168,85,247,.16), transparent 65%),
-    radial-gradient(46% 40% at 55% 92%, rgba(236,72,153,.10), transparent 65%),
-    radial-gradient(38% 34% at 30% 80%, rgba(34,211,238,.10), transparent 65%),
-    var(--bg)}
-  .sky::before{content:"";position:absolute;inset:0;background:url(assets/nebula-reveal.jpg) center/cover;opacity:.16;pointer-events:none}
-  .sky .wrap{position:relative}
-  .sky .display{text-align:center;margin:1rem 0 0}
-  .sky .lede{margin:1.2rem auto 0;text-align:center}
-  .sky .display{font-size:clamp(2.9rem,6.8vw,5.2rem)}
-  .sky-route{display:flex;justify-content:center;align-items:center;gap:.7rem;flex-wrap:wrap;margin:1.6rem auto 0;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-  .sky-route b{color:var(--ink);font-weight:500}
-  .sky-route .arr{color:rgba(231,201,137,.55)}
-  .sky-route .sealed{border:1px dashed rgba(167,176,194,.35);border-radius:999px;padding:.3rem .8rem;letter-spacing:.22em}
-  .sky-frame{box-shadow:0 40px 90px -40px rgba(0,0,0,.85),0 0 80px -18px rgba(168,85,247,.35)}
-  .sky-frame{position:relative;margin-top:clamp(2rem,5vh,3.2rem);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.85);background:#020617}
-  .sky-frame iframe{display:block;width:100%;height:min(84vh,860px);min-height:520px;border:0}
-  /* ===== ZenScape signatures — one element, one behaviour, one house motion language ===== */
-  .live-rooms .world-card{--ease-house:cubic-bezier(.2,.75,.25,1)}
-  /* WATER · AQUA — translucent glass, living bubbles, a ripple under the pointer */
-  .live-rooms .fx-aqua .world-visual{overflow:hidden;background:linear-gradient(160deg,rgba(34,211,238,.16),rgba(99,102,241,.10) 55%,rgba(2,6,23,.28))}
-  .live-rooms .fx-aqua .ripple{position:absolute;border:1.5px solid rgba(165,243,252,.75);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:fx-ripple 1.15s cubic-bezier(.2,.75,.25,1) forwards;z-index:3}
-  @keyframes fx-ripple{to{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
-  .live-rooms .fx-aqua .bub{animation-play-state:paused}
-  .live-rooms .fx-aqua.fx-on .bub{animation-play-state:running}
-  /* TOY — spring & pop (faint behind the seal: it is a future world) */
-  .live-rooms .world-card.fx-toy{transition:transform .5s cubic-bezier(.34,1.56,.64,1),border-color .3s}
-  .live-rooms .world-card.fx-toy:hover{transform:translateY(-5px) scale(1.015) rotate(-.3deg)}
-  .live-rooms .world-card.fx-toy .world-tag{display:inline-block;transition:transform .45s cubic-bezier(.34,1.8,.64,1)}
-  .live-rooms .world-card.fx-toy:hover .world-tag{transform:scale(1.1) rotate(2deg)}
-  /* TOON — squash & stretch */
-  .live-rooms .world-card.fx-toon:hover .world-visual{animation:fx-toon .7s cubic-bezier(.34,1.56,.64,1)}
-  @keyframes fx-toon{0%{transform:scale(1,1)}30%{transform:scale(1.07,.9)}55%{transform:scale(.95,1.06)}75%{transform:scale(1.02,.98)}100%{transform:scale(1,1)}}
-  /* REALITY — a slow cinematic sheen, grounded, no gimmick */
-  .live-rooms .world-card.fx-reality .world-visual{overflow:hidden}
-  .live-rooms .world-card.fx-reality .world-visual::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.13) 50%,transparent 58%);transform:translateX(-70%);pointer-events:none}
-  .live-rooms .world-card.fx-reality.fx-on .world-visual::after{animation:fx-sheen 9s cubic-bezier(.65,0,.35,1) infinite}
-  @keyframes fx-sheen{0%{transform:translateX(-70%)}55%,100%{transform:translateX(70%)}}
-  @media (prefers-reduced-motion: reduce){
-    .live-rooms .fx-aqua .bub{animation:none}
-    .live-rooms .world-card.fx-reality.fx-on .world-visual::after{animation:none}
-    .live-rooms .world-card.fx-toon:hover .world-visual{animation:none}
-    .live-rooms .world-card.fx-toy,.live-rooms .world-card.fx-toy .world-tag{transition:none}
+  .zs-world-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .zs-world-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(203, 185, 255, .24);
+    background: rgba(12, 9, 28, .72);
+    color: var(--zs-ink-soft);
+    text-decoration: none;
+    font: 500 .78rem/1 var(--zs-sans);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color .25s ease, background .25s ease, color .25s ease, transform .35s var(--zs-ease);
+  }
+  .zs-world-pill:hover {
+    border-color: var(--zs-champagne);
+    color: var(--zs-ink);
+    background: rgba(139, 123, 255, .18);
+  }
+  .zs-world-pill[aria-pressed="true"],
+  .zs-world-pill.is-active {
+    border-color: var(--zs-champagne);
+    background: linear-gradient(135deg, rgba(139, 123, 255, .30), rgba(243, 215, 182, .16));
+    color: var(--zs-ink);
+    box-shadow: 0 0 24px -6px rgba(139, 123, 255, .55);
+  }
+  .zs-world-pill .zs-pill-glyph {
+    color: var(--zs-champagne);
+    font-size: .92rem;
+    line-height: 1;
+  }
+  .zs-world-pill.is-sealed {
+    border-style: dashed;
+    border-color: rgba(216, 132, 246, .34);
+  }
+
+  /* Threshold Portal Showcase (Selective Parallax — single dominant effect) */
+  .zs-portal-figure {
+    margin: 0;
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+  .zs-portal-frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 48% 48% 18px 18px;
+    overflow: hidden;
+    border: 1px solid rgba(243, 215, 182, .32);
+    background: radial-gradient(circle at 50% 42%, #1d1546 0%, #090616 78%);
+    box-shadow:
+      0 36px 80px -24px rgba(0, 0, 0, .86),
+      0 0 60px -14px rgba(139, 123, 255, .36),
+      inset 0 1px 0 rgba(255, 255, 255, .20);
+    isolation: isolate;
+  }
+  .zs-portal-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(145deg, rgba(243, 215, 182, .16) 0%, transparent 32%, transparent 68%, rgba(139, 123, 255, .18) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+  }
+  .zs-portal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 48%;
+    transform: translate3d(var(--zs-px, 0px), var(--zs-py, 0px), 0) scale(1.06);
+    transition: transform .55s var(--zs-ease);
+  }
+  .zs-portal-caption {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: .74rem;
+    letter-spacing: .1em;
+    color: var(--zs-muted);
+  }
+  .zs-portal-caption b {
+    color: var(--zs-champagne);
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  /* ==========================================================================
+     2 · THE FOUR WORLDS (#worlds) — AQUA, TOY, TOON, REALITY
+     ========================================================================== */
+  .zs-worlds-section {
+    padding: clamp(44px, 6.5vw, 84px) 0 clamp(40px, 6vw, 72px);
+    border-top: 1px solid var(--zs-rule);
+    scroll-margin-top: 76px;
+  }
+  .zs-section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: 20px 44px;
+    align-items: end;
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+  .zs-h2 {
+    margin: 0;
+    font: 400 clamp(2.25rem, 4.6vw, 3.7rem)/1.03 var(--zs-serif);
+    letter-spacing: -.025em;
+    color: var(--zs-ink);
+  }
+  .zs-h2 em {
+    font-style: italic;
+    color: var(--zs-champagne);
+  }
+  .zs-section-note {
+    margin: 0;
+    font-size: .96rem;
+    line-height: 1.66;
+    color: var(--zs-ink-soft);
+  }
+
+  .zs-worlds-stack {
+    display: grid;
+    gap: clamp(24px, 3.4vw, 38px);
+  }
+
+  /* Individual World Exhibit Card */
+  .zs-world-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    gap: 0;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid var(--zs-rule);
+    background: linear-gradient(155deg, rgba(24, 18, 52, .86), rgba(10, 8, 24, .92));
+    box-shadow: 0 32px 72px -34px rgba(0, 0, 0, .82), inset 0 1px 0 rgba(255, 255, 255, .10);
+    scroll-margin-top: 90px;
+    transition: border-color .35s ease, box-shadow .45s var(--zs-ease);
+  }
+  .zs-world-card.is-reverse {
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  }
+  .zs-world-card.is-reverse .zs-world-stage {
+    order: 2;
+  }
+  .zs-world-card.is-reverse .zs-world-body {
+    order: 1;
+  }
+  .zs-world-card.is-focused-atmo {
+    border-color: rgba(243, 215, 182, .45);
+    box-shadow: 0 36px 84px -30px rgba(0, 0, 0, .86), 0 0 46px -16px var(--world-glow, rgba(139, 123, 255, .45));
+  }
+
+  /* Dimensional Preview Stage (single dominant tilt/depth effect per card) */
+  .zs-world-stage {
+    position: relative;
+    min-height: 360px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    perspective: 900px;
+    border-right: 1px solid var(--zs-rule);
+  }
+  .zs-world-card.is-reverse .zs-world-stage {
+    border-right: 0;
+    border-left: 1px solid var(--zs-rule);
+  }
+  .zs-world-viewport {
+    position: relative;
+    width: calc(100% - 36px);
+    height: calc(100% - 36px);
+    min-height: 320px;
+    border-radius: 18px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    transform: rotateX(var(--zs-rx, 0deg)) rotateY(var(--zs-ry, 0deg));
+    transition: transform .55s var(--zs-ease);
+    transform-style: preserve-3d;
+    border: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 24px 48px rgba(0, 0, 0, .45);
+  }
+
+  .zs-world-glyph {
+    position: relative;
+    z-index: 3;
+    font-size: clamp(4.8rem, 7.6vw, 6.8rem);
+    line-height: 1;
+    user-select: none;
+    transform: translateZ(26px);
+    transition: transform .5s var(--zs-ease);
+  }
+  .zs-world-badge {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    z-index: 4;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: .64rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--zs-ink);
+    background: rgba(8, 6, 20, .62);
+    border: 1px solid rgba(255, 255, 255, .18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .zs-world-coord {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    z-index: 4;
+    font-size: .64rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: rgba(248, 247, 252, .78);
+    background: rgba(8, 6, 20, .55);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+
+  /* ---- WORLD 01: AQUA (Water — caustics, light shaft, bubbles, pointer ripple) ---- */
+  .zs-world-aqua { --world-glow: rgba(34, 211, 238, .48); }
+  .zs-world-aqua .zs-world-viewport {
+    background:
+      radial-gradient(ellipse at 50% 115%, rgba(34, 211, 238, .55), transparent 62%),
+      radial-gradient(ellipse at 20% 18%, rgba(165, 243, 252, .22), transparent 55%),
+      linear-gradient(180deg, #062838 0%, #0d4a63 38%, #0e6f8c 72%, #0a3448 100%);
+  }
+  .zs-world-aqua .zs-world-viewport::before {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background:
+      repeating-radial-gradient(ellipse 220px 84px at 30% 42%, rgba(165, 243, 252, .11) 0 2px, transparent 2px 26px),
+      repeating-radial-gradient(ellipse 280px 104px at 72% 62%, rgba(103, 232, 249, .09) 0 2px, transparent 2px 30px);
+    pointer-events: none;
+  }
+  .zs-world-aqua .zs-world-viewport::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(108deg, transparent 34%, rgba(207, 250, 254, .18) 50%, transparent 66%);
+    pointer-events: none;
+  }
+  .zs-world-aqua .zs-world-glyph {
+    background: linear-gradient(180deg, #ecfeff 0%, #a5f3fc 36%, #22d3ee 72%, #0284c7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 12px 26px rgba(34, 211, 238, .42));
+  }
+  .zs-aqua-bub {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .9), rgba(165, 243, 252, .26) 56%, rgba(103, 232, 249, .10));
+    box-shadow: inset 0 0 4px rgba(255, 255, 255, .55);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .zs-aqua-ripple {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(165, 243, 252, .78);
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    animation: zs-ripple 1.05s var(--zs-ease) forwards;
+    z-index: 3;
+  }
+  @keyframes zs-ripple {
+    to { transform: translate(-50%, -50%) scale(3.1); opacity: 0; }
+  }
+
+  /* ---- WORLD 02: TOY (Play — sculpted tactile prism & spring pop) ---- */
+  .zs-world-toy { --world-glow: rgba(232, 121, 249, .45); }
+  .zs-world-toy .zs-world-viewport {
+    background:
+      radial-gradient(circle at 26% 24%, rgba(251, 191, 36, .30), transparent 52%),
+      radial-gradient(circle at 78% 78%, rgba(232, 121, 249, .34), transparent 56%),
+      linear-gradient(150deg, #271554 0%, #3d1d6b 48%, #1d103c 100%);
+  }
+  .zs-toy-rings {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .zs-toy-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 28%;
+    border: 1.5px solid rgba(251, 191, 36, .34);
+    transform: translate(-50%, -50%) rotate(14deg);
+    transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), border-color .35s ease;
+  }
+  .zs-toy-ring.r1 { width: 176px; height: 176px; border-color: rgba(244, 114, 182, .45); }
+  .zs-toy-ring.r2 { width: 244px; height: 244px; border-radius: 36%; transform: translate(-50%, -50%) rotate(-12deg); border-color: rgba(251, 191, 36, .32); }
+  .zs-world-toy:hover .zs-toy-ring.r1,
+  .zs-world-toy:focus-within .zs-toy-ring.r1 {
+    transform: translate(-50%, -50%) rotate(24deg) scale(1.07);
+    border-color: rgba(251, 191, 36, .75);
+  }
+  .zs-world-toy:hover .zs-toy-ring.r2,
+  .zs-world-toy:focus-within .zs-toy-ring.r2 {
+    transform: translate(-50%, -50%) rotate(-22deg) scale(1.04);
+  }
+  .zs-world-toy .zs-world-glyph {
+    background: linear-gradient(155deg, #FEF08A 0%, #F472B6 52%, #C084FC 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 12px 24px rgba(244, 114, 182, .38));
+    transition: transform .48s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .zs-world-toy:hover .zs-world-glyph,
+  .zs-world-toy:focus-within .zs-world-glyph {
+    transform: translateZ(34px) scale(1.1) rotate(-6deg);
+  }
+
+  /* ---- WORLD 03: TOON (Ink — graphic halftone + squash-and-stretch impulse) ---- */
+  .zs-world-toon { --world-glow: rgba(167, 139, 250, .48); }
+  .zs-world-toon .zs-world-viewport {
+    background:
+      radial-gradient(circle at 72% 28%, rgba(167, 139, 250, .34), transparent 54%),
+      radial-gradient(circle at 24% 82%, rgba(99, 102, 241, .30), transparent 56%),
+      linear-gradient(160deg, #12102e 0%, #1e1952 52%, #0e0b22 100%);
+  }
+  .zs-toon-ink {
+    position: absolute;
+    inset: 14px;
+    border-radius: 12px;
+    border: 2px solid rgba(248, 247, 252, .22);
+    background-image: radial-gradient(rgba(224, 231, 255, .14) 1.25px, transparent 1.25px);
+    background-size: 16px 16px;
+    pointer-events: none;
+  }
+  .zs-world-toon .zs-world-glyph {
+    background: linear-gradient(165deg, #FFFFFF 0%, #C7D2FE 48%, #A78BFA 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(4px 6px 0 rgba(15, 10, 40, .85));
+  }
+  .zs-world-toon:hover .zs-world-glyph,
+  .zs-world-toon:focus-within .zs-world-glyph {
+    animation: zs-toon-squash .65s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  @keyframes zs-toon-squash {
+    0%   { transform: translateZ(26px) scale(1, 1); }
+    30%  { transform: translateZ(32px) scale(1.14, .86); }
+    58%  { transform: translateZ(30px) scale(.92, 1.10); }
+    80%  { transform: translateZ(28px) scale(1.03, .97); }
+    100% { transform: translateZ(26px) scale(1, 1); }
+  }
+
+  /* ---- WORLD 04: REALITY (Light — grounded architectural panes & directional light sheen) ---- */
+  .zs-world-reality { --world-glow: rgba(243, 215, 182, .38); }
+  .zs-world-reality .zs-world-viewport {
+    background:
+      radial-gradient(ellipse at 52% 18%, rgba(243, 215, 182, .24), transparent 60%),
+      linear-gradient(170deg, #1c1a2e 0%, #141322 50%, #0b0a14 100%);
+  }
+  .zs-reality-panes {
+    position: absolute;
+    inset: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    pointer-events: none;
+  }
+  .zs-reality-panes span {
+    border-radius: 8px;
+    border: 1px solid rgba(243, 215, 182, .16);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 68%);
+  }
+  .zs-world-reality .zs-world-viewport::after {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    background: linear-gradient(108deg, transparent 40%, rgba(243, 215, 182, .18) 50%, transparent 60%);
+    transform: translateX(-65%);
+    transition: transform .95s var(--zs-ease);
+    pointer-events: none;
+  }
+  .zs-world-reality:hover .zs-world-viewport::after,
+  .zs-world-reality:focus-within .zs-world-viewport::after {
+    transform: translateX(65%);
+  }
+  .zs-world-reality .zs-world-glyph {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F3D7B6 62%, #BFA07A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .55));
+  }
+
+  /* World Copy Column */
+  .zs-world-body {
+    padding: clamp(24px, 3.6vw, 44px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .zs-world-meta {
+    font-size: .68rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--zs-champagne);
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  .zs-world-title {
+    margin: 0;
+    font: 400 clamp(2.15rem, 3.8vw, 3.25rem)/1.02 var(--zs-serif);
+    color: var(--zs-ink);
+  }
+  .zs-world-copy {
+    margin: 14px 0 0;
+    font-size: 1.02rem;
+    line-height: 1.68;
+    color: var(--zs-ink-soft);
+    max-width: 48ch;
+  }
+  .zs-world-copy strong { color: var(--zs-ink); font-weight: 600; }
+
+  .zs-world-facts {
+    margin: 20px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--zs-rule);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+  }
+  .zs-world-facts dt {
+    font-size: .65rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--zs-muted);
+    margin-bottom: 3px;
+  }
+  .zs-world-facts dd {
+    margin: 0;
+    font-size: .92rem;
+    color: var(--zs-ink);
+    line-height: 1.45;
+  }
+
+  .zs-world-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid var(--zs-rule);
+  }
+  .zs-status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(203, 185, 255, .28);
+    background: rgba(139, 123, 255, .10);
+    font-size: .66rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--zs-champagne);
+    font-weight: 500;
+  }
+  .zs-status-tag.is-delivered {
+    border-color: rgba(103, 232, 249, .45);
+    background: rgba(34, 211, 238, .12);
+    color: #CFFAFE;
+  }
+  .zs-atmo-btn {
+    min-height: 40px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 215, 182, .32);
+    background: rgba(243, 215, 182, .06);
+    color: var(--zs-champagne);
+    font: 500 .72rem/1 var(--zs-sans);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .zs-atmo-btn:hover {
+    background: rgba(243, 215, 182, .16);
+    border-color: var(--zs-champagne);
+    color: #FFFFFF;
+  }
+  .zs-atmo-btn[aria-pressed="true"] {
+    background: var(--zs-champagne);
+    border-color: var(--zs-champagne);
+    color: var(--zs-void);
+  }
+
+  /* ==========================================================================
+     3 · THE FIFTH SEALED WORLD (#sealed-door) — ZENI SPLITTER
+     Strictly sealed: zero added imagery, zero open/unlock controls, exact copy.
+     ========================================================================== */
+  .zs-sealed-section {
+    padding: clamp(32px, 5vw, 60px) 0 clamp(44px, 6vw, 76px);
+    scroll-margin-top: 84px;
+  }
+  .zs-sealed-monolith {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px dashed rgba(216, 132, 246, .34);
+    background: linear-gradient(155deg, rgba(46, 10, 42, .62), rgba(10, 7, 22, .94) 68%);
+    box-shadow: 0 30px 72px -34px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .08);
+  }
+  .zs-sealed-chamber {
+    position: relative;
+    min-height: 290px;
+    display: grid;
+    place-items: center;
+    padding: 36px 28px;
+    border-right: 1px dashed rgba(216, 132, 246, .26);
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(136, 19, 55, .36), rgba(10, 7, 22, .92) 72%);
+  }
+  .zs-sealed-plate {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 32px;
+    border-radius: 16px;
+    border: 1px solid rgba(244, 114, 182, .38);
+    background: rgba(8, 6, 20, .72);
+    text-align: center;
+  }
+  .zs-sealed-plate-word {
+    font: 600 clamp(1.1rem, 2.2vw, 1.45rem)/1.1 var(--zs-sans);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: #FBCFE8;
+  }
+  .zs-sealed-plate-sub {
+    font-size: .64rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--zs-muted);
+  }
+  .zs-sealed-copy {
+    padding: clamp(26px, 4vw, 44px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .zs-sealed-copy h2 {
+    margin: 0;
+    font: 400 clamp(2.1rem, 3.8vw, 3.1rem)/1.04 var(--zs-serif);
+    color: var(--zs-ink);
+  }
+  .zs-sealed-copy p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.68;
+    color: var(--zs-ink-soft);
+    max-width: 48ch;
+  }
+  .zs-sealed-copy em {
+    font-style: italic;
+    color: #F9A8D4;
+  }
+  .zs-sealed-pill {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px dashed rgba(244, 114, 182, .45);
+    background: rgba(136, 19, 55, .24);
+    font-size: .66rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: #FBCFE8;
+    font-weight: 600;
+  }
+
+  /* ==========================================================================
+     4 · PUBLISHED WORK & EXTENSIBLE CREATIONS PATTERN (#published-work)
+     Structured for future confirmed creations, storefronts & platforms.
+     Zero external links, zero storefront links, zero social links in this run.
+     ========================================================================== */
+  .zs-published-section {
+    padding: clamp(44px, 6.5vw, 84px) 0 clamp(40px, 6vw, 72px);
+    border-top: 1px solid var(--zs-rule);
+    scroll-margin-top: 76px;
+  }
+  .zs-creations-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(20px, 3vw, 28px);
+    align-items: stretch;
+  }
+  .zs-creation-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(26px, 3.8vw, 42px);
+    border-radius: 24px;
+    border: 1px solid var(--zs-rule-strong);
+    background: linear-gradient(155deg, rgba(36, 24, 72, .78), rgba(13, 9, 28, .92));
+    box-shadow: 0 28px 64px -30px rgba(0, 0, 0, .82), inset 0 1px 0 rgba(255, 255, 255, .12);
+  }
+  .zs-creation-card.is-sealed-book {
+    border-style: dashed;
+    border-color: rgba(203, 185, 255, .28);
+    background: linear-gradient(160deg, rgba(22, 16, 44, .82), rgba(9, 7, 19, .95));
+  }
+  .zs-creation-title {
+    margin: 6px 0 0;
+    font: 400 clamp(2.1rem, 3.8vw, 3.2rem)/1.02 var(--zs-serif);
+    color: var(--zs-ink);
+  }
+  .zs-creation-desc {
+    margin: 14px 0 0;
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--zs-ink-soft);
+    max-width: 48ch;
+  }
+  .zs-creation-facts {
+    margin: 20px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--zs-rule);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--zs-muted);
+  }
+  .zs-creation-facts b {
+    color: var(--zs-champagne);
+    font-weight: 600;
+  }
+  .zs-creation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding-top: 6px;
+  }
+  .zs-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--zs-champagne);
+    background: var(--zs-champagne);
+    color: var(--zs-void);
+    text-decoration: none;
+    font: 600 .8rem/1 var(--zs-sans);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transform: translate(var(--zcs-x, 0px), var(--zcs-y, 0px));
+    transition: transform .42s var(--zs-ease), background .22s ease;
+  }
+  .zs-btn-primary:hover { background: #FFFFFF; }
+
+  /* Closed curtain seal motif for ZEDUCED (stays sealed — never opens) */
+  .zs-curtain-seal {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(203, 185, 255, .20);
+    background: rgba(8, 6, 20, .72);
+    margin-bottom: 12px;
+  }
+  .zs-curtain-half {
+    font: 500 clamp(1.35rem, 2.4vw, 1.85rem)/1 var(--zs-serif);
+    letter-spacing: .16em;
+    color: #C4B5FD;
+  }
+  .zs-curtain-half.is-left { text-align: right; }
+  .zs-curtain-half.is-right { text-align: left; }
+  .zs-curtain-seam {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(180deg, transparent, rgba(243, 215, 182, .65), transparent);
+  }
+
+  /* ==========================================================================
+     5 · ONWARD STUDIO ROUTES (#onward)
+     ========================================================================== */
+  .zs-onward-section {
+    padding: clamp(44px, 6vw, 76px) 0 calc(clamp(56px, 7vw, 92px) + var(--zcs-dock-occupied, 92px));
+    border-top: 1px solid var(--zs-rule);
+    scroll-margin-top: 76px;
+  }
+  .zs-onward-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: clamp(24px, 3.2vw, 36px);
+  }
+  .zs-route-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 22px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--zs-rule);
+    background: rgba(18, 13, 40, .74);
+    text-decoration: none;
+    color: var(--zs-ink);
+    transition: border-color .25s ease, transform .35s var(--zs-ease), background .25s ease;
+  }
+  .zs-route-card:hover {
+    border-color: var(--zs-champagne);
+    background: rgba(30, 22, 64, .88);
+    transform: translateY(-3px);
+  }
+  .zs-route-num {
+    font-size: .64rem;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--zs-champagne);
+    font-weight: 600;
+  }
+  .zs-route-card h3 {
+    margin: 6px 0 6px;
+    font: 500 1.44rem/1.12 var(--zs-serif);
+    color: var(--zs-ink);
+  }
+  .zs-route-card p {
+    margin: 0;
+    font-size: .88rem;
+    line-height: 1.56;
+    color: var(--zs-ink-soft);
+  }
+  .zs-route-go {
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--zs-champagne);
+    font-weight: 600;
+  }
+
+  .zs-colophon {
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid var(--zs-rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    font-size: .78rem;
+    letter-spacing: .12em;
+    color: var(--zs-muted);
+  }
+  .zs-colophon a {
+    color: var(--zs-champagne);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-size: .7rem;
+  }
+
+  /* ==========================================================================
+     RESPONSIVE TUNING (Chromebook 1280x800, Tablet, Mobile 390x844)
+     ========================================================================== */
+  @media (max-width: 1020px) {
+    .zs-onward-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .zs-hero-grid,
+    .zs-section-head,
+    .zs-world-card,
+    .zs-world-card.is-reverse,
+    .zs-sealed-monolith,
+    .zs-creations-grid {
+      grid-template-columns: 1fr;
+    }
+    .zs-world-card.is-reverse .zs-world-stage { order: 0; border-left: 0; }
+    .zs-world-card.is-reverse .zs-world-body { order: 0; }
+    .zs-world-stage {
+      min-height: 280px;
+      border-right: 0;
+      border-bottom: 1px solid var(--zs-rule);
+    }
+    .zs-world-viewport { min-height: 244px; }
+    .zs-sealed-chamber {
+      min-height: 210px;
+      border-right: 0;
+      border-bottom: 1px dashed rgba(216, 132, 246, .26);
+    }
+    .zs-portal-figure { width: min(100%, 340px); }
+  }
+  /* Chromebook 1280x800 comfort: keep hero + portal + world index above the dock */
+  @media (min-width: 901px) and (max-height: 840px) {
+    .zs-hero { padding: 26px 0 38px; }
+    .zs-display { font-size: clamp(2.5rem, 5.2vw, 4.3rem); }
+    .zs-portal-figure { width: min(100%, 340px); }
+    .zs-index-panel { margin-top: 20px; padding: 14px 16px; }
+  }
+  @media (max-width: 640px) {
+    .zs-masthead { position: static; }
+    .zs-masthead-inner { padding: 10px 16px; gap: 6px; }
+    .zs-brand-label span { display: none; }
+    .zs-masthead-nav { gap: 2px 11px; }
+    .zs-masthead-nav a { min-height: 36px; font-size: .62rem; letter-spacing: .14em; }
+    .zs-world-facts { grid-template-columns: 1fr; }
+    .zs-onward-grid { grid-template-columns: 1fr; }
+    .zs-world-pill { padding: 8px 12px; font-size: .72rem; }
+    .zs-sealed-plate { padding: 18px 22px; }
+  }
+
+  /* ==========================================================================
+     REDUCED MOTION — instant transitions, zero tilt/parallax/ripple/squash
+     ========================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .zs-atmo-layer,
+    .zs-portal-img,
+    .zs-world-viewport,
+    .zs-world-glyph,
+    .zs-toy-ring,
+    .zs-world-reality .zs-world-viewport::after,
+    .zs-world-pill,
+    .zs-atmo-btn,
+    .zs-btn-primary,
+    .zs-route-card {
+      transition: none !important;
+      animation: none !important;
+    }
+    .zs-portal-img,
+    .zs-world-viewport,
+    .zs-world-glyph,
+    .zs-toy-ring,
+    .zs-btn-primary,
+    .zs-route-card:hover {
+      transform: none !important;
+    }
+    .zs-toy-ring.r1 { transform: translate(-50%, -50%) rotate(14deg) !important; }
+    .zs-toy-ring.r2 { transform: translate(-50%, -50%) rotate(-12deg) !important; }
+    .zs-aqua-ripple { display: none !important; }
   }
 </style>
 </head>
-<body id="top">
+<body id="top" data-world-atmo="multiverse">
+  <a class="zs-skip" href="#worlds">Skip to the worlds</a>
 
-  <!-- THE SKY — the ZenScapes voyage -->
-  <section class="sky" id="sky" aria-labelledby="sky-title">
-    <div class="wrap">
-      <p class="kicker center">The Sky · ZenScapes</p>
-      <h2 class="display" id="sky-title">Pick a world. <em>Make the jump.</em></h2>
-      <p class="lede">Every ZenScape hangs in this sky. Choose a world and travel — the worlds below are where you land.</p>
-      <p class="sky-route" aria-label="The route through the Sky"><b>Aqua</b><span class="arr" aria-hidden="true">→</span><b>Toy</b><span class="arr" aria-hidden="true">→</span><b>Toon</b><span class="arr" aria-hidden="true">→</span><b>Reality</b><span class="sealed">Zeduced · Sealed</span></p>
-      <div class="sky-frame">
-        <iframe src="voyage.html" title="The Sky — the ZenScapes voyage" loading="lazy"></iframe>
-      </div>
-    </div>
-  </section>
-
-  <div class="live-rooms">
-<section class="section wrap" id="worlds" aria-labelledby="worlds-title">
-<p class="eyebrow section-kicker"><span>09</span> THE WORLDS · ZENSCAPES</p>
-<div class="section-head"><h2 id="worlds-title">The back <em>rooms.</em></h2><p>Every finished project becomes a world — its own element, its own weather. Wander. Mind the sealed door.</p></div>
-<div class="world-grid">
-<article class="world-card spotlight-card aqua-card fx-aqua" data-tilt>
-<div class="world-visual chroma"><div class="world-glyph">≋</div><i class="bub" style="left:16%;width:9px;height:9px;--d:8s;--dl:-2s"></i><i class="bub" style="left:34%;width:6px;height:6px;--d:11s;--dl:-6s"></i><i class="bub" style="left:58%;width:12px;height:12px;--d:9.5s;--dl:-4s"></i><i class="bub" style="left:74%;width:7px;height:7px;--d:7.5s;--dl:-1s"></i><i class="bub" style="left:86%;width:5px;height:5px;--d:12s;--dl:-8s"></i><span class="fig">ZENSCAPE NO. 001 · ELEMENT: WATER</span></div>
-<div class="world-copy"><h3>Aqua</h3><p><strong>1 Life On Purpose</strong> — a client portal this studio designed and built end to end. Tranquil, luminous, delivered complete. Its doors are closed to visitors now; the world stands as the record of the work.</p><span class="world-tag">DELIVERED · ZENSCAPE NO. 001</span></div>
-</article>
-<article class="world-card spotlight-card" data-tilt>
-<div class="world-visual chroma orbit-visual"><div class="rings"></div><div class="world-glyph">◎</div><span class="fig">ZENSCAPE STUDY · ELEMENT: ORBIT</span></div>
-<div class="world-copy"><h3>Orbit Studio</h3><p>Spatial motion and celestial ring geometry — a study in giving a brand hub depth, poise, and an unmistakable center of gravity.</p><span class="world-tag">STUDIO STUDY</span></div>
-</article>
-<article class="world-card spotlight-card film-card">
-<div class="world-copy"><h3>Hover FX Showcase</h3><p>The studio’s tactile craft, on the record: metallic foil sheen, spotlight tracking, magnetic response — the same hands currently all over this page.</p><a class="textlink arrow-link" href="hover-fx.html">Enter the showcase <span class="arr" aria-hidden="true">→</span></a></div>
-</article>
-<article class="world-card spotlight-card" data-tilt>
-<div class="world-visual chroma orbit-visual"><div class="rings"></div><div class="world-glyph">✦</div><span class="fig">INTERACTIVE DEMO · BOOKING ASSISTANT</span></div>
-<div class="world-copy"><h3>The Orbit Assistant</h3><p>A studio front desk that never sleeps: Orbit Studio’s booking assistant qualifies a project, talks timeline and budget, and plans the discovery call. Fully interactive, fully simulated — bring sample details and try to stump it.</p><a class="textlink arrow-link" href="orbit.html">Try the live demo <span class="arr" aria-hidden="true">→</span></a></div>
-</article>
-<article class="world-card spotlight-card" data-tilt>
-<div class="world-visual chroma"><img src="assets/luma-case.jpg" width="720" height="6945" alt="" loading="lazy"><span class="fig">UX CASE STUDY · CHECKOUT</span></div>
-<div class="world-copy"><h3>Luma — Checkout, Clarified</h3><p>A research-led checkout redesign in seven tasks: costs visible early, the shopper’s work never lost, payment without the panic. Wireframes to polished prototype — a study in clarity, with no conversion claims pinned to it.</p><a class="textlink arrow-link" href="luma.html">Read the case study <span class="arr" aria-hidden="true">→</span></a></div>
-</article>
-<article class="world-card spotlight-card future-card fx-toy">
-<div class="world-visual chroma"><div class="world-glyph">✶</div><span class="fig">FUTURE WORLD · ELEMENT: PLAY</span></div>
-<div class="world-copy"><h3>Toy</h3><p>Wound up, bright, and built to be touched — a world that bounces back. Still in its box, for now.</p><span class="world-tag">SEALED · FUTURE WORLD</span></div>
-</article>
-<article class="world-card spotlight-card future-card fx-toon">
-<div class="world-visual chroma"><div class="world-glyph">◐</div><span class="fig">FUTURE WORLD · ELEMENT: INK</span></div>
-<div class="world-copy"><h3>Toon</h3><p>Ink, squash, and stretch — a world that moves like a cartoon and lands like a punchline. Drawn, not yet released.</p><span class="world-tag">SEALED · FUTURE WORLD</span></div>
-</article>
-<article class="world-card spotlight-card future-card fx-reality">
-<div class="world-visual chroma"><div class="world-glyph">◈</div><span class="fig">FUTURE WORLD · ELEMENT: LIGHT</span></div>
-<div class="world-copy"><h3>Reality</h3><p>The grounded one — real light, real rooms, no gimmick. Not yet open.</p><span class="world-tag">SEALED · FUTURE WORLD</span></div>
-</article>
-<article class="world-card sealed-card">
-<div class="world-visual sealed-visual"><button class="btn-glitch sealed-btn" type="button" data-text="ZENI SPLITTER">ZENI SPLITTER</button><span class="fig">SEALED DOOR · ELEMENT: CLASSIFIED</span></div>
-<div class="world-copy"><h3>Zeni Splitter</h3><p>Arriving soon. What’s behind this door is not a no — it’s a <em>not yet</em>, and around here that’s practically a drumroll.</p><span class="world-tag tip-target">SEALED<span class="tip-box">Classified. Even I’m not allowed to peek. — P.</span></span></div>
-</article>
-</div>
-
-<div class="gravity-room">
-<div class="gravity-head"><div><p class="eyebrow">ZENSCAPE STUDY · ELEMENT: AIR</p><h3>The Gravity Piece</h3><p>My signature, playable. Float-and-fall physics, straight from my own page: push the pieces around — then, when you’re ready, turn gravity on and watch them remember the floor.</p></div><button id="gravity-toggle" class="pill ghost" type="button" aria-pressed="false">Gravity: off</button></div>
-<div class="gravity-field gravity-stage" id="gravity-stage">
-<span class="g-chip pill-chip" style="--c:#ec4899"><b>Portals</b><small>guided &amp; private</small></span>
-<span class="g-chip pill-chip" style="--c:#a855f7"><b>Identities</b><small>unmistakable</small></span>
-<span class="g-chip tall-chip" style="--c:#f59e0b"><b>Becoming Zenith</b><small>the book</small></span>
-<span class="g-chip pill-chip" style="--c:#6366f1"><b>Motion</b><small>cinematic</small></span>
-<span class="g-chip blob-chip" style="--c:#ec4899"><b>Worlds</b><small>ZenScapes</small></span>
-<span class="g-chip orb-chip" style="--c:#a855f7">✦</span>
-<span class="g-chip orb-chip" style="--c:#f59e0b">✧</span>
-</div>
-<p class="note gravity-note">Push anything. Nothing here has weight. <span>(Until you press the button.)</span></p>
-</div>
-</section>
-
-<section class="section wrap" id="zeduced" aria-labelledby="zeduced-title">
-<p class="eyebrow section-kicker"><span>✦</span> SEALED · BOOK TWO</p>
-<div class="section-head"><h2 id="zeduced-title">Behind the <em>curtain.</em></h2><p>Book two of the house — sealed, and enjoying the suspense.</p></div>
-<div class="book-grid">
-<article class="curtain-card" tabindex="0" aria-label="ZEDUCED — book two, coming">
-<div class="curtain-inner">
-<div class="curtain-content"><p class="eyebrow">BOOK TWO</p><h3>ZEDUCED</h3><p>Coming. That’s all you get — some doors open when they’re ready, and this one is enjoying the suspense.</p></div>
-<div class="curtain-panel curtain-left" aria-hidden="true"><span>ZED—</span></div>
-<div class="curtain-panel curtain-right" aria-hidden="true"><span>—UCED</span></div>
-</div>
-</article>
-</div>
-</section>
-
-<footer class="wrap footer"><a class="brand" href="#top"><img src="assets/mark-emblem.png" width="37" height="37" alt=""><span>ZENITH<small>CREATIVE STUDIOS</small></span></a><span>© ZENITH CREATIVE STUDIOS — CREATE | DIRECT | TRANSFORM</span><a href="#top">BACK TO TOP ↑</a></footer>
-<nav class="dock" aria-label="Primary navigation — the pill toolbar">
-<a href="index.html#client-door" data-dock="client-door"><span class="dock-glyph" aria-hidden="true">⌂</span><span class="dock-label">Door</span><span class="dock-tip" aria-hidden="true">The Client Door — start a project</span></a>
-<a href="studio.html" data-dock="services"><span class="dock-glyph" aria-hidden="true">✦</span><span class="dock-label">Services</span><span class="dock-tip" aria-hidden="true">Services — what the studio builds</span></a>
-<a href="studio.html" data-dock="currently"><span class="dock-glyph" aria-hidden="true">◎</span><span class="dock-label">Studio</span><span class="dock-pulse" aria-hidden="true"></span><span class="dock-tip" aria-hidden="true">The Studio — the offer, the proof, the agents</span></a>
-<a href="index.html#cabinet" data-dock="cabinet"><span class="dock-glyph" aria-hidden="true">✧</span><span class="dock-label">Proof</span><span class="dock-tip" aria-hidden="true">Proof — the Certificate Cabinet</span></a>
-<a href="index.html#founder" data-dock="founder"><span class="dock-glyph" aria-hidden="true">✱</span><span class="dock-label">Founder</span><span class="dock-tip" aria-hidden="true">Meet the Founder</span></a>
-<a href="studio.html#agents" data-dock="agents"><span class="dock-glyph" aria-hidden="true">❖</span><span class="dock-label">Agents</span><span class="dock-tip" aria-hidden="true">The Agents’ Room — the Codex, on duty</span></a>
-<a href="building.html#book-room" data-dock="book-room"><span class="dock-glyph" aria-hidden="true">¶</span><span class="dock-label">Book</span><span class="dock-tip" aria-hidden="true">The Library — Becoming Zenith</span></a>
-<a href="worlds.html" data-dock="worlds"><span class="dock-glyph" aria-hidden="true">≋</span><span class="dock-label">Worlds</span><span class="dock-tip" aria-hidden="true">The Worlds — ZenScapes</span></a>
-<span class="dock-light" aria-hidden="true"></span>
-</nav>
-<dialog id="motion-dialog" aria-labelledby="motion-title"><div class="dialog-inner"><form method="dialog"><button class="close" aria-label="Close motion study">×</button></form><p class="eyebrow">STUDIO ARCHIVE / MOTION</p><h2 id="motion-title">Studio in Motion</h2><video id="studio-video" controls playsinline preload="none" poster="assets/motion.webp" src="assets/studio-film.mp4" aria-label="Studio motion study — Parlay, with sound"></video></div></dialog>
+  <!-- Fixed atmospheric iridescent cosmos (opacity-composited, zero continuous rAF loop) -->
+  <div class="zs-cosmos" aria-hidden="true">
+    <div class="zs-atmo-layer" data-atmo="multiverse"></div>
+    <div class="zs-atmo-layer" data-atmo="aqua"></div>
+    <div class="zs-atmo-layer" data-atmo="toy"></div>
+    <div class="zs-atmo-layer" data-atmo="toon"></div>
+    <div class="zs-atmo-layer" data-atmo="reality"></div>
+    <div class="zs-atmo-layer" data-atmo="sealed"></div>
   </div>
 
-  <footer>
-    <div class="wrap">
-      <img class="flogo" src="assets/logo.png" alt="" aria-hidden="true" />
-      <p>Zenith Creative Studios · Chattanooga, Tennessee · Create | Direct | Transform</p>
-      <p class="boys">Zenith Creative Studios · Where ideas become identities — and identities become worlds.</p>
-      <p>Good morning.</p>
-    </div>
-  </footer>
+  <div class="zs-page">
+    <header class="zs-masthead">
+      <div class="zs-masthead-inner">
+        <a class="zs-brand" href="#top" aria-label="ZenScapes — top of page">
+          <img class="zs-brand-mark" src="assets/mark.svg" width="28" height="28" alt="" />
+          <span class="zs-brand-label">ZenScapes<span>The Creative Multiverse</span></span>
+        </a>
+        <nav class="zs-masthead-nav" aria-label="ZenScapes sections">
+          <a href="#worlds">The Worlds</a>
+          <a href="#sealed-door">Sealed Door</a>
+          <a href="#published-work">Published Work</a>
+          <a href="#onward">Studio Routes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 1 · MULTIVERSE OVERVIEW -->
+      <section class="zcs-experience zs-section zs-hero" aria-labelledby="zs-title">
+        <div class="zs-shell zs-hero-grid">
+          <div>
+            <p class="zs-eyebrow">ZenScapes · The Creative Multiverse</p>
+            <h1 class="zs-display" id="zs-title">Worlds with their own <em>weather.</em></h1>
+            <p class="zs-lede">Every ZenScape carries its own element, atmosphere, and visual character — original story worlds shaped inside Zenith Creative Studios, alongside the sealed door and published work.</p>
+
+            <div class="zs-index-panel" aria-label="Direct world index and atmosphere selector">
+              <div class="zs-index-head">
+                <span class="zs-index-label">Direct Multiverse Index</span>
+                <span class="zs-atmo-readout" id="zs-atmo-readout" aria-live="polite">Atmosphere: <b>Iridescent Multiverse</b></span>
+              </div>
+              <div class="zs-world-pills">
+                <a class="zs-world-pill" href="#world-aqua" data-zs-jump="aqua"><span class="zs-pill-glyph" aria-hidden="true">≋</span>01 Aqua</a>
+                <a class="zs-world-pill" href="#world-toy" data-zs-jump="toy"><span class="zs-pill-glyph" aria-hidden="true">✶</span>02 Toy</a>
+                <a class="zs-world-pill" href="#world-toon" data-zs-jump="toon"><span class="zs-pill-glyph" aria-hidden="true">◐</span>03 Toon</a>
+                <a class="zs-world-pill" href="#world-reality" data-zs-jump="reality"><span class="zs-pill-glyph" aria-hidden="true">◈</span>04 Reality</a>
+                <a class="zs-world-pill is-sealed" href="#sealed-door" data-zs-jump="sealed"><span class="zs-pill-glyph" aria-hidden="true">✦</span>05 Sealed</a>
+                <button class="zs-world-pill is-active" type="button" data-zs-atmo-reset aria-pressed="true">Reset Aura</button>
+              </div>
+            </div>
+          </div>
+
+          <figure class="zs-portal-figure">
+            <div class="zs-portal-frame" id="zs-portal-parallax">
+              <img
+                class="zs-portal-img"
+                src="assets/threshold.webp"
+                width="1024"
+                height="1536"
+                alt="The Threshold — luminous golden doorway framed by violet and blue energy rings"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="zs-portal-caption">
+              <b>The Threshold</b>
+              <span>ZenScapes multiverse doorway</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2 · THE FOUR ORIGINAL STORY WORLDS (#worlds) -->
+      <section class="zcs-experience zs-section zs-worlds-section" id="worlds" aria-labelledby="worlds-title">
+        <div class="zs-shell">
+          <div class="zs-section-head">
+            <div>
+              <p class="zs-eyebrow">Original Story Worlds · 01 — 04</p>
+              <h2 class="zs-h2" id="worlds-title">Four worlds. <em>Four elements.</em></h2>
+            </div>
+            <p class="zs-section-note">Every world is directly reachable below — select any world's atmosphere control to shift the multiverse backdrop into its native weather.</p>
+          </div>
+
+          <div class="zs-worlds-stack">
+            <!-- 01 · AQUA -->
+            <article class="zs-world-card zs-world-aqua" id="world-aqua" data-zs-world="aqua">
+              <div class="zs-world-stage" data-zs-tilt>
+                <div class="zs-world-viewport" id="zs-aqua-viewport">
+                  <span class="zs-world-badge">ZenScape No. 001 · Element: Water</span>
+                  <div class="zs-world-glyph" aria-hidden="true">≋</div>
+                  <i class="zs-aqua-bub" aria-hidden="true" style="left:16%;bottom:20%;width:10px;height:10px"></i>
+                  <i class="zs-aqua-bub" aria-hidden="true" style="left:32%;bottom:54%;width:6px;height:6px"></i>
+                  <i class="zs-aqua-bub" aria-hidden="true" style="left:62%;bottom:30%;width:12px;height:12px"></i>
+                  <i class="zs-aqua-bub" aria-hidden="true" style="left:78%;bottom:62%;width:7px;height:7px"></i>
+                  <i class="zs-aqua-bub" aria-hidden="true" style="left:85%;bottom:24%;width:5px;height:5px"></i>
+                  <span class="zs-world-coord">01 · AQUA</span>
+                </div>
+              </div>
+              <div class="zs-world-body">
+                <div>
+                  <p class="zs-world-meta">ZenScape No. 001 · Water</p>
+                  <h3 class="zs-world-title">Aqua</h3>
+                  <p class="zs-world-copy"><strong>1 Life On Purpose</strong> — a client portal this studio designed and built end to end. Tranquil, luminous, delivered complete. Its doors are closed to visitors now; the world stands as the record of the work.</p>
+                  <dl class="zs-world-facts">
+                    <div>
+                      <dt>Element</dt>
+                      <dd>Water — the first world</dd>
+                    </div>
+                    <div>
+                      <dt>Weather</dt>
+                      <dd>Tranquil, luminous</dd>
+                    </div>
+                    <div>
+                      <dt>Known For</dt>
+                      <dd>1 Life On Purpose client portal</dd>
+                    </div>
+                    <div>
+                      <dt>Status</dt>
+                      <dd>Delivered · Doors closed to visitors</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="zs-world-foot">
+                  <span class="zs-status-tag is-delivered">Delivered · ZenScape No. 001</span>
+                  <button class="zs-atmo-btn" type="button" data-zs-atmo="aqua" aria-pressed="false">Shift to Aqua Atmosphere</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02 · TOY -->
+            <article class="zs-world-card zs-world-toy is-reverse" id="world-toy" data-zs-world="toy">
+              <div class="zs-world-stage" data-zs-tilt>
+                <div class="zs-world-viewport">
+                  <span class="zs-world-badge">Future World · Element: Play</span>
+                  <div class="zs-toy-rings" aria-hidden="true">
+                    <span class="zs-toy-ring r1"></span>
+                    <span class="zs-toy-ring r2"></span>
+                  </div>
+                  <div class="zs-world-glyph" aria-hidden="true">✶</div>
+                  <span class="zs-world-coord">02 · TOY</span>
+                </div>
+              </div>
+              <div class="zs-world-body">
+                <div>
+                  <p class="zs-world-meta">Future World · Play</p>
+                  <h3 class="zs-world-title">Toy</h3>
+                  <p class="zs-world-copy">Wound up, bright, and built to be touched — a world that bounces back. Still in its box, for now.</p>
+                  <dl class="zs-world-facts">
+                    <div>
+                      <dt>Element</dt>
+                      <dd>Play</dd>
+                    </div>
+                    <div>
+                      <dt>Weather</dt>
+                      <dd>Wound up, bright, built to be touched</dd>
+                    </div>
+                    <div>
+                      <dt>Character</dt>
+                      <dd>A world that bounces back</dd>
+                    </div>
+                    <div>
+                      <dt>Status</dt>
+                      <dd>Sealed — still in its box, for now</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="zs-world-foot">
+                  <span class="zs-status-tag">Sealed · Future World</span>
+                  <button class="zs-atmo-btn" type="button" data-zs-atmo="toy" aria-pressed="false">Shift to Toy Atmosphere</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03 · TOON -->
+            <article class="zs-world-card zs-world-toon" id="world-toon" data-zs-world="toon">
+              <div class="zs-world-stage" data-zs-tilt>
+                <div class="zs-world-viewport">
+                  <span class="zs-world-badge">Future World · Element: Ink</span>
+                  <div class="zs-toon-ink" aria-hidden="true"></div>
+                  <div class="zs-world-glyph" aria-hidden="true">◐</div>
+                  <span class="zs-world-coord">03 · TOON</span>
+                </div>
+              </div>
+              <div class="zs-world-body">
+                <div>
+                  <p class="zs-world-meta">Future World · Ink</p>
+                  <h3 class="zs-world-title">Toon</h3>
+                  <p class="zs-world-copy">Ink, squash, and stretch — a world that moves like a cartoon and lands like a punchline. Drawn, not yet released.</p>
+                  <dl class="zs-world-facts">
+                    <div>
+                      <dt>Element</dt>
+                      <dd>Ink</dd>
+                    </div>
+                    <div>
+                      <dt>Weather</dt>
+                      <dd>Squash and stretch — moves like a cartoon</dd>
+                    </div>
+                    <div>
+                      <dt>Character</dt>
+                      <dd>Lands like a punchline</dd>
+                    </div>
+                    <div>
+                      <dt>Status</dt>
+                      <dd>Sealed — drawn, not yet released</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="zs-world-foot">
+                  <span class="zs-status-tag">Sealed · Future World</span>
+                  <button class="zs-atmo-btn" type="button" data-zs-atmo="toon" aria-pressed="false">Shift to Toon Atmosphere</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04 · REALITY -->
+            <article class="zs-world-card zs-world-reality is-reverse" id="world-reality" data-zs-world="reality">
+              <div class="zs-world-stage" data-zs-tilt>
+                <div class="zs-world-viewport">
+                  <span class="zs-world-badge">Future World · Element: Light</span>
+                  <div class="zs-reality-panes" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="zs-world-glyph" aria-hidden="true">◈</div>
+                  <span class="zs-world-coord">04 · REALITY</span>
+                </div>
+              </div>
+              <div class="zs-world-body">
+                <div>
+                  <p class="zs-world-meta">Future World · Light</p>
+                  <h3 class="zs-world-title">Reality</h3>
+                  <p class="zs-world-copy">The grounded one — real light, real rooms, no gimmick. Not yet open.</p>
+                  <dl class="zs-world-facts">
+                    <div>
+                      <dt>Element</dt>
+                      <dd>Light</dd>
+                    </div>
+                    <div>
+                      <dt>Weather</dt>
+                      <dd>Real light, real rooms</dd>
+                    </div>
+                    <div>
+                      <dt>Character</dt>
+                      <dd>The grounded one — no gimmick</dd>
+                    </div>
+                    <div>
+                      <dt>Status</dt>
+                      <dd>Sealed — not yet open</dd>
+                    </div>
+                  </dl>
+                </div>
+                <div class="zs-world-foot">
+                  <span class="zs-status-tag">Sealed · Future World</span>
+                  <button class="zs-atmo-btn" type="button" data-zs-atmo="reality" aria-pressed="false">Shift to Reality Atmosphere</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · THE FIFTH SEALED ENTRY (#sealed-door) — CARRIED OVER STRICTLY AS SEALED -->
+      <section class="zcs-experience zs-section zs-sealed-section" id="sealed-door" aria-labelledby="sealed-title">
+        <div class="zs-shell">
+          <article class="zs-sealed-monolith" data-zs-world="sealed" aria-label="Zeni Splitter — sealed door">
+            <div class="zs-sealed-chamber">
+              <div class="zs-sealed-plate" aria-hidden="true">
+                <span class="zs-sealed-plate-word">ZENI SPLITTER</span>
+                <span class="zs-sealed-plate-sub">Sealed Door · Element: Classified</span>
+              </div>
+            </div>
+            <div class="zs-sealed-copy">
+              <p class="zs-eyebrow">05 · Sealed Door · Element: Classified</p>
+              <h2 id="sealed-title">Zeni Splitter</h2>
+              <p>Arriving soon. What’s behind this door is not a no — it’s a <em>not yet</em>, and around here that’s practically a drumroll.</p>
+              <span class="zs-sealed-pill">Sealed</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4 · PUBLISHED WORK & EXTENSIBLE CREATIONS PATTERN (#published-work) -->
+      <section class="zcs-experience zs-section zs-published-section" id="published-work" aria-labelledby="published-title">
+        <div class="zs-shell">
+          <div class="zs-section-head">
+            <div>
+              <p class="zs-eyebrow">Authorship &amp; Original Creations</p>
+              <h2 class="zs-h2" id="published-title">Words in print. <em>Doors still closed.</em></h2>
+            </div>
+            <p class="zs-section-note">The studio's published authorship lives here alongside the worlds and inside the Founder portrait.</p>
+          </div>
+
+          <div class="zs-creations-grid" id="zs-creations-list">
+            <!-- Exhibit 01: Becoming Zenith (Authorship Presence) -->
+            <article class="zs-creation-card" id="becoming-zenith" data-creation-id="becoming-zenith">
+              <div>
+                <p class="zs-eyebrow">Published Work · Debut Novella</p>
+                <h3 class="zs-creation-title">Becoming Zenith</h3>
+                <p class="zs-creation-desc">Zenith’s self-published novella — before a brand or world takes visual shape, it begins as a story told with conviction.</p>
+                <div class="zs-creation-facts">
+                  <span><b>Author:</b> Zenith</span>
+                  <span><b>Format:</b> Self-Published Novella</span>
+                  <span><b>House Record:</b> ZenScapes &amp; Founder</span>
+                </div>
+              </div>
+              <div class="zs-creation-actions">
+                <a class="zs-btn-primary" data-zcs-magnetic href="founder.html#authorship">Read authorship in Founder <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <!-- Exhibit 02: ZEDUCED (Carried over strictly sealed) -->
+            <article class="zs-creation-card is-sealed-book" id="zeduced" data-creation-id="zeduced" aria-label="ZEDUCED — book two, sealed">
+              <div>
+                <div class="zs-curtain-seal" aria-hidden="true">
+                  <span class="zs-curtain-half is-left">ZED—</span>
+                  <span class="zs-curtain-seam"></span>
+                  <span class="zs-curtain-half is-right">—UCED</span>
+                </div>
+                <p class="zs-eyebrow">Sealed · Book Two</p>
+                <h3 class="zs-creation-title">ZEDUCED</h3>
+                <p class="zs-creation-desc">Coming. That’s all you get — some doors open when they’re ready, and this one is enjoying the suspense.</p>
+              </div>
+              <div class="zs-creation-actions">
+                <span class="zs-sealed-pill">Sealed · Book Two</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · ONWARD ROUTES -->
+      <section class="zcs-experience zs-section zs-onward-section" id="onward" aria-labelledby="onward-title">
+        <div class="zs-shell">
+          <p class="zs-eyebrow">Continue Through the Studio</p>
+          <h2 class="zs-h2" id="onward-title">Where the worlds <em>connect.</em></h2>
+
+          <div class="zs-onward-grid">
+            <a class="zs-route-card" href="work.html">
+              <div>
+                <span class="zs-route-num">01 · Work</span>
+                <h3>The Obsidian Gallery</h3>
+                <p>Selected studio productions, interactive demonstrations, and the credentials cabinet.</p>
+              </div>
+              <span class="zs-route-go">Enter Gallery →</span>
+            </a>
+
+            <a class="zs-route-card" href="studio.html#services">
+              <div>
+                <span class="zs-route-num">02 · Services</span>
+                <h3>The Creative Laboratory</h3>
+                <p>Six flat-fee creative disciplines — from websites and brand identities to interactive worlds.</p>
+              </div>
+              <span class="zs-route-go">Explore Services →</span>
+            </a>
+
+            <a class="zs-route-card" href="founder.html">
+              <div>
+                <span class="zs-route-num">03 · Founder</span>
+                <h3>The Living Portrait</h3>
+                <p>Meet Zenith — author, digital creator, worldbuilder, and founder of Zenith Creative Studios.</p>
+              </div>
+              <span class="zs-route-go">Meet the Founder →</span>
+            </a>
+
+            <a class="zs-route-card" href="door.html">
+              <div>
+                <span class="zs-route-num">04 · Client Door</span>
+                <h3>Start a Project</h3>
+                <p>Bring an idea, brand, or interactive experience to the studio and open a conversation.</p>
+              </div>
+              <span class="zs-route-go">Open Client Door →</span>
+            </a>
+          </div>
+
+          <footer class="zs-colophon">
+            <span>Zenith Creative Studios · Chattanooga, Tennessee · ZenScapes</span>
+            <a href="#top">Back to top ↑</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Contextual Return to Sky -->
+  <a class="zcs-return-sky" href="sky.html"><span aria-hidden="true">←</span> Return to Sky</a>
+
+  <!-- Shared Rebuilt Smoked-Glass Dock (ZenScapes marked current) -->
+  <nav class="zcs-dock" aria-label="Primary">
+    <a class="zcs-dock-home" href="index.html#top" aria-label="Home — Zenith Creative Studios">
+      <img src="assets/mark.svg" width="26" height="26" alt="" />
+    </a>
+    <span class="zcs-dock-sep" aria-hidden="true"></span>
+    <ul class="zcs-dock-track">
+      <li><a class="zcs-dock-link" href="work.html"><span class="zcs-dock-glyph" aria-hidden="true">✧</span><span>Work</span></a></li>
+      <li><a class="zcs-dock-link" href="studio.html#services"><span class="zcs-dock-glyph" aria-hidden="true">✦</span><span>Services</span></a></li>
+      <li><a class="zcs-dock-link" href="founder.html"><span class="zcs-dock-glyph" aria-hidden="true">✱</span><span>Founder</span></a></li>
+      <li><a class="zcs-dock-link" href="worlds.html#worlds" aria-current="page" data-zcs-page="true"><span class="zcs-dock-glyph" aria-hidden="true">≋</span><span>ZenScapes</span></a></li>
+      <li><a class="zcs-dock-link" href="door.html"><span class="zcs-dock-glyph" aria-hidden="true">⌂</span><span>Client Door</span></a></li>
+      <li class="zcs-dock-indicator" aria-hidden="true"></li>
+    </ul>
+  </nav>
 
 <script>
-(function(){
-  "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* AQUA — a ripple under the pointer (transform/opacity only) */
-  var aqua = document.querySelector(".fx-aqua");
-  if (aqua && !reduced){
-    var visual = aqua.querySelector(".world-visual");
-    if (visual){
-      visual.addEventListener("pointermove", function(e){
-        if (e.pointerType === "touch") return;
-        var now = performance.now();
-        if (visual._lastRipple && now - visual._lastRipple < 140) return;
-        visual._lastRipple = now;
-        var r = visual.getBoundingClientRect();
-        var s = document.createElement("span");
-        s.className = "ripple";
-        s.style.width = "46px"; s.style.height = "46px";
-        s.style.left = (e.clientX - r.left) + "px";
-        s.style.top = (e.clientY - r.top) + "px";
-        visual.appendChild(s);
-        s.addEventListener("animationend", function(){ s.remove(); });
-      });
+(() => {
+  'use strict';
+
+  /* Reusable exhibit catalog schema for future confirmed creations, storefronts & platforms */
+  window.ZCS_ZENSCAPES = {
+    worlds: [
+      { id: 'aqua',    number: '01', name: 'Aqua',    element: 'Water', state: 'delivered', anchor: '#world-aqua' },
+      { id: 'toy',     number: '02', name: 'Toy',     element: 'Play',  state: 'sealed-future', anchor: '#world-toy' },
+      { id: 'toon',    number: '03', name: 'Toon',    element: 'Ink',   state: 'sealed-future', anchor: '#world-toon' },
+      { id: 'reality', number: '04', name: 'Reality', element: 'Light', state: 'sealed-future', anchor: '#world-reality' },
+      { id: 'sealed',  number: '05', name: 'Zeni Splitter', element: 'Classified', state: 'sealed', anchor: '#sealed-door' }
+    ],
+    creations: [
+      {
+        id: 'becoming-zenith',
+        category: 'Published Work · Debut Novella',
+        title: 'Becoming Zenith',
+        description: 'Self-published novella by Zenith.',
+        route: 'founder.html#authorship',
+        routeLabel: 'Read authorship in Founder',
+        externalLinks: []
+      },
+      {
+        id: 'zeduced',
+        category: 'Sealed · Book Two',
+        title: 'ZEDUCED',
+        description: 'Coming. That’s all you get — some doors open when they’re ready, and this one is enjoying the suspense.',
+        route: null,
+        routeLabel: null,
+        externalLinks: []
+      }
+    ]
+  };
+
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  const ATMO_LABELS = {
+    multiverse: 'Iridescent Multiverse',
+    aqua: 'Aqua · Water',
+    toy: 'Toy · Play',
+    toon: 'Toon · Ink',
+    reality: 'Reality · Light',
+    sealed: 'Zeni Splitter · Sealed'
+  };
+
+  const readout = document.getElementById('zs-atmo-readout');
+  const atmoBtns = Array.from(document.querySelectorAll('[data-zs-atmo]'));
+  const resetBtn = document.querySelector('[data-zs-atmo-reset]');
+  const jumpPills = Array.from(document.querySelectorAll('[data-zs-jump]'));
+  const worldCards = Array.from(document.querySelectorAll('[data-zs-world]'));
+
+  function setAtmosphere(key) {
+    const valid = ATMO_LABELS[key] ? key : 'multiverse';
+    document.body.setAttribute('data-world-atmo', valid);
+    if (readout) {
+      readout.innerHTML = 'Atmosphere: <b>' + ATMO_LABELS[valid] + '</b>';
     }
+    atmoBtns.forEach(btn => {
+      const on = btn.getAttribute('data-zs-atmo') === valid;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (resetBtn) {
+      const isDefault = valid === 'multiverse';
+      resetBtn.setAttribute('aria-pressed', isDefault ? 'true' : 'false');
+      resetBtn.classList.toggle('is-active', isDefault);
+    }
+    jumpPills.forEach(pill => {
+      pill.classList.toggle('is-active', pill.getAttribute('data-zs-jump') === valid);
+    });
+    worldCards.forEach(card => {
+      card.classList.toggle('is-focused-atmo', card.getAttribute('data-zs-world') === valid);
+    });
   }
-  /* signatures breathe only while their world is on screen */
-  var sigs = document.querySelectorAll(".fx-aqua, .fx-reality");
-  if ("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ en.target.classList.toggle("fx-on", en.isIntersecting); });
-    }, {threshold: 0.15});
-    sigs.forEach(function(el){ io.observe(el); });
-  } else {
-    sigs.forEach(function(el){ el.classList.add("fx-on"); });
+
+  atmoBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-zs-atmo');
+      const current = document.body.getAttribute('data-world-atmo');
+      setAtmosphere(current === target ? 'multiverse' : target);
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => setAtmosphere('multiverse'));
+  }
+
+  jumpPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const key = pill.getAttribute('data-zs-jump');
+      if (key) setAtmosphere(key);
+    });
+  });
+
+  /* Selective Parallax on Threshold Portal ONLY (disabled under reduced motion & touch) */
+  const portalFrame = document.getElementById('zs-portal-parallax');
+  if (portalFrame) {
+    const portalImg = portalFrame.querySelector('.zs-portal-img');
+    const resetPortal = () => {
+      if (!portalImg) return;
+      portalImg.style.setProperty('--zs-px', '0px');
+      portalImg.style.setProperty('--zs-py', '0px');
+    };
+    portalFrame.addEventListener('pointermove', e => {
+      if (motionQuery.matches || !finePointer.matches || e.pointerType !== 'mouse' || !portalImg) {
+        return resetPortal();
+      }
+      const r = portalFrame.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      portalImg.style.setProperty('--zs-px', (-nx * 14).toFixed(2) + 'px');
+      portalImg.style.setProperty('--zs-py', (-ny * 14).toFixed(2) + 'px');
+    });
+    portalFrame.addEventListener('pointerleave', resetPortal);
+    motionQuery.addEventListener?.('change', resetPortal);
+  }
+
+  /* Dimensional Preview Tilt on World Stages (capped +/-3.5deg; single dominant effect) */
+  document.querySelectorAll('[data-zs-tilt]').forEach(stage => {
+    const viewport = stage.querySelector('.zs-world-viewport');
+    if (!viewport) return;
+    const resetTilt = () => {
+      viewport.style.setProperty('--zs-rx', '0deg');
+      viewport.style.setProperty('--zs-ry', '0deg');
+    };
+    stage.addEventListener('pointermove', e => {
+      if (motionQuery.matches || !finePointer.matches || e.pointerType !== 'mouse') return resetTilt();
+      const r = stage.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      viewport.style.setProperty('--zs-rx', (-ny * 7).toFixed(2) + 'deg');
+      viewport.style.setProperty('--zs-ry', (nx * 7).toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', resetTilt);
+    motionQuery.addEventListener?.('change', resetTilt);
+  });
+
+  /* Aqua Pointer Ripple (single elemental water response, skipped on touch & reduced motion) */
+  const aquaViewport = document.getElementById('zs-aqua-viewport');
+  if (aquaViewport) {
+    let lastRipple = 0;
+    aquaViewport.addEventListener('pointermove', e => {
+      if (motionQuery.matches || e.pointerType === 'touch') return;
+      const now = performance.now();
+      if (now - lastRipple < 180) return;
+      lastRipple = now;
+      const r = aquaViewport.getBoundingClientRect();
+      const ring = document.createElement('span');
+      ring.className = 'zs-aqua-ripple';
+      ring.style.left = (e.clientX - r.left) + 'px';
+      ring.style.top = (e.clientY - r.top) + 'px';
+      aquaViewport.appendChild(ring);
+      ring.addEventListener('animationend', () => ring.remove(), { once: true });
+    });
   }
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "930ae9e5196149d0a5ef3515177a7cdc"}'></script><!-- End Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "930ae9e5196149d0a5ef3515177a7cdc"}'></script>
 </body>
 </html>

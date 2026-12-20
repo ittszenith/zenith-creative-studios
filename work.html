@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="assets/favicon-emblem.png" type="image/png" />
+<title>Work — The Obsidian Gallery | Zenith Creative Studios</title>
+<meta name="description" content="The Obsidian Gallery — curated exhibits, interactive demonstrations, UX case studies, studio process, and fourteen issuer-verifiable certificates of completion by Zenith Creative Studios." />
+<meta name="theme-color" content="#0b0b13" />
+<link rel="stylesheet" href="studio-system.css" />
+<style>
+  /* ============================================================
+     THE OBSIDIAN GALLERY (work.html)
+     Material identity: Mastery / Obsidian + Champagne detailing.
+     Shared design tokens, scoped local fonts & .zcs-dock come
+     from studio-system.css.
+     ============================================================ */
+  :root {
+    --og-bg: #0b0b13;
+    --og-stone: #12121d;
+    --og-stone-hi: #181827;
+    --og-ink: #f4f2ee;
+    --og-muted: #c8c5d1;
+    --og-dim: #9894a8;
+    --og-gold: #f3d7b6;
+    --og-gold-dim: rgba(243, 215, 182, .34);
+    --og-line: rgba(243, 215, 182, .18);
+    --og-line-soft: rgba(243, 215, 182, .10);
+    --og-blue: #7b8cde;
+    --og-rose: #d59a84;
+    --og-violet: #4d4bb7;
+    --og-serif: "ZCS Cormorant Garamond", "Cormorant Garamond", Georgia, serif;
+    --og-sans: "ZCS Jost", "Jost", system-ui, sans-serif;
+    --og-ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(920px 520px at 82% -4%, rgba(77, 75, 183, .16), transparent 62%),
+      radial-gradient(760px 480px at 8% 24%, rgba(243, 215, 182, .05), transparent 60%),
+      linear-gradient(180deg, #090910 0%, #0d0d17 48%, #090910 100%);
+    color: var(--og-ink);
+    font-family: var(--og-sans);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button { font: inherit; }
+  :focus-visible { outline: 3px solid var(--og-blue); outline-offset: 4px; }
+
+  .og-skip {
+    position: fixed; left: 16px; top: 12px; z-index: 120;
+    padding: 10px 16px; border-radius: 999px;
+    background: var(--og-gold); color: #101019;
+    font-weight: 600; font-size: .82rem; text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .og-skip:focus { transform: none; }
+
+  /* Top Exhibition Rail — direct access to every exhibit */
+  .og-header {
+    position: sticky; top: 0; z-index: 40;
+    border-bottom: 1px solid var(--og-line-soft);
+    background: rgba(11, 11, 19, .82);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .og-header-inner {
+    max-width: 1320px; margin-inline: auto;
+    padding: 12px clamp(20px, 4.5vw, 72px);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .og-brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .og-brand img { width: 26px; height: 26px; }
+  .og-brand-text {
+    font-size: .72rem; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--og-gold); font-weight: 600;
+  }
+  .og-rail-nav {
+    display: flex; align-items: center; gap: clamp(10px, 2vw, 24px);
+    flex-wrap: wrap;
+  }
+  .og-rail-nav a {
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--og-muted); text-decoration: none;
+    min-height: 36px; display: inline-flex; align-items: center;
+    transition: color .2s ease;
+  }
+  .og-rail-nav a:hover { color: var(--og-gold); }
+
+  .og-shell {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4.5vw, 72px);
+  }
+  .og-eyebrow {
+    margin: 0 0 .75rem;
+    font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--og-gold); font-weight: 600;
+  }
+  .og-display {
+    margin: 0;
+    font: 400 clamp(2.6rem, 5.8vw, 5.2rem)/.98 var(--og-serif);
+    letter-spacing: -.045em;
+  }
+  .og-display em { font-style: italic; color: var(--og-gold); }
+  .og-section-title {
+    margin: 0 0 .75rem;
+    font: 400 clamp(2.1rem, 4.2vw, 3.6rem)/1.02 var(--og-serif);
+    letter-spacing: -.035em;
+  }
+  .og-section-title em { font-style: italic; color: var(--og-gold); }
+  .og-lede {
+    margin: 0; max-width: 54ch;
+    color: var(--og-muted);
+    font-size: clamp(.98rem, 1.25vw, 1.12rem);
+    line-height: 1.65;
+  }
+
+  .og-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 11px 22px; border-radius: 999px;
+    border: 1px solid var(--og-gold);
+    background: var(--og-gold); color: #101019;
+    font-weight: 600; font-size: .88rem; text-decoration: none; cursor: pointer;
+    transform: translate(var(--zcs-x, 0px), var(--zcs-y, 0px));
+    transition: transform .36s var(--og-ease), background .22s ease, border-color .22s ease, color .22s ease;
+  }
+  .og-btn:hover { background: #fff; border-color: #fff; }
+  .og-btn-ghost {
+    background: rgba(18, 18, 29, .72);
+    color: var(--og-gold);
+    border-color: var(--og-gold-dim);
+  }
+  .og-btn-ghost:hover {
+    background: rgba(243, 215, 182, .12);
+    border-color: var(--og-gold);
+    color: #fff;
+  }
+
+  /* ============================================================
+     1 · OPENING EXHIBIT — ORBIT STUDIO IN THE SPOTLIGHT
+     ============================================================ */
+  .og-opening {
+    padding: clamp(36px, 5.5vw, 72px) 0 clamp(48px, 6.5vw, 88px);
+    border-bottom: 1px solid var(--og-line-soft);
+  }
+  .og-opening-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: clamp(28px, 4.5vw, 64px);
+    align-items: center;
+  }
+  .og-opening-copy .og-lede { margin-top: 1.25rem; }
+  .og-disclosure {
+    margin: 1.25rem 0 1.6rem;
+    padding: 12px 16px;
+    border-left: 2px solid var(--og-gold-dim);
+    background: rgba(243, 215, 182, .04);
+    border-radius: 0 10px 10px 0;
+    color: var(--og-muted);
+    font-size: .86rem;
+    line-height: 1.55;
+    max-width: 50ch;
+  }
+  .og-disclosure strong { color: var(--og-gold); font-weight: 600; }
+  .og-opening-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+  }
+  .og-text-link {
+    color: var(--og-gold); text-underline-offset: 5px;
+    min-height: 44px; display: inline-flex; align-items: center; gap: 6px;
+    font-size: .9rem;
+  }
+  .og-text-link:hover { color: #fff; }
+
+  /* On-Demand Exhibition Stage (no auto-loaded iframe) */
+  .og-stage {
+    position: relative;
+    border-radius: 22px;
+    border: 1px solid var(--og-line);
+    background:
+      radial-gradient(70% 65% at 62% 38%, rgba(77, 75, 183, .22), transparent 68%),
+      linear-gradient(165deg, #161824 0%, #0d0e16 74%);
+    box-shadow: 0 36px 84px rgba(2, 4, 14, .68), inset 0 1px 0 rgba(243, 215, 182, .20);
+    overflow: hidden;
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+  }
+  .og-stage-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--og-line-soft);
+    background: rgba(11, 11, 19, .78);
+    font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--og-muted);
+  }
+  .og-stage-bar strong { color: var(--og-gold); font-weight: 600; }
+  .og-stage-unload {
+    appearance: none; background: transparent; color: var(--og-gold);
+    border: 1px solid var(--og-gold-dim); border-radius: 999px;
+    padding: 5px 12px; min-height: 32px; cursor: pointer;
+    font-size: .66rem; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .og-stage-unload:hover { background: var(--og-gold); color: #101019; }
+  .og-stage-unload[hidden] { display: none; }
+
+  .og-stage-poster {
+    position: relative;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 4vw, 44px);
+    min-height: 392px;
+    isolation: isolate;
+  }
+  .og-stage-poster[hidden] { display: none; }
+  .og-orbit-art {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: .68; pointer-events: none; z-index: 0;
+  }
+  .og-stage-plaque {
+    position: relative; z-index: 2;
+    max-width: 390px;
+    text-align: center;
+    padding: 24px 26px;
+    border-radius: 18px;
+    border: 1px solid rgba(243, 215, 182, .24);
+    background: rgba(12, 13, 22, .84);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  }
+  .og-stage-plaque p {
+    margin: .5rem 0 1.25rem;
+    font-size: .88rem; color: var(--og-muted); line-height: 1.55;
+  }
+  .og-stage-plaque h2 {
+    margin: 0; font: 400 1.7rem/1.1 var(--og-serif); color: #fff;
+  }
+  .og-stage-frame-wrap {
+    flex: 1;
+    display: flex;
+    min-height: 520px;
+    background: #f6f6ef;
+  }
+  .og-stage-frame-wrap[hidden] { display: none; }
+  .og-stage-frame-wrap iframe {
+    width: 100%; height: 520px; border: 0; display: block;
+  }
+
+  /* ============================================================
+     2 · SELECTED WORK — EDITORIAL EXHIBITS (REUSABLE SCHEMA)
+     Magnetic + dimensional tilt on preview; spotlight on hover;
+     fluid editorial expansion for case-study detail.
+     ============================================================ */
+  .og-selected {
+    padding: clamp(56px, 7.5vw, 108px) 0;
+    border-bottom: 1px solid var(--og-line-soft);
+  }
+  .og-section-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: flex-end; gap: 16px 36px;
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+  .og-exhibits {
+    display: grid;
+    gap: clamp(24px, 3.6vw, 40px);
+  }
+  .og-exhibit {
+    position: relative;
+    border-radius: 24px;
+    border: 1px solid var(--og-line);
+    background:
+      radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 30%), rgba(243, 215, 182, var(--spot-o, .06)), transparent 64%),
+      linear-gradient(162deg, var(--og-stone-hi) 0%, var(--og-stone) 62%, #0e0e18 100%);
+    box-shadow: 0 28px 70px rgba(3, 4, 12, .56), inset 0 1px 0 rgba(243, 215, 182, .16);
+    overflow: hidden;
+    transition: border-color .35s ease;
+    --spot-o: .06;
+  }
+  .og-exhibit[data-spotlight="true"] {
+    --spot-o: .14;
+    border-color: rgba(243, 215, 182, .38);
+  }
+  .og-exhibit-main {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: clamp(20px, 3.5vw, 48px);
+    padding: clamp(20px, 3vw, 36px);
+    align-items: center;
+  }
+  .og-exhibit:nth-child(even) .og-exhibit-main {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  }
+  .og-exhibit:nth-child(even) .og-exhibit-media { order: 2; }
+
+  /* Preview surface: magnetic response + bounded dimensional tilt */
+  .og-exhibit-media {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: 1px solid rgba(243, 215, 182, .22);
+    background: #14171c;
+    transform: perspective(900px) translate3d(var(--ex-mx, 0px), var(--ex-my, 0px), 0) rotateX(var(--ex-rx, 0deg)) rotateY(var(--ex-ry, 0deg));
+    transition: transform .4s var(--og-ease), border-color .3s ease;
+    isolation: isolate;
+  }
+  .og-exhibit-media img,
+  .og-exhibit-media svg {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+  }
+  .og-exhibit-media::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(145deg, rgba(243, 215, 182, .12), transparent 42%, rgba(11, 11, 19, .38) 100%);
+  }
+
+  .og-exhibit-body { min-width: 0; }
+  .og-exhibit-cat {
+    margin: 0 0 .5rem;
+    font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--og-gold); font-weight: 600;
+  }
+  .og-exhibit-title {
+    margin: 0 0 .75rem;
+    font: 400 clamp(1.9rem, 3vw, 2.75rem)/1.06 var(--og-serif);
+    color: #fff;
+  }
+  .og-exhibit-desc {
+    margin: 0 0 1.15rem;
+    color: var(--og-muted);
+    font-size: .96rem;
+    line-height: 1.65;
+    max-width: 54ch;
+  }
+  .og-tech-list {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    list-style: none; margin: 0 0 1.35rem; padding: 0;
+  }
+  .og-tech-list li {
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--og-line);
+    background: rgba(243, 215, 182, .05);
+    font-size: .72rem; letter-spacing: .06em; color: var(--og-muted);
+  }
+  .og-exhibit-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+  }
+  .og-expand-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 10px 18px; border-radius: 999px;
+    border: 1px solid var(--og-gold-dim);
+    background: rgba(243, 215, 182, .06);
+    color: var(--og-gold); font-weight: 500; font-size: .84rem;
+    cursor: pointer; transition: background .22s ease, border-color .22s ease, color .22s ease;
+  }
+  .og-expand-btn:hover { background: rgba(243, 215, 182, .14); border-color: var(--og-gold); color: #fff; }
+  .og-expand-btn .og-chev {
+    display: inline-block;
+    transition: transform .3s var(--og-ease);
+  }
+  .og-expand-btn[aria-expanded="true"] .og-chev { transform: rotate(180deg); }
+
+  /* Fluid editorial case-study detail expansion */
+  .og-detail-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .44s var(--og-ease), opacity .32s ease;
+  }
+  .og-detail-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .og-detail-clip { overflow: hidden; }
+  .og-detail-inner {
+    padding: 0 clamp(20px, 3vw, 36px) clamp(24px, 3.2vw, 38px);
+    border-top: 1px solid var(--og-line-soft);
+    padding-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+  }
+  .og-detail-block h4 {
+    margin: 0 0 .45rem;
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--og-gold); font-weight: 600;
+  }
+  .og-detail-block p {
+    margin: 0; color: var(--og-muted); font-size: .9rem; line-height: 1.62;
+  }
+  .og-detail-note {
+    grid-column: 1 / -1;
+    padding: 12px 16px; border-radius: 10px;
+    background: rgba(123, 140, 222, .08);
+    border: 1px solid rgba(123, 140, 222, .22);
+    font-size: .84rem; color: var(--og-muted);
+  }
+
+  /* ============================================================
+     3 · THE CREATIVE PROCESS
+     ============================================================ */
+  .og-process {
+    padding: clamp(56px, 7.5vw, 108px) 0;
+    border-bottom: 1px solid var(--og-line-soft);
+  }
+  .og-process-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: clamp(24px, 3.5vw, 40px);
+    list-style: none; padding: 0;
+  }
+  .og-process-step {
+    padding: 22px 20px;
+    border-radius: 18px;
+    border: 1px solid var(--og-line-soft);
+    background: linear-gradient(170deg, rgba(24, 24, 39, .78), rgba(14, 14, 23, .92));
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .og-step-num {
+    font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--og-gold); font-weight: 600;
+  }
+  .og-process-step h3 {
+    margin: 0; font: 400 1.45rem/1.1 var(--og-serif); color: #fff;
+  }
+  .og-process-step p {
+    margin: 0; font-size: .86rem; line-height: 1.58; color: var(--og-muted);
+  }
+
+  /* ============================================================
+     4 · THE CABINET — MIGRATED 14-CERTIFICATE CREDENTIALS EXHIBIT
+     Preserves doors, shelves, lightbox + directional metallic sheen
+     ============================================================ */
+  .cabinet-section {
+    padding: clamp(56px, 8vw, 108px) 0;
+    border-bottom: 1px solid var(--og-line-soft);
+  }
+  .cabinet-head { text-align: center; max-width: 740px; margin: 0 auto clamp(28px, 4.5vw, 48px); }
+  .cabinet-head .og-lede { margin-inline: auto; }
+  .cabinet-stats {
+    display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; margin-top: 1.5rem;
+  }
+  .cabinet-stats span {
+    font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--og-muted);
+    border: 1px solid var(--og-line); border-radius: 999px;
+    padding: .5rem 1rem; background: rgba(18, 18, 29, .65);
+  }
+  .cabinet-stats b { color: var(--og-gold); font-weight: 600; }
+  .cabinet-scene { perspective: 1900px; perspective-origin: 50% 38%; max-width: 1180px; margin: 0 auto; }
+  .cabinet {
+    position: relative; border-radius: 18px; padding: 0;
+    background: linear-gradient(165deg, #191a28 0%, #0e0f18 40%, #090911 100%);
+    box-shadow: 0 60px 120px rgba(0, 0, 0, .65), 0 24px 50px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(243, 215, 182, .14);
+    transform-style: preserve-3d;
+  }
+  .cabinet::before {
+    content: ""; position: absolute; top: -16px; left: 3%; right: 3%; height: 26px;
+    border-radius: 12px 12px 4px 4px;
+    background: linear-gradient(180deg, #25263a, #121320 70%);
+    box-shadow: inset 0 1px 0 rgba(243, 215, 182, .2), 0 6px 18px rgba(0, 0, 0, .5);
+  }
+  .cabinet::after {
+    content: ""; position: absolute; bottom: -18px; left: 2%; right: 2%; height: 26px;
+    border-radius: 4px 4px 12px 12px;
+    background: linear-gradient(180deg, #121320, #080810);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 22px 40px rgba(0, 0, 0, .55);
+  }
+  .cabinet-crown-label {
+    position: relative; z-index: 6; text-align: center; padding: 1.3rem 1rem .4rem; margin: 0;
+    font-size: .68rem; letter-spacing: .42em; text-transform: uppercase; color: var(--og-gold-dim);
+  }
+  .cabinet-interior {
+    position: relative; margin: 10px 14px 16px; border-radius: 10px; overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(243, 215, 182, .15), transparent 55%),
+      linear-gradient(180deg, #151624 0%, #0d0e19 60%, #090912 100%);
+    box-shadow: inset 0 0 0 1px rgba(243, 215, 182, .08), inset 0 24px 60px rgba(0, 0, 0, .65), inset 0 -18px 44px rgba(0, 0, 0, .6);
+    padding: clamp(1rem, 2.6vw, 2rem) clamp(.8rem, 2.4vw, 1.9rem) clamp(1.1rem, 2.4vw, 1.8rem);
+  }
+  .cabinet .warmth {
+    position: absolute; inset: 0; pointer-events: none; opacity: .35; transition: opacity 1.4s ease;
+    background: radial-gradient(90% 70% at 50% 8%, rgba(243, 215, 182, .30), rgba(213, 154, 132, .08) 45%, transparent 72%);
+  }
+  .cabinet.open .warmth { opacity: 1; }
+  .cabinet .lightbar {
+    position: absolute; top: 10px; left: 12%; right: 12%; height: 5px; border-radius: 99px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, #f3d7b6, #fff3dd, #f3d7b6, transparent);
+    filter: blur(2px); opacity: .35; transition: opacity 1.4s ease;
+  }
+  .cabinet.open .lightbar { opacity: .95; }
+  .shelf { position: relative; padding: 0 0 clamp(.9rem, 1.8vw, 1.3rem); margin-bottom: clamp(.9rem, 1.8vw, 1.3rem); }
+  .shelf:last-child { margin-bottom: 0; }
+  .shelf-frames { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.55rem, 1.5vw, 1.1rem); align-items: end; position: relative; z-index: 2; }
+  .shelf.shelf-4 .shelf-frames { grid-template-columns: repeat(4, 1fr); max-width: 82%; margin-inline: auto; width: 100%; }
+  .shelf-board {
+    position: absolute; left: -6px; right: -6px; bottom: 0; height: 12px; border-radius: 3px; z-index: 1;
+    background: linear-gradient(180deg, rgba(243, 215, 182, .26), rgba(150, 160, 200, .10) 45%, rgba(10, 10, 18, .92));
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 244, 224, .32);
+  }
+  .shelf-board::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; background: linear-gradient(180deg, rgba(0, 0, 0, .4), transparent); }
+
+  /* Certificate frame + directional metallic sheen */
+  .frame {
+    position: relative; overflow: hidden;
+    appearance: none; border: 0;
+    background: linear-gradient(160deg, #281f13, #130e08 60%, #1c150c);
+    padding: 6px; border-radius: 4px; cursor: pointer; text-align: center; width: 100%;
+    box-shadow: 0 14px 26px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(243, 215, 182, .30), inset 0 1px 0 rgba(255, 255, 255, .14);
+    transition: transform .42s var(--og-ease), box-shadow .42s ease;
+    font-family: var(--og-sans);
+  }
+  .frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(118deg, transparent 22%, rgba(255, 243, 221, .28) 48%, rgba(243, 215, 182, .12) 56%, transparent 74%);
+    background-size: 230% 100%; background-position: 135% 0;
+    transition: background-position .65s var(--og-ease);
+  }
+  .cabinet.open .frame:hover::after,
+  .cabinet.open .frame:focus-visible::after { background-position: -35% 0; }
+  .frame .mat {
+    display: block; background: linear-gradient(180deg, #f7f2e6, #efe7d5); padding: 6px; border-radius: 2px;
+    box-shadow: inset 0 0 0 1px rgba(120, 90, 40, .25), inset 0 2px 8px rgba(90, 70, 30, .18);
+  }
+  .frame img { width: 100%; aspect-ratio: 960 / 740; object-fit: cover; border-radius: 1px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
+  .frame .plaque {
+    display: block; margin-top: 6px; padding: .34rem .3rem .3rem; border-radius: 2px;
+    background: linear-gradient(180deg, #3a2d18, #2a2011); color: #f3d7b6;
+    font-size: .56rem; letter-spacing: .1em; text-transform: uppercase; line-height: 1.45;
+    box-shadow: inset 0 1px 0 rgba(255, 235, 190, .35), inset 0 0 0 1px rgba(0, 0, 0, .4);
+  }
+  .cabinet.open .frame:hover,
+  .cabinet.open .frame:focus-visible {
+    transform: translateY(-7px) scale(1.03);
+    box-shadow: 0 28px 42px rgba(0, 0, 0, .65), 0 0 0 1px rgba(243, 215, 182, .52), 0 0 32px rgba(243, 215, 182, .16);
+    z-index: 3;
+  }
+  .door {
+    position: absolute; top: 58px; bottom: 10px; width: calc(50% - 8px); z-index: 8; border-radius: 12px;
+    background: linear-gradient(170deg, #1b1d30, #0d0e1a 65%, #0e101f);
+    box-shadow: inset 0 0 0 1px rgba(243, 215, 182, .12), inset 0 1px 0 rgba(255, 255, 255, .14), 0 24px 50px rgba(0, 0, 0, .5);
+    transition: transform 1.5s cubic-bezier(.25, .85, .25, 1), opacity .45s ease 1.05s;
+    cursor: pointer;
+  }
+  .door-left { left: 8px; transform-origin: left center; }
+  .door-right { right: 8px; transform-origin: right center; }
+  .cabinet.open .door-left { transform: rotateY(-114deg); }
+  .cabinet.open .door-right { transform: rotateY(114deg); }
+  .cabinet.open .door { pointer-events: none; }
+  .door .glass {
+    position: absolute; inset: 16px; border-radius: 7px; overflow: hidden;
+    background: linear-gradient(118deg, rgba(255, 255, 255, .15) 0%, rgba(255, 255, 255, .04) 34%, rgba(123, 140, 222, .07) 55%, rgba(255, 255, 255, .09) 100%);
+    box-shadow: inset 0 0 0 1px rgba(243, 215, 182, .18), inset 0 0 42px rgba(190, 210, 255, .06);
+    -webkit-backdrop-filter: blur(1.5px) brightness(1.05);
+    backdrop-filter: blur(1.5px) brightness(1.05);
+  }
+  .door .handle {
+    position: absolute; top: 50%; width: 7px; height: 110px; transform: translateY(-50%); border-radius: 99px;
+    background: linear-gradient(180deg, #f6e2ac, #c9a45c 55%, #96762f);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .7);
+  }
+  .door-left .handle { right: 12px; }
+  .door-right .handle { left: 12px; }
+  .door .door-word {
+    position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; z-index: 2;
+    font-family: var(--og-serif); font-style: italic; font-size: clamp(.95rem, 1.8vw, 1.25rem);
+    color: rgba(255, 255, 255, .84); text-shadow: 0 2px 14px rgba(0, 0, 0, .6); padding: 0 2.2rem;
+  }
+  .cabinet-controls {
+    display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 2.4rem; flex-wrap: wrap;
+  }
+  .cabinet-status { color: var(--og-dim); font-size: .86rem; margin: 0; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; padding: 1.2rem;
+    background: rgba(8, 8, 16, .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .lightbox.show { display: flex; }
+  .lightbox-card {
+    width: min(880px, 100%); max-height: 92svh; overflow: auto; border-radius: 18px;
+    padding: clamp(1rem, 3vw, 1.8rem);
+    background: linear-gradient(170deg, #181928, #0d0e18);
+    border: 1px solid var(--og-line);
+    box-shadow: 0 50px 110px rgba(0, 0, 0, .75);
+  }
+  .lightbox-card .big-frame { background: linear-gradient(160deg, #281f13, #130e08); padding: 9px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(243, 215, 182, .3); }
+  .lightbox-card .big-frame .mat { background: linear-gradient(180deg, #f8f3e7, #efe7d5); padding: 9px; }
+  .lightbox-card img { width: 100%; height: auto; }
+  .lightbox-meta { display: flex; gap: 1rem; align-items: flex-start; justify-content: space-between; margin-top: 1.2rem; flex-wrap: wrap; }
+  .lightbox-meta h3 { font-family: var(--og-serif); font-weight: 500; font-size: 1.65rem; margin: 0 0 .3rem; line-height: 1.15; }
+  .lightbox-meta p { margin: 0; color: var(--og-muted); font-size: .88rem; }
+  .lightbox-close {
+    position: absolute; top: 16px; right: 16px; width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgba(243, 215, 182, .35); background: rgba(16, 16, 26, .82); color: #fff; font-size: 1.15rem; line-height: 1;
+  }
+
+  /* ============================================================
+     5 · THE INVITATION — CLOSING ROUTE TO SERVICES & CLIENT DOOR
+     ============================================================ */
+  .og-invitation {
+    padding: clamp(56px, 8vw, 108px) 0 calc(clamp(56px, 8vw, 108px) + var(--zcs-dock-occupied, 86px));
+  }
+  .og-invite-card {
+    position: relative;
+    border-radius: 26px;
+    padding: clamp(32px, 5.5vw, 68px);
+    border: 1px solid var(--og-line);
+    background:
+      radial-gradient(60% 80% at 85% 20%, rgba(77, 75, 183, .22), transparent 65%),
+      radial-gradient(50% 60% at 15% 85%, rgba(243, 215, 182, .08), transparent 62%),
+      linear-gradient(165deg, #171726 0%, #0e0e18 76%);
+    box-shadow: 0 34px 80px rgba(2, 4, 14, .62), inset 0 1px 0 rgba(243, 215, 182, .22);
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) auto;
+    gap: 24px 40px;
+    align-items: center;
+  }
+  .og-invite-actions {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 1080px) {
+    .og-process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .og-opening-grid,
+    .og-exhibit-main,
+    .og-exhibit:nth-child(even) .og-exhibit-main,
+    .og-invite-card {
+      grid-template-columns: 1fr;
+    }
+    .og-exhibit:nth-child(even) .og-exhibit-media { order: 0; }
+    .og-detail-inner { grid-template-columns: 1fr; }
+    .shelf-frames,
+    .shelf.shelf-4 .shelf-frames { grid-template-columns: repeat(3, 1fr); max-width: 100%; }
+  }
+  @media (max-width: 640px) {
+    .og-header { position: static; }
+    .og-header-inner { padding: 10px 18px; gap: 8px; }
+    .og-rail-nav { gap: 4px 12px; }
+    .og-rail-nav a { min-height: 36px; font-size: .66rem; }
+    .og-process-grid { grid-template-columns: 1fr; }
+    .og-stage { min-height: 360px; }
+    .og-stage-poster { min-height: 320px; }
+    .og-stage-frame-wrap iframe { height: 480px; }
+    .shelf-frames,
+    .shelf.shelf-4 .shelf-frames { grid-template-columns: repeat(2, 1fr); }
+    .door .glass { inset: 10px; }
+    .door .handle { height: 74px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .og-btn, .og-exhibit, .og-exhibit-media, .og-detail-panel, .og-expand-btn .og-chev,
+    .frame, .frame::after, .door, .cabinet .warmth, .cabinet .lightbar {
+      transition: none !important;
+    }
+    .og-exhibit-media, .og-btn { transform: none !important; }
+  }
+</style>
+</head>
+<body id="top">
+  <a class="og-skip" href="#main-content">Skip to exhibition</a>
+
+  <header class="og-header">
+    <div class="og-header-inner">
+      <a class="og-brand" href="index.html">
+        <img src="assets/mark.svg" width="26" height="26" alt="" />
+        <span class="og-brand-text">The Obsidian Gallery</span>
+      </a>
+      <nav class="og-rail-nav" aria-label="Exhibition sections">
+        <a href="#opening-exhibit">Opening Exhibit</a>
+        <a href="#selected-work">Selected Work</a>
+        <a href="#process">Process</a>
+        <a href="#cabinet">The Cabinet</a>
+        <a href="#invitation">Next</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1 · OPENING EXHIBIT — ORBIT STUDIO IN THE SPOTLIGHT (ON-DEMAND LOAD ONLY) -->
+    <section class="og-opening zcs-experience" id="opening-exhibit" aria-labelledby="opening-title">
+      <div class="og-shell og-opening-grid">
+        <div class="og-opening-copy">
+          <p class="og-eyebrow">Opening Exhibit · Interactive Demonstration</p>
+          <h1 class="og-display" id="opening-title">Orbit Studio — <em>In the Spotlight.</em></h1>
+          <p class="og-lede">A conversational booking experience built to demonstrate how Zenith Creative Studios turns a visitor’s first hello into a structured discovery brief and calendar flow.</p>
+          <div class="og-disclosure">
+            <strong>Demonstration disclosure:</strong> Orbit Studio is an interactive studio demonstration, not a live client booking backend. Bookings are simulated locally in the browser using sample contact details; no real invitations or emails are sent.
+          </div>
+          <div class="og-opening-actions">
+            <button class="og-btn" id="loadOrbitDemo" type="button" data-zcs-magnetic aria-expanded="false" aria-controls="orbitStageFrame">Load Interactive Demo</button>
+            <a class="og-text-link" href="orbit.html">Open standalone demonstration <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="og-stage" aria-label="Orbit Studio demonstration theater">
+          <div class="og-stage-bar">
+            <span><strong>Exhibit 01</strong> · Orbit Studio Booking Demonstration</span>
+            <button class="og-stage-unload" id="unloadOrbitDemo" type="button" hidden>Unload Demo</button>
+          </div>
+
+          <div class="og-stage-poster" id="orbitStagePoster">
+            <svg class="og-orbit-art" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="ogOrb" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f3d7b6" stop-opacity=".65"/>
+                  <stop offset=".5" stop-color="#7b8cde" stop-opacity=".42"/>
+                  <stop offset="1" stop-color="#4d4bb7" stop-opacity=".18"/>
+                </linearGradient>
+                <radialGradient id="ogCore" cx=".35" cy=".3" r=".75">
+                  <stop offset="0" stop-color="#f3d7b6" stop-opacity=".5"/>
+                  <stop offset=".55" stop-color="#4d4bb7" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#101019" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g transform="translate(320 210) rotate(-22)">
+                <ellipse rx="240" ry="104" fill="none" stroke="rgba(243,215,182,.22)" stroke-width="1"/>
+                <ellipse rx="188" ry="76" fill="none" stroke="url(#ogOrb)" stroke-width="18"/>
+                <circle r="86" fill="url(#ogCore)"/>
+                <ellipse rx="268" ry="132" fill="none" stroke="rgba(123,140,222,.22)" stroke-width="1" stroke-dasharray="3 7"/>
+              </g>
+            </svg>
+            <div class="og-stage-plaque">
+              <p class="og-eyebrow" style="margin-bottom:.4rem">Loads On Demand</p>
+              <h2>Orbit Studio Assistant</h2>
+              <p>Nothing heavy auto-loads here. Select the button below to mount the live interactive booking demonstration directly inside this stage.</p>
+              <button class="og-btn" id="loadOrbitDemoStage" type="button" data-zcs-magnetic>Launch Demonstration</button>
+            </div>
+          </div>
+
+          <div class="og-stage-frame-wrap" id="orbitStageFrame" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · SELECTED WORK — REUSABLE EXHIBIT SYSTEM -->
+    <section class="og-selected zcs-experience" id="selected-work" aria-labelledby="selected-work-title">
+      <div class="og-shell">
+        <div class="og-section-head">
+          <div>
+            <p class="og-eyebrow">Selected Work · Opening Collection</p>
+            <h2 class="og-section-title" id="selected-work-title">Curated <em>Exhibits.</em></h2>
+          </div>
+          <p class="og-lede">Every exhibit below is presented with honest scope, real methods, and direct access to its working demonstration or case study.</p>
+        </div>
+
+        <div class="og-exhibits" id="exhibitList">
+          <!-- Static fallback markup hydrated cleanly by reusable ZCS_EXHIBITS catalog -->
+          <article class="og-exhibit" data-exhibit-id="orbit-studio">
+            <div class="og-exhibit-main">
+              <div class="og-exhibit-media" data-og-tilt>
+                <svg viewBox="0 0 640 400" role="img" aria-label="Orbit Studio orbital identity and booking demonstration artwork" style="background:#1c231e">
+                  <defs>
+                    <linearGradient id="ogCardOrb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8dfc9"/><stop offset=".5" stop-color="#869a7e"/><stop offset="1" stop-color="#384a37"/></linearGradient>
+                    <radialGradient id="ogCardCore" cx=".3" cy=".25" r=".75"><stop offset="0" stop-color="#e4dcf9"/><stop offset=".45" stop-color="#b3a0d5"/><stop offset="1" stop-color="#4e3d5e"/></radialGradient>
+                  </defs>
+                  <g transform="translate(320 205) rotate(-26)">
+                    <ellipse rx="210" ry="86" fill="none" stroke="#758971" stroke-width="1"/>
+                    <ellipse rx="176" ry="68" fill="none" stroke="url(#ogCardOrb)" stroke-width="26"/>
+                    <circle r="86" fill="url(#ogCardCore)"/>
+                    <path d="M-176 0 A176 68 0 0 0 176 0" fill="none" stroke="url(#ogCardOrb)" stroke-width="26"/>
+                  </g>
+                  <text x="28" y="42" fill="#c6cfbc" font-family="system-ui,sans-serif" font-size="11" letter-spacing="3">ORBIT STUDIO · INTERACTIVE DEMONSTRATION</text>
+                  <text x="28" y="372" fill="#d6dfcc" font-family="Georgia,serif" font-style="italic" font-size="34">orbit.</text>
+                </svg>
+              </div>
+              <div class="og-exhibit-body">
+                <p class="og-exhibit-cat">Interactive Demonstration · Conversational Booking</p>
+                <h3 class="og-exhibit-title">Orbit Studio</h3>
+                <p class="og-exhibit-desc">A browser-only interactive booking experience designed to show how a studio front desk can qualify project goals, timeline, and budget in conversation before presenting selectable discovery-call slots.</p>
+                <ul class="og-tech-list">
+                  <li>HTML &amp; Semantic CSS</li>
+                  <li>Vanilla JavaScript</li>
+                  <li>Conversational State Machine</li>
+                  <li>Simulated Scheduling</li>
+                </ul>
+                <div class="og-exhibit-actions">
+                  <button class="og-expand-btn" type="button" aria-expanded="false" aria-controls="detail-orbit-studio">
+                    <span>Case-study detail</span><span class="og-chev" aria-hidden="true">▾</span>
+                  </button>
+                  <a class="og-btn" href="orbit.html" data-zcs-magnetic>Open Orbit Demo ↗</a>
+                </div>
+              </div>
+            </div>
+            <div class="og-detail-panel" id="detail-orbit-studio" data-open="false" hidden>
+              <div class="og-detail-clip">
+                <div class="og-detail-inner">
+                  <div class="og-detail-block">
+                    <h4>Creative Process</h4>
+                    <p>Mapped a seven-step studio intake sequence (project type, business context, timeline, budget, contact details, slot selection, confirmation) into a conversational web flow that validates inputs gently and preserves progress locally in the browser.</p>
+                  </div>
+                  <div class="og-detail-block">
+                    <h4>Tools &amp; Technologies</h4>
+                    <p>Hand-authored HTML, CSS, and client-side JavaScript implementing a simulated WebSocket state machine, timezone-aware 90-day slot generation, and keyboard-accessible chat controls with zero external runtime dependencies.</p>
+                  </div>
+                  <p class="og-detail-note"><strong>Disclosure:</strong> Browser-only demonstration built to showcase Zenith Creative Studios’ interactive booking-experience craft. Bookings are stored locally on the visitor’s device using sample details; no live API, calendar sync, or email invitation is connected.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="og-exhibit" data-exhibit-id="luma-checkout">
+            <div class="og-exhibit-main">
+              <div class="og-exhibit-media" data-og-tilt>
+                <img src="assets/luma-wireframe.jpg" alt="Luma checkout UX case study wireframe showing itemized bag, promo code feedback, and persistent order summary" width="1036" height="1200" loading="lazy" decoding="async" style="object-position:50% 0%" />
+              </div>
+              <div class="og-exhibit-body">
+                <p class="og-exhibit-cat">Research-Led UX Case Study · AI-Assisted Analysis &amp; Simulated Testing</p>
+                <h3 class="og-exhibit-title">Luma — Checkout, Clarified</h3>
+                <p class="og-exhibit-desc">A seven-task checkout redesign addressing state loss, hidden late fees, vague validation errors, and ambiguous payment confirmation — moving from thematic synthesis through connected wireframes to an interactive checkout demonstration.</p>
+                <ul class="og-tech-list">
+                  <li>AI-Assisted Thematic Analysis</li>
+                  <li>Provisional Personas &amp; Journey Map</li>
+                  <li>Interactive Web Prototyping</li>
+                  <li>Heuristic &amp; Automated Simulation</li>
+                </ul>
+                <div class="og-exhibit-actions">
+                  <button class="og-expand-btn" type="button" aria-expanded="false" aria-controls="detail-luma-checkout">
+                    <span>Case-study detail</span><span class="og-chev" aria-hidden="true">▾</span>
+                  </button>
+                  <a class="og-btn" href="luma.html" data-zcs-magnetic>Read Case Study →</a>
+                  <a class="og-text-link" href="luma-prototype.html">Try Interactive Demo <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="og-detail-panel" id="detail-luma-checkout" data-open="false" hidden>
+              <div class="og-detail-clip">
+                <div class="og-detail-inner">
+                  <div class="og-detail-block">
+                    <h4>Creative Process</h4>
+                    <p>Synthesized 50 supplied feedback entries and 30 user stories across seven structured tasks: thematic coding, two provisional needs-based personas, customer journey mapping, prioritized P0–P2 features, connected low-fidelity wireframes, heuristic refinement, and a scripted context-aware help flow.</p>
+                  </div>
+                  <div class="og-detail-block">
+                    <h4>Tools &amp; Technologies</h4>
+                    <p>AI-assisted qualitative synthesis, semantic HTML/CSS/JS dual-fidelity web prototyping (wireframe and polished views), inline accessible validation, and automated browser checks for state retention, target sizes, and recovery paths.</p>
+                  </div>
+                  <p class="og-detail-note"><strong>Disclosure:</strong> Research synthesis used AI-assisted single-analyst coding of supplied study entries. Personas are provisional illustrations; evaluation relied on heuristic review and automated simulation rather than human usability testing. Checkout, payments, assistant, and tracking are simulations; no conversion improvement or production readiness is claimed.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · THE CREATIVE PROCESS -->
+    <section class="og-process" id="process" aria-labelledby="process-title">
+      <div class="og-shell">
+        <div class="og-section-head">
+          <div>
+            <p class="og-eyebrow">How the Studio Works</p>
+            <h2 class="og-section-title" id="process-title">The Creative <em>Process.</em></h2>
+          </div>
+          <p class="og-lede">Five clear stages from raw inputs to finished handover. Plain discipline, steady craft, and no guesswork hidden behind jargon.</p>
+        </div>
+
+        <ol class="og-process-grid">
+          <li class="og-process-step">
+            <span class="og-step-num">01 · Research</span>
+            <h3>Listen &amp; Audit</h3>
+            <p>Gather real audience inputs, existing materials, and technical constraints before making visual decisions.</p>
+          </li>
+          <li class="og-process-step">
+            <span class="og-step-num">02 · Concept Development</span>
+            <h3>Shape the Direction</h3>
+            <p>Define the visual language, structure, and voice so every screen belongs to one coherent identity.</p>
+          </li>
+          <li class="og-process-step">
+            <span class="og-step-num">03 · Creative Technology</span>
+            <h3>Choose the Right Craft</h3>
+            <p>Select lightweight web architecture, motion, and AI-assisted workflows that serve clarity rather than clutter.</p>
+          </li>
+          <li class="og-process-step">
+            <span class="og-step-num">04 · Implementation</span>
+            <h3>Build Cleanly</h3>
+            <p>Write accessible, responsive, self-contained interfaces engineered to hold up across desktop and mobile devices.</p>
+          </li>
+          <li class="og-process-step">
+            <span class="og-step-num">05 · Refinement</span>
+            <h3>Verify &amp; Hand Over</h3>
+            <p>Test edge cases, keyboard flows, reduced motion, and layout balance — then deliver finished work ready to run.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4 · THE CABINET — DEDICATED CREDENTIALS EXHIBIT (14 ORIGINALS) -->
+    <section class="cabinet-section" id="cabinet" aria-labelledby="cabinet-title">
+      <div class="og-shell">
+        <div class="cabinet-head">
+          <p class="og-eyebrow">Credentials Exhibit · Kept Properly</p>
+          <h2 class="og-section-title" id="cabinet-title">The Certificate <em>Cabinet.</em></h2>
+          <p class="og-lede">Fourteen certificates of completion issued in the founder’s name across seven issuing organizations. Open the doors and select any framed document to inspect it closely or follow its issuer verification link.</p>
+          <div class="cabinet-stats">
+            <span><b>14</b> issued certificates</span>
+            <span><b>7</b> issuing organizations</span>
+            <span><b>Issuer links</b> included</span>
+          </div>
+        </div>
+
+        <div class="cabinet-scene">
+          <div class="cabinet" id="cabinetBox">
+            <p class="cabinet-crown-label">Zenith Creative Studios · Credentials Archive</p>
+            <div class="cabinet-interior">
+              <div class="warmth" aria-hidden="true"></div>
+              <div class="lightbar" aria-hidden="true"></div>
+              <div id="shelves"></div>
+            </div>
+            <div class="door door-left" id="doorLeft" role="button" tabindex="0" aria-label="Open the cabinet doors">
+              <div class="glass" aria-hidden="true"></div>
+              <span class="handle" aria-hidden="true"></span>
+              <span class="door-word">Fourteen originals,</span>
+            </div>
+            <div class="door door-right" id="doorRight" role="button" tabindex="0" aria-label="Open the cabinet doors">
+              <div class="glass" aria-hidden="true"></div>
+              <span class="handle" aria-hidden="true"></span>
+              <span class="door-word">kept behind glass.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cabinet-controls">
+          <button class="og-btn" id="cabinetToggle" type="button" aria-expanded="false" aria-controls="cabinetBox">Open the Cabinet</button>
+          <p class="cabinet-status" id="cabinetStatus" role="status">The doors are closed. Select a door — or the button — to open them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · THE INVITATION -->
+    <section class="og-invitation zcs-experience" id="invitation" aria-labelledby="invitation-title">
+      <div class="og-shell">
+        <div class="og-invite-card">
+          <div>
+            <p class="og-eyebrow">The Invitation</p>
+            <h2 class="og-section-title" id="invitation-title">Ready to build <em>something intentional?</em></h2>
+            <p class="og-lede">Explore the studio’s capabilities and commissions, or step straight through the Client Door to share what you are building.</p>
+          </div>
+          <div class="og-invite-actions">
+            <a class="og-btn" href="door.html" data-zcs-magnetic>Enter Client Door →</a>
+            <a class="og-btn og-btn-ghost" href="studio.html#services">Explore Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CERTIFICATE LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <button class="lightbox-close" id="lbClose" type="button" aria-label="Close certificate view">✕</button>
+    <div class="lightbox-card">
+      <div class="big-frame"><div class="mat"><img id="lbImg" src="assets/cert-google-ai-professional.jpg" alt="" /></div></div>
+      <div class="lightbox-meta">
+        <div>
+          <h3 id="lbTitle"></h3>
+          <p id="lbMeta"></p>
+        </div>
+        <a class="og-btn" id="lbVerify" href="work.html#cabinet" target="_blank" rel="noopener noreferrer">Verify at Issuer ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEXTUAL RETURN TO SKY -->
+  <a class="zcs-return-sky" href="sky.html"><span aria-hidden="true">←</span> Return to Sky</a>
+
+  <!-- SHARED REBUILT DOCK (HOME + FIVE DESTINATIONS) -->
+  <nav class="zcs-dock" aria-label="Primary">
+    <a class="zcs-dock-home" href="index.html#top" aria-label="Home — Zenith Creative Studios">
+      <img src="assets/mark.svg" width="26" height="26" alt="" />
+    </a>
+    <span class="zcs-dock-sep" aria-hidden="true"></span>
+    <ul class="zcs-dock-track">
+      <li><a class="zcs-dock-link" href="work.html" aria-current="page" data-zcs-page="true"><span class="zcs-dock-glyph" aria-hidden="true">✧</span><span>Work</span></a></li>
+      <li><a class="zcs-dock-link" href="studio.html#services"><span class="zcs-dock-glyph" aria-hidden="true">✦</span><span>Services</span></a></li>
+      <li><a class="zcs-dock-link" href="founder.html"><span class="zcs-dock-glyph" aria-hidden="true">✱</span><span>Founder</span></a></li>
+      <li><a class="zcs-dock-link" href="worlds.html#worlds"><span class="zcs-dock-glyph" aria-hidden="true">≋</span><span>ZenScapes</span></a></li>
+      <li><a class="zcs-dock-link" href="door.html"><span class="zcs-dock-glyph" aria-hidden="true">⌂</span><span>Client Door</span></a></li>
+      <li class="zcs-dock-indicator" aria-hidden="true"></li>
+    </ul>
+  </nav>
+
+<script src="studio-system.js" defer></script>
+<script>
+(() => {
+  'use strict';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+
+  /* ---------- Reusable Exhibit Catalog Schema (future projects append here) ---------- */
+  window.ZCS_EXHIBITS = [
+    {
+      id: 'orbit-studio',
+      title: 'Orbit Studio',
+      category: 'Interactive Demonstration · Conversational Booking',
+      cover: { type: 'svg', alt: 'Orbit Studio orbital identity and booking demonstration artwork' },
+      description: 'A browser-only interactive booking experience designed to show how a studio front desk can qualify project goals, timeline, and budget in conversation before presenting selectable discovery-call slots.',
+      creativeProcess: 'Mapped a seven-step studio intake sequence into a conversational web flow that validates inputs gently and preserves progress locally in the browser.',
+      technologies: ['HTML & Semantic CSS', 'Vanilla JavaScript', 'Conversational State Machine', 'Simulated Scheduling'],
+      link: { label: 'Open Orbit Demo', href: 'orbit.html' }
+    },
+    {
+      id: 'luma-checkout',
+      title: 'Luma — Checkout, Clarified',
+      category: 'Research-Led UX Case Study · AI-Assisted Analysis & Simulated Testing',
+      cover: { type: 'image', src: 'assets/luma-wireframe.jpg', alt: 'Luma checkout UX case study wireframe showing itemized bag, promo code feedback, and persistent order summary' },
+      description: 'A seven-task checkout redesign addressing state loss, hidden late fees, vague validation errors, and ambiguous payment confirmation — moving from thematic synthesis through connected wireframes to an interactive checkout demonstration.',
+      creativeProcess: 'Synthesized 50 supplied feedback entries and 30 user stories across seven structured tasks: thematic coding, provisional personas, customer journey mapping, P0–P2 features, connected wireframes, heuristic refinement, and scripted help.',
+      technologies: ['AI-Assisted Thematic Analysis', 'Provisional Personas & Journey Map', 'Interactive Web Prototyping', 'Heuristic & Automated Simulation'],
+      link: { label: 'Read Case Study', href: 'luma.html', demoHref: 'luma-prototype.html' }
+    }
+  ];
+
+  /* ---------- 1. Opening Exhibit: On-Demand Orbit Studio Loader ---------- */
+  const loadBtn = document.getElementById('loadOrbitDemo');
+  const stageLoadBtn = document.getElementById('loadOrbitDemoStage');
+  const unloadBtn = document.getElementById('unloadOrbitDemo');
+  const poster = document.getElementById('orbitStagePoster');
+  const frameWrap = document.getElementById('orbitStageFrame');
+
+  function mountOrbitDemo() {
+    if (!frameWrap || !poster) return;
+    if (!frameWrap.querySelector('iframe')) {
+      const iframe = document.createElement('iframe');
+      iframe.src = 'orbit.html';
+      iframe.title = 'Orbit Studio — interactive booking demonstration';
+      iframe.loading = 'lazy';
+      frameWrap.appendChild(iframe);
+    }
+    poster.hidden = true;
+    frameWrap.hidden = false;
+    if (unloadBtn) unloadBtn.hidden = false;
+    if (loadBtn) {
+      loadBtn.setAttribute('aria-expanded', 'true');
+      loadBtn.textContent = 'Demonstration Loaded';
+    }
+    frameWrap.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
+  function unmountOrbitDemo() {
+    if (!frameWrap || !poster) return;
+    frameWrap.innerHTML = '';
+    frameWrap.hidden = true;
+    poster.hidden = false;
+    if (unloadBtn) unloadBtn.hidden = true;
+    if (loadBtn) {
+      loadBtn.setAttribute('aria-expanded', 'false');
+      loadBtn.textContent = 'Load Interactive Demo';
+      loadBtn.focus();
+    }
+  }
+
+  loadBtn?.addEventListener('click', mountOrbitDemo);
+  stageLoadBtn?.addEventListener('click', mountOrbitDemo);
+  unloadBtn?.addEventListener('click', unmountOrbitDemo);
+
+  /* ---------- 2. Selected Work: Spotlight Tracking, Magnetic Tilt & Fluid Expansion ---------- */
+  document.querySelectorAll('.og-exhibit').forEach(exhibit => {
+    exhibit.addEventListener('pointermove', e => {
+      if (reduced.matches || !fine.matches || e.pointerType !== 'mouse') return;
+      const r = exhibit.getBoundingClientRect();
+      exhibit.dataset.spotlight = 'true';
+      exhibit.style.setProperty('--spot-x', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
+      exhibit.style.setProperty('--spot-y', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+    });
+    exhibit.addEventListener('pointerleave', () => {
+      exhibit.dataset.spotlight = 'false';
+    });
+
+    const media = exhibit.querySelector('[data-og-tilt]');
+    if (media) {
+      const resetMedia = () => {
+        media.style.removeProperty('--ex-mx');
+        media.style.removeProperty('--ex-my');
+        media.style.removeProperty('--ex-rx');
+        media.style.removeProperty('--ex-ry');
+      };
+      media.addEventListener('pointermove', e => {
+        if (reduced.matches || !fine.matches || e.pointerType !== 'mouse') return resetMedia();
+        const r = media.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        media.style.setProperty('--ex-mx', (nx * 8).toFixed(2) + 'px');
+        media.style.setProperty('--ex-my', (ny * 6).toFixed(2) + 'px');
+        media.style.setProperty('--ex-rx', (-ny * 4.5).toFixed(2) + 'deg');
+        media.style.setProperty('--ex-ry', (nx * 5).toFixed(2) + 'deg');
+      });
+      media.addEventListener('pointerleave', resetMedia);
+      reduced.addEventListener?.('change', resetMedia);
+    }
+
+    const btn = exhibit.querySelector('.og-expand-btn');
+    const panelId = btn?.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (btn && panel) {
+      btn.addEventListener('click', () => {
+        const nextOpen = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(nextOpen));
+        if (nextOpen) {
+          panel.hidden = false;
+          requestAnimationFrame(() => { panel.dataset.open = 'true'; });
+        } else {
+          panel.dataset.open = 'false';
+          if (reduced.matches) {
+            panel.hidden = true;
+          } else {
+            const onEnd = ev => {
+              if (ev.target === panel && panel.dataset.open === 'false') {
+                panel.hidden = true;
+                panel.removeEventListener('transitionend', onEnd);
+              }
+            };
+            panel.addEventListener('transitionend', onEnd);
+            setTimeout(() => { if (panel.dataset.open === 'false') panel.hidden = true; }, 480);
+          }
+        }
+      });
+    }
+  });
+
+  /* ---------- 3. The Certificate Cabinet (14 Originals + Lightbox) ---------- */
+  const CERTS = [
+    { img: 'cert-google-ai-professional.jpg', title: 'Google AI Professional Certificate', issuer: 'Google', date: 'October 18, 2026', url: 'https://coursera.org/verify/4F4ZCTC1992E' },
+    { img: 'cert-google-ai-fundamentals.jpg', title: 'AI Fundamentals', issuer: 'Google', date: 'September 30, 2026', url: 'https://coursera.org/verify/KZ1WTSKQIQBB' },
+    { img: 'cert-google-data-foundations.jpg', title: 'Foundations: Data, Data, Everywhere', issuer: 'Google', date: 'October 9, 2026', url: 'https://coursera.org/verify/9DH6BNLZQTWE' },
+    { img: 'cert-google-ai-data-analysis.jpg', title: 'AI for Data Analysis', issuer: 'Google', date: 'October 18, 2026', url: 'https://coursera.org/verify/CNCL487MT7D3' },
+    { img: 'cert-google-ai-writing.jpg', title: 'AI for Writing and Communicating', issuer: 'Google', date: 'October 17, 2026', url: 'https://coursera.org/verify/UHVHR8SQDKR' },
+    { img: 'cert-google-ai-app-building.jpg', title: 'AI for App Building', issuer: 'Google', date: 'October 17, 2026', url: 'https://coursera.org/verify/I5IGQT9QJK8D' },
+    { img: 'cert-google-ai-brainstorming.jpg', title: 'AI for Brainstorming and Planning', issuer: 'Google', date: 'October 9, 2026', url: 'https://coursera.org/verify/L3YKB11ORLBG' },
+    { img: 'cert-google-transferable-skills.jpg', title: 'Uncover Your Transferable Skills with AI', issuer: 'Google', date: 'October 18, 2026', url: 'https://coursera.org/verify/E2WERNW7NLTS' },
+    { img: 'cert-ibm-genai-uiux.jpg', title: 'Generative AI for UI/UX Design — Specialization', issuer: 'IBM', date: 'October 10, 2026', url: 'https://coursera.org/verify/DBDROOLP1VXG' },
+    { img: 'cert-adobe-genai-content.jpg', title: 'Generative AI Content Creation', issuer: 'Adobe', date: 'October 9, 2026', url: 'https://coursera.org/verify/WJGA2FMGIZ1F' },
+    { img: 'cert-meta-advertising.jpg', title: 'Advertising with Meta', issuer: 'Meta', date: 'October 10, 2026', url: 'https://coursera.org/verify/2DXH9VQO5FNP' },
+    { img: 'cert-skillup-future-uxui.jpg', title: 'Generative AI: The Future of UX/UI Design', issuer: 'SkillUp', date: 'October 10, 2026', url: 'https://coursera.org/verify/COBJ6V3TI5O3' },
+    { img: 'cert-lumen5-cinematic-storytelling.jpg', title: 'Cinematic Storytelling: Mastering Lumen5 AI', issuer: 'Lumen5', date: 'October 9, 2026', url: 'https://coursera.org/verify/8PBGX5YQD4QC' },
+    { img: 'cert-skillshare-creative-potential.jpg', title: 'Unlock Your Creative Potential with AI', issuer: 'Skillshare', date: 'September 28, 2026', url: 'https://coursera.org/verify/C85ZIXTC5ABJ' }
+  ];
+
+  const shelvesEl = document.getElementById('shelves');
+  const rows = [CERTS.slice(0, 5), CERTS.slice(5, 10), CERTS.slice(10, 14)];
+  rows.forEach((row, ri) => {
+    const shelf = document.createElement('div');
+    shelf.className = 'shelf' + (ri === 2 ? ' shelf-4' : '');
+    const frames = document.createElement('div');
+    frames.className = 'shelf-frames';
+    row.forEach(c => {
+      const idx = CERTS.indexOf(c);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'frame';
+      b.dataset.idx = String(idx);
+      b.setAttribute('aria-label', c.title + ' — ' + c.issuer + '. Inspect certificate and issuer link.');
+      b.innerHTML =
+        '<span class="mat"><img src="assets/' + c.img + '" alt="" loading="lazy" decoding="async"></span>' +
+        '<span class="plaque">' + c.title + '<br>' + c.issuer + ' · ' + c.date.split(',')[0].replace(/ \d+$/, '') + ' ' + c.date.split(', ')[1] + '</span>';
+      frames.appendChild(b);
+    });
+    const board = document.createElement('div');
+    board.className = 'shelf-board';
+    board.setAttribute('aria-hidden', 'true');
+    shelf.appendChild(frames);
+    shelf.appendChild(board);
+    shelvesEl.appendChild(shelf);
+  });
+
+  const cabinet = document.getElementById('cabinetBox');
+  const toggle = document.getElementById('cabinetToggle');
+  const status = document.getElementById('cabinetStatus');
+  let isOpen = false;
+  function setCabinet(open) {
+    isOpen = open;
+    cabinet.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close the Cabinet' : 'Open the Cabinet';
+    status.textContent = open
+      ? 'The cabinet is open. Select any framed certificate to inspect it and open its issuer verification link.'
+      : 'The doors are closed. Select a door — or the button — to open them.';
+  }
+  toggle.addEventListener('click', () => setCabinet(!isOpen));
+  ['doorLeft', 'doorRight'].forEach(id => {
+    const d = document.getElementById(id);
+    d.addEventListener('click', () => { if (!isOpen) setCabinet(true); });
+    d.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && !isOpen) { e.preventDefault(); setCabinet(true); }
+    });
+  });
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbMeta = document.getElementById('lbMeta');
+  const lbVerify = document.getElementById('lbVerify');
+  const lbClose = document.getElementById('lbClose');
+  let lastFocus = null;
+  function openLB(c, fromEl) {
+    lastFocus = fromEl || null;
+    lbImg.src = 'assets/' + c.img;
+    lbImg.alt = c.title + ' — ' + c.issuer + ' certificate of completion issued to Christopher Lavele Wilson';
+    lbTitle.textContent = c.title;
+    lbMeta.textContent = c.issuer + ' · Certificate of completion issued to Christopher Lavele Wilson · ' + c.date;
+    lbVerify.href = c.url;
+    lb.hidden = false;
+    requestAnimationFrame(() => lb.classList.add('show'));
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+  function closeLB() {
+    lb.classList.remove('show');
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    lastFocus?.focus();
+  }
+  lbClose.addEventListener('click', closeLB);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLB(); });
+
+  shelvesEl.addEventListener('click', e => {
+    const f = e.target instanceof Element ? e.target.closest('.frame') : null;
+    if (!f) return;
+    if (!isOpen) { setCabinet(true); return; }
+    openLB(CERTS[Number(f.dataset.idx)], f);
+  });
+})();
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "930ae9e5196149d0a5ef3515177a7cdc"}'></script>
+</body>
+</html>

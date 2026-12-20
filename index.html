@@ -648,11 +648,11 @@
   @media (max-width:820px){.crossing .door-grid{grid-template-columns:1fr}}
   @media (prefers-reduced-motion: reduce){.door-card.nebula .door-media img{animation:none}.door-card,.door-media img{transition:none}}
 </style>
+<link rel="stylesheet" href="studio-system.css" />
+<style>html,body{height:100%;overflow:hidden}body{height:100dvh}.hero{min-height:100dvh}</style>
 </head>
 <body id="top">
-
-  <!-- 2 · HERO — STUDIO IN MOTION, FULL SCREEN -->
-  <section class="hero" id="film" aria-label="Studio in Motion film">
+<section class="hero" id="film" aria-label="Studio in Motion film">
     <img class="poster" src="assets/hero-poster.webp" alt="" aria-hidden="true" />
     <video class="hero-under" id="heroFilmUnder" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
       <source src="assets/studio-film-purple.mp4" type="video/mp4" />
@@ -667,196 +667,24 @@
     <div class="hero-content">
       <p class="over">Zenith Creative Studios presents</p>
       <h1><span>ZENITH</span></h1>
-      <a class="scroll-cue" href="#creed">Scroll<i aria-hidden="true"></i></a>
+      
     </div>
   </section>
-
-  <!-- the promise, below the fold — the Building as ground, the Gravity Piece as weather -->
-  <section class="creed" id="creed">
-    <video class="creed-film" id="creedFilm" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
-      <source src="assets/building-atrium.mp4" type="video/mp4" />
-    </video>
-    <div class="creed-scrim" aria-hidden="true"></div>
-    <div class="creed-field" id="creedField" aria-hidden="true">
-      <span class="g-chip" style="--c:#818cf8">Client Portals</span>
-      <span class="g-chip" style="--c:#c084fc">Brand Identities</span>
-      <span class="g-chip" style="--c:#f472b6">AI Film &amp; Imagery</span>
-      <span class="g-chip" style="--c:#22d3ee">Dressed Worlds</span>
-      <span class="g-chip" style="--c:#e7c989">AI Tools &amp; Apps</span>
-      <span class="g-chip" style="--c:#f59e0b">Digital Assets</span>
-    </div>
-    <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="true">Motion: ON</button>
-    <div class="wrap">
-      <p class="kicker center">The Studio Is Open</p>
-      <p class="big">Where ideas become <em>identities</em> —<br />and identities become <em>worlds.</em></p>
-      <p>I&rsquo;m Zenith. I build client portals, brand identities, AI film and imagery, and small, well-dressed worlds for businesses and creators who are done looking small. Flat fee. Finished work. Handed over ready to run. Walk through it.</p>
-      <div class="motto"><b>Create</b><span class="dot"></span><b>Direct</b><span class="dot"></span><b>Transform</b></div>
-    </div>
-  </section>
-
-  <!-- THE SKY GATE — the voyage, invited from the front page -->
-  <section class="sky-gate" aria-labelledby="sky-gate-title">
-    <img class="sky-gate-bg" src="assets/nebula-reveal.jpg" alt="" aria-hidden="true" loading="lazy" />
-    <div class="sky-gate-scrim" aria-hidden="true"></div>
-    <div class="wrap">
-      <p class="kicker center">The Sky · ZenScapes</p>
-      <h2 class="display" id="sky-gate-title">Pick a world. <em>Make the jump.</em></h2>
-      <p class="lede">Every ZenScape hangs in one sky — and you don&rsquo;t scroll to them, you travel. Choose a world and jump: the voyage is click-to-travel, the way flying should feel.</p>
-      <p class="sky-gate-worlds"><b>Aqua</b> · <b>Toy</b> · <b>Toon</b> · <b>Reality</b> · <span class="sealed">Zeduced — sealed</span></p>
-      <a class="sky-gate-btn" href="worlds.html#sky">Enter the Sky <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- 3 · THE TRANSVERSAL — the crossing to the rest of the site -->
-  <section class="crossing" id="crossing" aria-labelledby="crossing-title">
-    <div class="wrap">
-      <p class="kicker center">The Transversal</p>
-      <h2 class="display" id="crossing-title">Three doors <em>onward.</em></h2>
-      <div class="door-grid">
-        <a class="door-card" href="building.html">
-          <span class="door-media"><img src="assets/building-exterior.jpg" alt="The Building at night from across the water — twin serpents at the door, the copper ribbon wrapping the house" loading="lazy" /></span>
-          <span class="door-body"><span class="door-kicker">Stop by Stop</span><strong>The Building</strong><span class="door-line">The Walk — the Arrival and the Atrium.</span><span class="door-go">Step inside <span aria-hidden="true">→</span></span></span>
-        </a>
-        <a class="door-card nebula" href="worlds.html">
-          <span class="door-media"><img src="assets/nebula-reveal.jpg" alt="The purple nebula — the sky the ZenScapes hang in" loading="lazy" /></span>
-          <span class="door-body"><span class="door-kicker">The Sky</span><strong>The Worlds</strong><span class="door-line">Pick a world. Make the jump.</span><span class="door-go">Travel <span aria-hidden="true">→</span></span></span>
-        </a>
-        <a class="door-card" href="studio.html">
-          <span class="door-media"><img src="assets/building-office.jpg" alt="The founder’s office — the sculpted desk, the serpent on the shelf, curved glass over the moonlit lake" loading="lazy" /></span>
-          <span class="door-body"><span class="door-kicker">The Work</span><strong>The Studio</strong><span class="door-line">The offer, the proof, and the agents who keep the books.</span><span class="door-go">Enter <span aria-hidden="true">→</span></span></span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 · FOUNDER — THE LIVING PORTRAIT -->
-  <section class="founder" id="founder" aria-labelledby="founder-title">
-    <div class="wrap founder-grid">
-      <figure class="founder-reveal">
-        <img src="assets/founder-zenith.webp" alt="Zenith, founder of Zenith Creative Studios — the poster reads ‘Hi, I’m Zenith. Many sides. One me.’ Author, digital creator, worldbuilder — storyteller, gamer, creator, always becoming." />
-      </figure>
-      <div class="founder-copy">
-        <p class="kicker">Meet the Founder</p>
-        <h2 class="display" id="founder-title">Zenith <em>Wilson.</em></h2>
-        <p class="lede">Designer. Founder. Published author of <cite>Becoming Zenith</cite>. The whole studio is one person with very high standards and a low tolerance for looking unfinished.</p>
-        <p class="lede" style="margin-top:1.1rem">Before design, I spent years in healthcare as a Certified Nursing Assistant — including five years in Alzheimer&rsquo;s and dementia care. That work teaches you to read a room, steady a moment, and treat people like people. This studio builds with that same caregiver&rsquo;s eye: every client seen, steadied, and handled.</p>
-        <p class="lede" style="margin-top:1.1rem">Care first. Craft always. That&rsquo;s the blend — and it&rsquo;s not a slogan, it&rsquo;s a r&eacute;sum&eacute;.</p>
-        <div class="founder-facts">
-          <div><b>14</b><span>Certificates framed below</span></div>
-          <div><b>1</b><span>Book published</span></div>
-          <div><b>5 yrs</b><span>Dementia care</span></div>
-        </div>
-        <p class="sig">— Zenith</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 · THE CERTIFICATE CABINET -->
-  <section class="cabinet-section" id="cabinet" aria-labelledby="cabinet-title">
-    <div class="wrap">
-      <div class="cabinet-head">
-        <p class="kicker center">The Proof, Kept Properly</p>
-        <h2 class="display" id="cabinet-title">The Certificate <em>Cabinet</em></h2>
-        <p class="lede">Fourteen framed originals — every certificate the real document, in the founder&rsquo;s name, each one verifiable at its issuer. They don&rsquo;t live in a grid. They live behind glass, under warm light, the way expensive things do. Open the doors.</p>
-        <div class="cabinet-stats">
-          <span><b>14</b> framed originals</span>
-          <span><b>6</b> issuers</span>
-          <span><b>100%</b> verifiable</span>
-        </div>
-      </div>
-
-      <div class="cabinet-scene">
-        <div class="cabinet" id="cabinetBox">
-          <p class="cabinet-crown-label">Zenith Creative Studios · Est. in the Work</p>
-          <div class="cabinet-interior">
-            <div class="warmth" aria-hidden="true"></div>
-            <div class="lightbar" aria-hidden="true"></div>
-            <div id="shelves"></div>
-          </div>
-          <div class="door door-left" id="doorLeft" role="button" tabindex="0" aria-label="Open the cabinet doors">
-            <div class="glass" aria-hidden="true"></div>
-            <span class="handle" aria-hidden="true"></span>
-            <span class="door-word">Fourteen originals,</span>
-          </div>
-          <div class="door door-right" id="doorRight" role="button" tabindex="0" aria-label="Open the cabinet doors">
-            <div class="glass" aria-hidden="true"></div>
-            <span class="handle" aria-hidden="true"></span>
-            <span class="door-word">kept behind glass.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cabinet-controls">
-        <button class="open-btn" id="cabinetToggle" type="button" aria-expanded="false" aria-controls="cabinetBox">Open the Cabinet</button>
-        <p class="cabinet-status" id="cabinetStatus">The doors are closed. Tap a door — or the button — to swing them open.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="live-rooms">
-<section class="section contact" id="client-door" aria-labelledby="door-title">
-<div class="wrap contact-grid">
-<div><p class="eyebrow section-kicker"><span>01</span> THE CLIENT DOOR</p><h2 id="door-title">Knock.<br><em>It’s open.</em></h2><p>This is the front door of the studio — the only door, on purpose. No email buried in a footer, no phone number playing hard to get. And like any house worth entering, it’s answered by the assistant first. That’s Parlay, my operations partner.</p><p>Tell Parlay what you’re building. Fill this in and the form does two things at once: it assembles your brief on this page for you to keep, and it puts a copy straight on Parlay’s desk. Parlay reads everything that comes through this door, puts it together properly, and brings it to me. Nothing lands on the studio floor unannounced — and nothing leaves without my sign-off.</p><p class="note">Every engagement is a flat fee for a finished deliverable. No hourly meters running in the dark.</p><p class="note">Prefer plain email? The studio’s own inbox is <a class="textlink" href="mailto:hello@zenithcreativestudios.com">hello@zenithcreativestudios.com</a> — same desk, same Parlay, same sign-off before anything leaves the house.</p></div>
-<div class="brief-card neon-frame"><form id="brief-form" novalidate action="https://api.web3forms.com/submit" method="POST" target="brief-sink">
-<input type="hidden" name="subject" id="f-subject" value="Client Door brief">
-<input type="hidden" name="access_key" value="59cade38-8c04-4202-ad13-669e4aa8eaaa">
-<input type="hidden" name="from_name" value="Zenith Creative Studios — Client Door">
-<input type="hidden" name="message" id="f-message" value="">
-<label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required maxlength="100" placeholder="The name I’ll be saying a lot">
-<label for="f-business">Your business</label><input id="f-business" name="business" autocomplete="organization" maxlength="120" placeholder="Business, brand, or beautiful idea">
-<label for="f-service">What do you need?</label><select id="f-service" name="service" required><option value="">Choose a door…</option><option>Client Portal / Dashboard</option><option>Brand Identity &amp; Design</option><option>AI Video &amp; Character Work</option><option>Content System</option><option>Something else entirely</option></select>
-<div class="form-row">
-<div><label for="f-timeline">Timeline</label><select id="f-timeline" name="timeline"><option value="No pressure…">No pressure…</option><option>This month</option><option>This quarter</option><option>Yesterday, ideally</option><option>No rush — I’m dreaming out loud</option></select></div>
-<div><label for="f-budget">Budget range</label><select id="f-budget" name="budget"><option value="Let’s talk…">Let’s talk…</option><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>$5,000+</option><option>Surprise me (brave)</option></select></div>
-</div>
-<label for="f-contact">How do I reach you?</label><input id="f-contact" name="contact" maxlength="140" placeholder="An email or an @handle — your call">
-<label for="f-details">Tell me about the project</label><textarea id="f-details" name="details" rows="4" required maxlength="1500" placeholder="What should people do, feel, or finally understand?"></textarea>
-<button class="pill primary btn-push" type="submit">Assemble &amp; send my brief <span aria-hidden="true">↗︎</span></button><p class="note">Submitting puts a copy on Parlay’s desk and keeps your brief on this page, yours to hold.</p>
-</form><iframe name="brief-sink" id="brief-sink" hidden title="Brief delivery" aria-hidden="true"></iframe>
-<section id="brief-output" hidden aria-labelledby="brief-title"><h3 id="brief-title" tabindex="-1">Your brief is ready.</h3><p class="note">This copy is yours to keep. Parlay’s copy is already on the office desk — replies come by email, with Zenith’s sign-off.</p><textarea id="brief-text" aria-label="Your prepared project brief" rows="9" readonly></textarea><div class="actions"><button class="trace-btn magnetic" id="copy-brief" type="button"><svg aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" rx="23" pathLength="100"></rect></svg><span>Copy my brief</span></button></div><button class="textlink" id="edit-brief" type="button">Wait — let me edit that</button><p class="note" id="brief-status" role="status"></p></section></div>
-</div>
-</section>
-
-<footer class="wrap footer"><a class="brand" href="#top"><img src="assets/mark-emblem.png" width="37" height="37" alt=""><span>ZENITH<small>CREATIVE STUDIOS</small></span></a><span>© ZENITH CREATIVE STUDIOS — CREATE | DIRECT | TRANSFORM</span><a href="#top">BACK TO TOP ↑</a></footer>
-<nav class="dock" aria-label="Primary navigation — the pill toolbar">
-<a href="index.html#client-door" data-dock="client-door"><span class="dock-glyph" aria-hidden="true">⌂</span><span class="dock-label">Door</span><span class="dock-tip" aria-hidden="true">The Client Door — start a project</span></a>
-<a href="studio.html" data-dock="services"><span class="dock-glyph" aria-hidden="true">✦</span><span class="dock-label">Services</span><span class="dock-tip" aria-hidden="true">Services — what the studio builds</span></a>
-<a href="studio.html" data-dock="currently"><span class="dock-glyph" aria-hidden="true">◎</span><span class="dock-label">Studio</span><span class="dock-pulse" aria-hidden="true"></span><span class="dock-tip" aria-hidden="true">The Studio — the offer, the proof, the agents</span></a>
-<a href="index.html#cabinet" data-dock="cabinet"><span class="dock-glyph" aria-hidden="true">✧</span><span class="dock-label">Proof</span><span class="dock-tip" aria-hidden="true">Proof — the Certificate Cabinet</span></a>
-<a href="index.html#founder" data-dock="founder"><span class="dock-glyph" aria-hidden="true">✱</span><span class="dock-label">Founder</span><span class="dock-tip" aria-hidden="true">Meet the Founder</span></a>
-<a href="studio.html#agents" data-dock="agents"><span class="dock-glyph" aria-hidden="true">❖</span><span class="dock-label">Agents</span><span class="dock-tip" aria-hidden="true">The Agents’ Room — the Codex, on duty</span></a>
-<a href="building.html#book-room" data-dock="book-room"><span class="dock-glyph" aria-hidden="true">¶</span><span class="dock-label">Book</span><span class="dock-tip" aria-hidden="true">The Library — Becoming Zenith</span></a>
-<a href="worlds.html" data-dock="worlds"><span class="dock-glyph" aria-hidden="true">≋</span><span class="dock-label">Worlds</span><span class="dock-tip" aria-hidden="true">The Worlds — ZenScapes</span></a>
-<span class="dock-light" aria-hidden="true"></span>
-</nav>
-<dialog id="motion-dialog" aria-labelledby="motion-title"><div class="dialog-inner"><form method="dialog"><button class="close" aria-label="Close motion study">×</button></form><p class="eyebrow">STUDIO ARCHIVE / MOTION</p><h2 id="motion-title">Studio in Motion</h2><video id="studio-video" controls playsinline preload="none" poster="assets/motion.webp" src="assets/studio-film.mp4" aria-label="Studio motion study — Parlay, with sound"></video></div></dialog>
-  </div>
-
-  <footer>
-    <div class="wrap">
-      <img class="flogo" src="assets/logo.png" alt="" aria-hidden="true" />
-      <p>Zenith Creative Studios · Chattanooga, Tennessee · Create | Direct | Transform</p>
-      <p class="boys">Zenith Creative Studios · Where ideas become identities — and identities become worlds.</p>
-      <p>Good morning.</p>
-    </div>
-  </footer>
-
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
-    <button class="lightbox-close" id="lbClose" type="button" aria-label="Close certificate view">✕</button>
-    <div class="lightbox-card">
-      <div class="big-frame"><div class="mat"><img id="lbImg" src="assets/cert-google-ai-professional.jpg" alt="" /></div></div>
-      <div class="lightbox-meta">
-        <div>
-          <h3 id="lbTitle"></h3>
-          <p id="lbMeta"></p>
-        </div>
-        <a class="verify-btn" id="lbVerify" href="#" target="_blank" rel="noopener noreferrer">Verify at Coursera ↗</a>
-      </div>
-    </div>
-  </div>
-
-
+<nav class="zcs-dock" aria-label="Primary">
+    <a class="zcs-dock-home" href="#top" aria-label="Home — Zenith Creative Studios">
+      <img src="assets/mark.svg" width="26" height="26" alt="">
+    </a>
+    <span class="zcs-dock-sep" aria-hidden="true"></span>
+    <ul class="zcs-dock-track">
+      <li><a class="zcs-dock-link" href="work.html"><span class="zcs-dock-glyph" aria-hidden="true">✧</span><span>Work</span></a></li>
+      <li><a class="zcs-dock-link" href="studio.html#services"><span class="zcs-dock-glyph" aria-hidden="true">✦</span><span>Services</span></a></li>
+      <li><a class="zcs-dock-link" href="founder.html"><span class="zcs-dock-glyph" aria-hidden="true">✱</span><span>Founder</span></a></li>
+      <li><a class="zcs-dock-link" href="worlds.html#worlds"><span class="zcs-dock-glyph" aria-hidden="true">≋</span><span>ZenScapes</span></a></li>
+      <li><a class="zcs-dock-link" href="door.html" data-zcs-section="client-door"><span class="zcs-dock-glyph" aria-hidden="true">⌂</span><span>Client Door</span></a></li>
+      <li class="zcs-dock-indicator" aria-hidden="true"></li>
+    </ul>
+  </nav>
+<script src="studio-system.js"></script>
 <script>
 (function(){
   "use strict";
@@ -939,239 +767,8 @@
     }
   }
 
-  /* ---------- CERTIFICATES ---------- */
-  var CERTS = [
-    {img:"cert-google-ai-professional.jpg", title:"Google AI Professional Certificate", issuer:"Google", date:"October 18, 2026", url:"https://coursera.org/verify/4F4ZCTC1992E"},
-    {img:"cert-google-ai-fundamentals.jpg", title:"AI Fundamentals", issuer:"Google", date:"September 30, 2026", url:"https://coursera.org/verify/KZ1WTSKQIQBB"},
-    {img:"cert-google-data-foundations.jpg", title:"Foundations: Data, Data, Everywhere", issuer:"Google", date:"October 9, 2026", url:"https://coursera.org/verify/9DH6BNLZQTWE"},
-    {img:"cert-google-ai-data-analysis.jpg", title:"AI for Data Analysis", issuer:"Google", date:"October 18, 2026", url:"https://coursera.org/verify/CNCL487MT7D3"},
-    {img:"cert-google-ai-writing.jpg", title:"AI for Writing and Communicating", issuer:"Google", date:"October 17, 2026", url:"https://coursera.org/verify/UHVHR8SQDKR"},
-    {img:"cert-google-ai-app-building.jpg", title:"AI for App Building", issuer:"Google", date:"October 17, 2026", url:"https://coursera.org/verify/I5IGQT9QJK8D"},
-    {img:"cert-google-ai-brainstorming.jpg", title:"AI for Brainstorming and Planning", issuer:"Google", date:"October 9, 2026", url:"https://coursera.org/verify/L3YKB11ORLBG"},
-    {img:"cert-google-transferable-skills.jpg", title:"Uncover Your Transferable Skills with AI", issuer:"Google", date:"October 18, 2026", url:"https://coursera.org/verify/E2WERNW7NLTS"},
-    {img:"cert-ibm-genai-uiux.jpg", title:"Generative AI for UI/UX Design — Specialization", issuer:"IBM", date:"October 10, 2026", url:"https://coursera.org/verify/DBDROOLP1VXG"},
-    {img:"cert-adobe-genai-content.jpg", title:"Generative AI Content Creation", issuer:"Adobe", date:"October 9, 2026", url:"https://coursera.org/verify/WJGA2FMGIZ1F"},
-    {img:"cert-meta-advertising.jpg", title:"Advertising with Meta", issuer:"Meta", date:"October 10, 2026", url:"https://coursera.org/verify/2DXH9VQO5FNP"},
-    {img:"cert-skillup-future-uxui.jpg", title:"Generative AI: The Future of UX/UI Design", issuer:"SkillUp", date:"October 10, 2026", url:"https://coursera.org/verify/COBJ6V3TI5O3"},
-    {img:"cert-lumen5-cinematic-storytelling.jpg", title:"Cinematic Storytelling: Mastering Lumen5 AI", issuer:"Lumen5", date:"October 9, 2026", url:"https://coursera.org/verify/8PBGX5YQD4QC"},
-    {img:"cert-skillshare-creative-potential.jpg", title:"Unlock Your Creative Potential with AI", issuer:"Skillshare", date:"September 28, 2026", url:"https://coursera.org/verify/C85ZIXTC5ABJ"}
-  ];
-
-  var shelvesEl = document.getElementById("shelves");
-  var rows = [CERTS.slice(0,5), CERTS.slice(5,10), CERTS.slice(10,14)];
-  rows.forEach(function(row, ri){
-    var shelf = document.createElement("div");
-    shelf.className = "shelf" + (ri === 2 ? " shelf-4" : "");
-    var frames = document.createElement("div");
-    frames.className = "shelf-frames";
-    row.forEach(function(c){
-      var idx = CERTS.indexOf(c);
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "frame"; b.dataset.idx = idx;
-      b.setAttribute("aria-label", c.title + " — " + c.issuer + ". View and verify.");
-      b.innerHTML = '<span class="mat"><img src="assets/' + c.img + '" alt="" loading="lazy"></span>' +
-                    '<span class="plaque">' + c.title + '<br>' + c.issuer + ' · ' + c.date.split(",")[0].replace(/ \d+$/,"") + ' ' + c.date.split(", ")[1] + '</span>';
-      frames.appendChild(b);
-    });
-    var board = document.createElement("div");
-    board.className = "shelf-board"; board.setAttribute("aria-hidden","true");
-    shelf.appendChild(frames); shelf.appendChild(board);
-    shelvesEl.appendChild(shelf);
-  });
-
-  /* ---------- CABINET DOORS ---------- */
-  var cabinet = document.getElementById("cabinetBox");
-  var toggle = document.getElementById("cabinetToggle");
-  var status = document.getElementById("cabinetStatus");
-  var isOpen = false;
-  function setCabinet(open){
-    isOpen = open;
-    cabinet.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Close the Cabinet" : "Open the Cabinet";
-    status.textContent = open
-      ? "The cabinet is open. Tap any framed certificate to see it up close and verify it."
-      : "The doors are closed. Tap a door — or the button — to swing them open.";
-  }
-  toggle.addEventListener("click", function(){ setCabinet(!isOpen); });
-  ["doorLeft","doorRight"].forEach(function(id){
-    var d = document.getElementById(id);
-    d.addEventListener("click", function(){ if(!isOpen) setCabinet(true); });
-    d.addEventListener("keydown", function(e){
-      if((e.key === "Enter" || e.key === " ") && !isOpen){ e.preventDefault(); setCabinet(true); }
-    });
-  });
-
-  /* ---------- LIGHTBOX ---------- */
-  var lb = document.getElementById("lightbox");
-  var lbImg = document.getElementById("lbImg");
-  var lbTitle = document.getElementById("lbTitle");
-  var lbMeta = document.getElementById("lbMeta");
-  var lbVerify = document.getElementById("lbVerify");
-  var lbClose = document.getElementById("lbClose");
-  var lastFocus = null;
-  function openLB(c, fromEl){
-    lastFocus = fromEl || null;
-    lbImg.src = "assets/" + c.img;
-    lbImg.alt = c.title + " — " + c.issuer + " — certificate of Christopher Lavele Wilson";
-    lbTitle.textContent = c.title;
-    lbMeta.textContent = c.issuer + " · Awarded to Christopher Lavele Wilson · " + c.date;
-    lbVerify.href = c.url;
-    lb.hidden = false;
-    requestAnimationFrame(function(){ lb.classList.add("show"); });
-    document.body.style.overflow = "hidden";
-    lbClose.focus();
-  }
-  function closeLB(){
-    lb.classList.remove("show");
-    lb.hidden = true;
-    document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
-  }
-  lbClose.addEventListener("click", closeLB);
-  lb.addEventListener("click", function(e){ if (e.target === lb) closeLB(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !lb.hidden) closeLB(); });
-
-  shelvesEl.addEventListener("click", function(e){
-    var f = e.target.closest(".frame");
-    if (!f) return;
-    if (!isOpen){ setCabinet(true); return; }
-    openLB(CERTS[Number(f.dataset.idx)], f);
-  });
-
   /* Founder: the liquid portrait retired Dec 18 — the reveal is the poster above. */
 
-})();
-</script>
-<script>
-(function(){
-  "use strict";
-  /* ---------- THE GRAVITY PIECE, HOME — the services as weather over the creed ----------
-     The six services are chunky pills over the Building film: they fall,
-     settle and pile at the floor of the field, and any of them can be
-     grabbed and thrown. The Motion switch in the section corner freezes
-     them into readable rows — nothing disappears. The engine only runs
-     while the creed is on screen; reduced-motion visitors start frozen. */
-  var field = document.getElementById("creedField");
-  var btn = document.getElementById("motionToggle");
-  var film = document.getElementById("creedFilm");
-  if (!field) return;
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var chips = Array.prototype.slice.call(field.querySelectorAll(".g-chip"));
-  if (!chips.length) return;
-  var W = 0, H = 0, running = false, raf = 0, onScreen = false, motion = !reduced;
-  var S = chips.map(function(e, i){
-    return { e:e, w:0, h:0, x:0, y:0, vx:0, vy:0,
-             rot:(i % 2 ? -1 : 1) * (2 + (i * 1.3) % 3), drag:false };
-  });
-  function measure(){
-    W = field.clientWidth; H = field.clientHeight;
-    S.forEach(function(s){ s.w = s.e.offsetWidth; s.h = s.e.offsetHeight; });
-  }
-  function paint(s){
-    s.e.style.transform = "translate3d(" + s.x + "px," + s.y + "px,0) rotate(" + s.rot + "deg)";
-  }
-  function spread(){
-    measure();
-    var cols = Math.max(2, Math.min(3, Math.floor(W / 320) || 2));
-    S.forEach(function(s, i){
-      var col = i % cols, row = Math.floor(i / cols);
-      s.x = Math.max(8, Math.min(Math.max(8, W - s.w - 8), 30 + col * ((W - 60) / cols) + (row % 2) * 26));
-      s.y = 24 + row * 92 + (i % 3) * 14;
-      s.vx = 0; s.vy = 0;
-      paint(s);
-    });
-  }
-  function separate(){
-    for (var i = 0; i < S.length; i++) for (var j = i + 1; j < S.length; j++){
-      var a = S[i], b = S[j];
-      if (a.drag || b.drag) continue;
-      var ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
-      var oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-      if (ox > 0 && oy > 0){
-        if (ox < oy){
-          var push = ox / 2 + 0.5;
-          if (a.x < b.x){ a.x -= push; b.x += push; } else { a.x += push; b.x -= push; }
-        } else {
-          var pushY = oy / 2 + 0.5;
-          if (a.y < b.y){ a.y -= pushY; b.y += pushY; if (b.vy > 0) b.vy = 0; }
-          else { b.y -= pushY; a.y += pushY; if (a.vy > 0) a.vy = 0; }
-        }
-      }
-    }
-  }
-  function tick(){
-    S.forEach(function(s){
-      if (s.drag) return;
-      s.vy += 0.32;
-      s.vx *= 0.995; s.vy = Math.min(s.vy, 14);
-      s.x += s.vx; s.y += s.vy;
-      if (s.x < 0){ s.x = 0; s.vx = Math.abs(s.vx) * 0.55; }
-      if (s.x > W - s.w){ s.x = W - s.w; s.vx = -Math.abs(s.vx) * 0.55; }
-      if (s.y < 0){ s.y = 0; s.vy = Math.abs(s.vy) * 0.4; }
-      if (s.y > H - s.h){
-        s.y = H - s.h;
-        s.vy = -Math.abs(s.vy) * 0.38;
-        s.vx *= 0.82;
-        if (Math.abs(s.vy) < 1.1){ s.vy = 0; s.vx *= 0.9; }
-      }
-      paint(s);
-    });
-    separate();
-    S.forEach(paint);
-    if (running) raf = requestAnimationFrame(tick);
-  }
-  function start(){ if (!running && motion && onScreen){ running = true; measure(); raf = requestAnimationFrame(tick); } }
-  function stop(){ running = false; cancelAnimationFrame(raf); }
-  /* drag & throw */
-  var dragS = null, offX = 0, offY = 0, lastX = 0, lastY = 0, lastT = 0;
-  function fieldPos(e){ var r = field.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-  chips.forEach(function(e, i){
-    e.addEventListener("pointerdown", function(ev){
-      if (!motion) return;
-      var s = S[i], p = fieldPos(ev);
-      dragS = s; s.drag = true;
-      offX = p[0] - s.x; offY = p[1] - s.y;
-      lastX = p[0]; lastY = p[1]; lastT = performance.now();
-      s.vx = 0; s.vy = 0;
-      try { e.setPointerCapture(ev.pointerId); } catch (err) {}
-      e.style.zIndex = 5;
-    });
-    e.addEventListener("pointermove", function(ev){
-      if (!dragS || dragS.e !== e) return;
-      var p = fieldPos(ev), now = performance.now(), dt = Math.max(1, now - lastT);
-      dragS.x = Math.max(0, Math.min(W - dragS.w, p[0] - offX));
-      dragS.y = Math.max(0, Math.min(H - dragS.h, p[1] - offY));
-      dragS.vx = (p[0] - lastX) / dt * 16;
-      dragS.vy = (p[1] - lastY) / dt * 16;
-      lastX = p[0]; lastY = p[1]; lastT = now;
-      paint(dragS);
-    });
-    function endDrag(){
-      if (!dragS || dragS.e !== e) return;
-      dragS.drag = false; dragS = null; e.style.zIndex = "";
-    }
-    e.addEventListener("pointerup", endDrag);
-    e.addEventListener("pointercancel", endDrag);
-  });
-  function setMotion(on){
-    motion = on;
-    if (btn){ btn.textContent = on ? "Motion: ON" : "Motion: OFF"; btn.setAttribute("aria-pressed", String(on)); }
-    if (on){ field.classList.remove("still"); spread(); start(); }
-    else { stop(); field.classList.add("still"); }
-  }
-  if (btn) btn.addEventListener("click", function(){ setMotion(!motion); });
-  var io = new IntersectionObserver(function(en){
-    onScreen = en[0].isIntersecting;
-    if (film){
-      if (onScreen && !reduced){ var pr = film.play(); if (pr && pr.catch) pr.catch(function(){}); }
-      else film.pause();
-    }
-    if (onScreen) start(); else stop();
-  }, { threshold: 0.04 });
-  io.observe(field);
-  window.addEventListener("resize", function(){ if (motion) measure(); });
-  if (reduced){ setMotion(false); } else { spread(); }
 })();
 </script>
 <script>
@@ -1204,6 +801,6 @@
   window.addEventListener("keydown", ignite, true);
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "930ae9e5196149d0a5ef3515177a7cdc"}'></script><!-- End Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "930ae9e5196149d0a5ef3515177a7cdc"}'></script>
 </body>
 </html>
